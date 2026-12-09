@@ -1,0 +1,33 @@
+name: Static Audit & Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Audit, Python Compile, Ruff & Doc Links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run static Lean, hygiene & markdown link audit
+        run: python3 scripts/ci_audit.py --check-links
+
+      - name: Compile-check all Python scripts
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Install and run ruff on CI audit script
+        run: |
+          python3 -m pip install --quiet ruff
+          ruff check scripts/ci_audit.py

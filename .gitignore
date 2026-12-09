@@ -1,0 +1,27 @@
+# Lake / Lean build artifacts
+.lake/
+build.log
+
+# Python caches & compiled scratch artifacts
+scripts/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.o
+*.out
+*.tmp
+
+# Local agent run telemetry & raw prompt scaffolding (kept local, never committed)
+research/*-events.jsonl
+research/*-stderr.log
+research/*-last-message.md
+research/prompt-*.md
+research/**/*-events.jsonl
+research/**/*-stderr.log
+research/**/*-last-message.md
+research/**/prompt-*.md
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
