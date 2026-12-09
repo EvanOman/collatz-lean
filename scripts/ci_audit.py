@@ -144,8 +144,10 @@ def check_frozen_statement() -> list[str]:
     digest = hashlib.sha256(stmt_path.read_bytes()).hexdigest()
     if digest != FROZEN_STATEMENT_SHA256:
         return [
-            f"{FROZEN_STATEMENT} SHA-256 mismatch: got {digest}, "
-            f"expected {FROZEN_STATEMENT_SHA256}"
+            (
+                f"{FROZEN_STATEMENT} SHA-256 mismatch: got {digest}, "
+                f"expected {FROZEN_STATEMENT_SHA256}"
+            )
         ]
     return []
 
@@ -227,12 +229,9 @@ def check_repo_hygiene() -> list[str]:
         rel = path.relative_to(ROOT).as_posix()
         name = path.name
 
-        if (
-            name.endswith("-events.jsonl")
-            or name.endswith("-stderr.log")
-            or name.endswith("-last-message.md")
-            or name.startswith("prompt-")
-        ):
+        if name.endswith(
+            ("-events.jsonl", "-stderr.log", "-last-message.md")
+        ) or name.startswith("prompt-"):
             errors.append(f"{rel}: raw telemetry or prompt artifact must not be tracked")
             continue
 
@@ -266,10 +265,8 @@ def check_markdown_links() -> list[str]:
         stripped = re.sub(r"```[\s\S]*?```", "", text)
         for match in MD_LINK_RE.finditer(stripped):
             target = match.group(1).strip()
-            if (
-                not target
-                or target.startswith("#")
-                or target.startswith(("http://", "https://", "mailto:"))
+            if not target or target.startswith(
+                ("#", "http://", "https://", "mailto:")
             ):
                 continue
             target_no_frag = target.split("#", 1)[0]
