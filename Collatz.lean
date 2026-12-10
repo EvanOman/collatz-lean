@@ -18,6 +18,7 @@ import Collatz.Theory.CobhamTheorem
 import Collatz.Theory.SymmetricPadeAndThreeVarDet
 import Collatz.Theory.ThreeLogZeroEstimateAndBaker
 import Collatz.Theory.PrimeCancellationPadeAndPairWall
+import Collatz.Theory.SharperThreeLogBaker
 import Collatz.Wave1.DiophantineCycles
 import Collatz.Wave1.AdelicSpectral
 import Collatz.Wave1.ReverseTree
@@ -102,6 +103,7 @@ import Collatz.Wave17.SeventyTwoExcluded
 import Collatz.Wave17.GlobalSixPertAndStripSwaps
 import Collatz.Wave17.OddFloor190537AndSeventyThree
 import Collatz.Wave17.MultiSwapCorridorAndEscapeDensity
+import Collatz.Wave17.Wave17RedTeam
 import Collatz.Wave18.SeventyThreeCorridorAndDensity
 import Collatz.Wave18.SeventyThreeExcluded
 import Collatz.Wave18.EscapeDriftAndUniversalMultiSwap
@@ -110,3 +112,8 @@ import Collatz.Wave19.TerrasKorecPowerSavingAndEnvelopes
 import Collatz.Wave19.ReachOnePowerLowerBound
 import Collatz.Wave19.TwoAdicConjugacyAndBohmSontacchi
 import Collatz.Wave19.ConwayFractranAndStoppingBounds
+import Collatz.Wave19.TaoSyracuseMarkovAndLogDensity
+import Collatz.Wave19.KrasikovLagariasLPAndReachOne81
+import Collatz.Wave19.EliahouHercherCyclesAndThreeNPlusD
+import Collatz.Wave20.TaoThreeAdicMeasureAndFourier
+import Collatz.Wave20.SyracusePushforwardAndSpectralGap
