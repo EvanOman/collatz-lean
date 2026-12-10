@@ -1,6 +1,6 @@
 # collatz-lean
 
-**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 4,826 kernel-checked public theorems across 94 modules (~164k lines of Lean).**
+**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 5,104 kernel-checked public theorems across 102 primary modules (+ 56 kernel-checked 72-circuit corridor shard files = 158 Lean files).**
 
 > **Epistemic Status: `Collatz.Conjecture` remains OPEN.**
 > Nothing in this repository proves or disproves the Collatz conjecture. Every result is classified transparently into kernel-verified Lean theorems, exact-arithmetic computational evidence, formalized proof barriers, and open bottlenecks.
@@ -34,26 +34,26 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
-- **71-circuit exclusion (`≥ 72` maximal circuits, zero external axioms):** `seventy_one_circuit_exclusion` ([`Collatz/Wave13/GlobalCutCouplingAndSignAsymmetry.lean`](Collatz/Wave13/GlobalCutCouplingAndSignAsymmetry.lean)) unconditionally excludes every nontrivial positive cycle with `≤ 71` maximal circuits — surpassing Simons–de Weger (2005, 68 circuits) completely inside Lean's kernel using a kernel-verified raw descent floor `> 4.56 × 10⁹` (`Collatz/Wave9/SimonsDeWegerAndCoupling.lean`).
-- **`m = 72` single-pair pinning & Bařina `2^71` ceiling `116`:** `seventy_two_exponents_pinned` pins any hypothetical `≤ 72`-circuit cycle to the single exponent pair `(K, S) = (397,573,379, 630,138,897)` with valley `< 2^35`, and `hundred_sixteen_of_raw_two_pow_71` excludes `≤ 116` circuits conditional on Bařina's `2^71` verification floor ([`Collatz/Wave14/ThreeCircuitCouplingAndSeventyTwo.lean`](Collatz/Wave14/ThreeCircuitCouplingAndSeventyTwo.lean)).
-- **Unconditional multi-perturbation exclusions:** `two_perturbation_no_cycle` (`r = 2`), `three_perturbation_no_cycle` (`r = 3`, all 8 sign classes), `single_pos_defect_no_cycle_le_fifteen` (`1 ≤ r ≤ 15`), and `four_perturbation_all_pos_no_cycle` ([`Collatz/Wave15/MultiPerturbationExclusion.lean`](Collatz/Wave15/MultiPerturbationExclusion.lean)).
-- **All-`K` Christoffel/Sturmian flat-word exclusion to `∞` & bounded-rise ceilings:** Via the `{2,3}`-smooth cocycle determinant `det = -2^X · 3^Y` (`christoffel_det_smooth`), every Christoffel/Sturmian flat word, cyclic rotation, and periodic power is excluded to `∞` with zero floor and zero Baker bounds (`christoffel_flat_rotation_no_cycle`, `christoffel_flat_power_no_cycle`). For arbitrary flat words over `{(1,1), (2,1)}`, unconditional `K ≥ 79,335` (`m ≥ 46,408`) and Bařina `2^71` `K ≥ 72,057,431,991` (`m ≥ 42.15B` flat circuits) ([`Collatz/Wave15/FlatWordCorridorAndBoundedRise.lean`](Collatz/Wave15/FlatWordCorridorAndBoundedRise.lean)).
+- **Unconditional 72-circuit exclusion (`≥ 73` maximal circuits, zero external axioms):** `seventy_two_circuits_excluded`, `min_nontrivial_cycle_circuits_ge_73`, and `collatz_no_nontrivial_cycle_le_72_circuits` ([`Collatz/Wave17/SeventyTwoExcluded.lean`](Collatz/Wave17/SeventyTwoExcluded.lean)) unconditionally exclude every nontrivial positive cycle with `≤ 72` maximal circuits — **5 full circuits past Simons–de Weger (2005, 68 circuits)** completely inside Lean's kernel via Wave 14A's single-pair pinning `(397,573,379, 630,138,897)` + Wave 16A's symbolic 7-threshold corridor checker + 55 import-free `decide +kernel` shards (`5,008` leaves covering `[5×10⁹, 2^35)`).
+- **Conditional Bařina `2^71` ceiling `116` & unconditional unbounded floors `87`/`136`:** `hundred_sixteen_of_raw_two_pow_71` excludes `≤ 116` circuits conditional on Bařina's `2^71` verification floor ([`Collatz/Wave14/ThreeCircuitCouplingAndSeventyTwo.lean`](Collatz/Wave14/ThreeCircuitCouplingAndSeventyTwo.lean)); unconditionally (no convergence hypothesis, all valleys to `∞`), T16/17A's overlapping-window potential excludes `≤ 87` circuits above `2^71` (`t17_one_sided_floor_71`) and `≤ 136` above `2^100` (`t17_one_sided_floor_100`, [`Collatz/Wave17/ThreeCircuitWindowAndSixPert.lean`](Collatz/Wave17/ThreeCircuitWindowAndSixPert.lean)).
+- **Raney global-balance multi-perturbation exclusions (`1 ≤ r ≤ 15`, all `65,534` sign classes!):** Using Raney's cyclic prefix-sum lemma + global cycle balance `2^S > 3^K`, `raney_all_sign_classes_no_cycle_le_15` unconditionally excludes ALL `2^r` sign classes for every `1 ≤ r ≤ 15` (including all `64/64` of `r = 6`), plus arbitrary-position fixed-`q` caps for all `q ≤ 8` (`q ≤ 1 → r ≤ 1,326`, `q ≤ 2 → r ≤ 815`, `q ≤ 3 → r ≤ 519`, …, `q ≤ 8 → r ≤ 54`, [`Collatz/Wave17/GlobalSixPertAndStripSwaps.lean`](Collatz/Wave17/GlobalSixPertAndStripSwaps.lean)).
+- **Universal Christoffel cocycle algebra, 1-swaps & bounded-rise ceilings:** `cocycleDet_zero_iff` proves zero off-diagonal fixed-point collisions in `ℕ₊² × ℕ₊²`; `christoffel_all_circuit_pairs_le_30000_no_cycle` unconditionally excludes every Christoffel word, rotation, and periodic power to `∞` across all distinct two-circuit alphabets with `k₁, l₁, k₂, l₂ ≤ 30,000` plus 4 infinite smooth families ([`Collatz/Wave16/ChristoffelCocycleAndFourPert.lean`](Collatz/Wave16/ChristoffelCocycleAndFourPert.lean)), alongside 3 infinite 1-swap exclusions (`Wave17/ThreeCircuitWindowAndSixPert.lean`), an all-`K` `StripFlat` 1-swap unbalanced-`v` obstruction (`Wave17/GlobalSixPertAndStripSwaps.lean`), and arbitrary flat-word ceilings `K ≥ 79,335` unconditionally / `K ≥ 72,057,431,991` (`m ≥ 42.15B`) under Bařina `2^71` ([`Collatz/Wave15/FlatWordCorridorAndBoundedRise.lean`](Collatz/Wave15/FlatWordCorridorAndBoundedRise.lean)).
 
-### 2. Standalone Theory Tower ([`Collatz/Theory/`](Collatz/Theory/), 17 modules, 924 public theorems)
+### 2. Standalone Theory Tower ([`Collatz/Theory/`](Collatz/Theory/), 18 modules, 977 public theorems)
 - **Cobham's 1969 Theorem from scratch in Lean 4:** `cobham_theorem` & `cobham_theorem_general` for all multiplicatively independent bases `p, k ≥ 2` via Kronecker density, Hansel's syndeticity, and Morse–Hedlund overlap periodicity ([`Collatz/Theory/CobhamTheorem.lean`](Collatz/Theory/CobhamTheorem.lean)), yielding unconditional all-base Collatz automaticity equivalences (`conjecture_iff_kAutomatic_unconditional`).
-- **From-scratch unconditional 3-log Baker-type lower bound:** `three_log_baker_unconditional` (`|m log 2 + log e - k log 3 - log d| ≥ 2^(-(42,000,000 n^8 H^3))` above threshold) proved via resultant-based planar zero estimates (`planar_zero_estimate`, `exists_eliminant`) and two-variable Schwarz interpolation determinants ([`Collatz/Theory/ThreeLogZeroEstimateAndBaker.lean`](Collatz/Theory/ThreeLogZeroEstimateAndBaker.lean), [`Collatz/Theory/SymmetricPadeAndThreeVarDet.lean`](Collatz/Theory/SymmetricPadeAndThreeVarDet.lean)).
-- **Effective two-log bounds & Padé smooth separation:** All-height optimal-prefactor `log(4/3)/K^{8.89}` (no PNT), `1/(82 K)` continued-fraction window up to `K ≤ 10^{105}`, Weak-PNT `C / K^{8.1}`, Laurent–Mignotte–Nesterenko interpolation determinant, and two-sided moving-shift Padé separation `M^{6.8}` ([`EffectiveLinearFormsAndPade.lean`](Collatz/Theory/EffectiveLinearFormsAndPade.lean), [`SymmetricPadeAndThreeVarDet.lean`](Collatz/Theory/SymmetricPadeAndThreeVarDet.lean), [`RhinWuTwoLogAndHermitePade.lean`](Collatz/Theory/RhinWuTwoLogAndHermitePade.lean)).
+- **From-scratch unconditional 3-log Baker-type lower bound (threshold collapsed `n = 1740 → 295`):** `three_log_baker_unconditional` (`|m log 2 + log e - k log 3 - log d| ≥ 2^(-(42,000,000 n^8 H^3))`) proved via resultant-based planar zero estimates (`planar_zero_estimate`, `exists_eliminant`) and two-variable Schwarz interpolation determinants ([`Collatz/Theory/ThreeLogZeroEstimateAndBaker.lean`](Collatz/Theory/ThreeLogZeroEstimateAndBaker.lean)), with its first admissible bit length collapsed from `n = 1,740` down to `n = 295` via exponent-one CF windows (`three_log_baker_window_sharp`, [`Collatz/Theory/PrimeCancellationPadeAndPairWall.lean`](Collatz/Theory/PrimeCancellationPadeAndPairWall.lean)).
+- **Effective two-log bounds, Padé separation & overlapping-window potential (`2.3759`):** All-height optimal-prefactor `log(4/3)/K^{8.89}` (no PNT), `1/(82 K)` CF window up to `K ≤ 10^{105}`, Weak-PNT `C / K^{8.1}`, Laurent–Mignotte–Nesterenko determinant, two-sided moving-shift Padé `M^{6.8}`, and T16's overlapping-window potential `Φ(h, c)` breaking the `2.3958` pair-factor wall to `2.37591396` ([`EffectiveLinearFormsAndPade.lean`](Collatz/Theory/EffectiveLinearFormsAndPade.lean), [`SymmetricPadeAndThreeVarDet.lean`](Collatz/Theory/SymmetricPadeAndThreeVarDet.lean), [`PrimeCancellationPadeAndPairWall.lean`](Collatz/Theory/PrimeCancellationPadeAndPairWall.lean)).
 - **Tao's Theorem 1.3 & Krasikov–Lagarias `0.84` on both `3n+1` and `3n-1`:** Full kernel-verified Terence Tao Theorem 1.3 (`tao_theorem_1_3`, [`Collatz/Wave7/TaoFullTheorem13.lean`](Collatz/Wave7/TaoFullTheorem13.lean)) and Krasikov–Lagarias exponent `21/25 = 0.84` (`krasikov_lagarias_root_explicit`, [`Collatz/Theory/KrasikovLagariasLP.lean`](Collatz/Theory/KrasikovLagariasLP.lean)) — together with the exact mirrored theorems for `3n-1` ([`Collatz/Wave12/SignSensitiveTaoAndThinClass.lean`](Collatz/Wave12/SignSensitiveTaoAndThinClass.lean)).
 
 ### 3. Formalized Barriers & Red-Team Elimination Filter
-Every research wave included an adversarial Red-Team track that formally kills blind or insufficient proof routes inside Lean so future contributors don't rediscover dead ends:
+Every research wave includes an adversarial Red-Team track that formally kills blind or insufficient proof routes inside Lean so future contributors don't rediscover dead ends:
 - **`four_property_route_sealed`** ([`Wave12/SignSensitiveTaoAndThinClass.lean`](Collatz/Wave12/SignSensitiveTaoAndThinClass.lean)): Positivity + modular root irreducibility + Tao's Theorem 1.3 + Krasikov–Lagarias `0.84` all hold simultaneously on `3n - 1` (which has nontrivial cycles `5` and `17`).
 - **`no_residue_filter_separates`** ([`Wave12/Wave12RedTeam.lean`](Collatz/Wave12/Wave12RedTeam.lean)) & **`finite_depth_root_tree_blind`** ([`Wave14/Wave14RedTeam.lean`](Collatz/Wave14/Wave14RedTeam.lean)): Finite-modulus residue filters and finite-depth backward root-tree invariants cannot separate `3n + 1` from non-coalescing maps.
 - **`kAutomatic_iff_trivial_indicator`** ([`Wave14/Wave14RedTeam.lean`](Collatz/Wave14/Wave14RedTeam.lean)): Automaticity of `Basin(1)` is exact but circular as a search route — an automaton exists iff it is the trivial positivity indicator.
 - **`crt_gap_filter_systematic_failure` & `three_log_height_exponent_wall_large`** ([`Wave14/Wave14RedTeam.lean`](Collatz/Wave14/Wave14RedTeam.lean)): Quotient-gap CRT filters are blind on the convergent-close flat-word corridor, and naive 3-log bounds hit height exponent `κ ≥ 405` (vs. `κ < 11.1` needed to beat the pair wall).
-- **`four_perturbation_alternating_barrier`** ([`Wave15/MultiPerturbationExclusion.lean`](Collatz/Wave15/MultiPerturbationExclusion.lean)): Exact Perron spectral barrier (`log₂(3/2)·(1 + √2) > 1.41 > 1`) blocking pure per-cut Method-B coupling on `r = 4` alternating `(-, +, -, +)`.
+- **`fixed_r_blind_to_flat_corridor`, `christoffel_exponentially_sparse` & `overlap_ceiling_below_116`** ([`Wave16/Wave16RedTeam.lean`](Collatz/Wave16/Wave16RedTeam.lean)): Fixed-`r`/`q` exclusions miss linear-density corridors (`q ≥ 0.4146 K`), Christoffel words are one orbit per signature (`≤ m` vs `2^Ω(m)` flat words) with coprimality broken 1 swap away for infinitely many `K`, and pairwise/3-circuit overlap chains at `μ ≥ 5.44` stop strictly below `116` at `2^71` (`t16_three_log_bit_loss_wall` also pins T15/T16 3-log loss `> 2^96` bits).
 
-See [`docs/STATUS.md`](docs/STATUS.md) for the complete 94-module catalog, full Elimination Filter table, and open PR roadmap.
+See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave16/16d-redteam.md`](research/wave16/16d-redteam.md) for the full module catalog, Elimination Filter table, and open PR roadmap.
 
 ---
 
@@ -61,21 +61,21 @@ See [`docs/STATUS.md`](docs/STATUS.md) for the complete 94-module catalog, full 
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library importing all 94 modules
+├── Collatz.lean                 # Root Lake library reaching all 158 Lean files (102 primary + 56 corridor shards)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
-│   ├── Theory/                  # 17 reusable Lean 4 + Mathlib4 theory modules (T1–T15, T14C, L1)
-│   ├── Wave1/ .. Wave15/        # 75 core research, cycle-exclusion, density, forcing & red-team modules
+│   ├── Theory/                  # 18 reusable Lean 4 + Mathlib4 theory modules (T1–T16, T14C, L1)
+│   ├── Wave1/ .. Wave17/        # 82 primary wave modules + 56 unconditional 72-circuit corridor shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
-│   └── STATUS.md                # Full 94-module index, Elimination Filter & Open PR Targets
+│   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
 ├── research/
 │   ├── README.md                # Guide to research write-ups & epistemic status tags
 │   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
 │   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
-│   ├── theory/                  # Technical reports for Theory tracks T1–T15 & T14C
-│   ├── wave1/ .. wave15/        # Core wave research reports & red-team audits
+│   ├── theory/                  # Technical reports for Theory tracks T1–T16 & T14C
+│   ├── wave1/ .. wave17/        # Core wave research reports & red-team audits
 │   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/

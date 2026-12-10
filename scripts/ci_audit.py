@@ -168,6 +168,7 @@ def check_lean_sources() -> tuple[list[str], int]:
         )
         root_imports = set(ROOT_IMPORT_RE.findall(root_text))
 
+    module_imports: dict[str, set[str]] = {}
     all_lean = ([root_file] if root_file.is_file() else []) + lean_files
     for path in all_lean:
         rel = path.relative_to(ROOT).as_posix()
@@ -186,8 +187,9 @@ def check_lean_sources() -> tuple[list[str], int]:
 
         if path != root_file:
             mod_name = rel[:-5].replace("/", ".")
-            if mod_name not in root_imports:
-                errors.append(f"{rel}: module '{mod_name}' is not imported in Collatz.lean")
+            module_imports[mod_name] = {
+                imp for imp in ROOT_IMPORT_RE.findall(cleaned) if imp.startswith("Collatz.")
+            }
 
             if (
                 rel not in LEGACY_MONOLITHIC_MATHLIB_ALLOWLIST
@@ -197,6 +199,25 @@ def check_lean_sources() -> tuple[list[str], int]:
                     f"{rel}: monolithic 'import Mathlib' is forbidden in new modules; "
                     "use targeted Mathlib.* imports"
                 )
+
+    reachable: set[str] = set()
+    stack = [imp for imp in root_imports if imp.startswith("Collatz.")]
+    while stack:
+        mod = stack.pop()
+        if mod in reachable:
+            continue
+        reachable.add(mod)
+        for nxt in module_imports.get(mod, ()):
+            if nxt not in reachable:
+                stack.append(nxt)
+
+    for path in lean_files:
+        rel = path.relative_to(ROOT).as_posix()
+        mod_name = rel[:-5].replace("/", ".")
+        if mod_name not in reachable:
+            errors.append(
+                f"{rel}: module '{mod_name}' is not reachable from Collatz.lean"
+            )
 
     return errors, len(lean_files)
 
