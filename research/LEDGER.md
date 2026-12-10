@@ -255,7 +255,14 @@
 
 ---
 
-## Proven Registry (Lean 4.36.0 + Mathlib4 Kernel-Checked — 5,164 Public Theorems Across 104 Primary Modules + 65 Zero-Import Shard Files = 169 Lean Files, Zero `sorry`, Standard Axioms Only)
+## Wave 18 (`IN PROGRESS` — 23 New Public Theorems Integrated!)
+| Track | Focus | Output Artifacts | Status |
+|---|---|---|---|
+| **18A** | **[Compressed `m = 73` Corridor Engine (`2.85×` Compression) & First Density-Form Global Cycle Laws]** Tightened reciprocal-sum ceiling (`seventy_three_low_valley_tight`: `< 45,757,000,000`, cutting `36.71%`), `minimal_valley_mod_twelve` (`n % 12 ∈ {7, 11}`), O(1) multi-bit valley jumps + mod-3 leaf filtering (`scan73_sound`, raising 73-circuit floor to **`6,250,000,000`**, cutting residual cost `167.57M → 58.72M` = 149 shards); 9-decimal `S/K` pinning (`cycle_step_ratio_tight_pinning`), `> 41.5037%` of all odd steps in rises `k_i ≥ 2` (`cycle_high_rise_density_lower`), `m₁/K ≥ 0.17` forcing `k_i ≥ 3` (`cycle_trivial_vs_high_rise_density`), & `3n+5`/`3n+13` separation | `Collatz/Wave18/SeventyThreeCorridorAndDensity.lean`, `research/wave18/18a-seventy-three-corridor-and-density.md`, `scripts/wave18_18a.py`, `scripts/wave18_18a.c` | `DONE` (23 thms) |
+
+---
+
+## Proven Registry (Lean 4.36.0 + Mathlib4 Kernel-Checked — 5,187 Public Theorems Across 105 Primary Modules + 65 Zero-Import Shard Files = 170 Lean Files, Zero `sorry`, Standard Axioms Only)
 
 | Wave / Track | Module | Theorems | Key Verified Results | Axioms |
 |---|---|---:|---|---|
@@ -265,5 +272,6 @@
 | Wave 15 (3 mods) | `Collatz/Wave15/*.lean` | 153 | `15B` (39, 215 survivors + `D_72` primes), `15C` (62, `r=2,3` & `1≤r≤15` single-pos unconditional), `15D` (52, all-`K` Christoffel flat words & `42.15B` Bařina flat ceiling) | Standard only |
 | Wave 16 (4 mods) | `Collatz/Wave16/*.lean` | 147 | `16A` (12: 72-circuit corridor checker, floor `5B`); `16B` (36: `cocycleDet_zero_iff`, all-`K` Christoffel pairs `≤ 30,000` + 4 infinite smooth families); `16C` (24: complete `r = 4` & `r = 5` unconditional, T16 unbounded floors `86`/`135`); `16D` (75: Wave 15/16 Red-Team, 6 certified `3n+d` cycles, Christoffel sparsity, overlap ceilings `< 116`, Wave 17 Elimination Filter) | Standard only |
 | Wave 17 (5 primary mods + 65 core/shards) | `Collatz/Wave17/*.lean` | 138 (+5,008 corridor + 294 SIMD leaves) | **`seventy_two_circuits_excluded` (`≥ 73` circuits unconditional!)** (`17B`); **`raw_floor_6174023680`, `seventy_three_exponents_pinned`, `raney_all_sign_classes_no_cycle_le_17` (`262,142` classes!), `q ≤ 1..9` caps (`3184..80`), flat `m ≥ 111,457`, Christoffel `≤ 72,000`** (`17C`+`17D`); **exponential `2^{0.2905 m}` `t`-swap obstruction & escaping-orbit `≥ 6.174B` / `inf_pos_defect` / 2-adic aperiodicity** (`17E`); unbounded floors **`87`/`136`** (`17A`) | Standard only |
+| Wave 18A | `Collatz/Wave18/SeventyThreeCorridorAndDensity.lean` | 23 | **Compressed `m = 73` corridor (`167.57M → 58.72M`, `< 45.757B` ceiling, floor `6.25B`, `n % 12 ∈ {7, 11}`, jump-rule)** + **9-decimal `S/K` pinning & general `> 41.5037%` high-rise density law** | Standard only |
 | Theory T1–T16 + T14C + L1 | `Collatz/Theory/*.lean` (17 mods) | 977 | LTE, CF, Syracuse, Fourier, 2-log bounds, Padé, KL `0.84` (`T9`), Laurent det (`T10`), `M^8`/`M^6` (`T11`), Weak-PNT `K^{-8.1}` (`T12`), all-height `log(4/3)/K^{8.95}` & `1/(82K)` (`T13`), **Full Cobham 1969 Theorem (`T14C`, 24)**, symmetric `M^{6.8}` (`T14`, 41), **Unconditional 3-log Baker (`T15`, 34)**, **Overlapping-window pair factor `2.3759` & T15 threshold `n = 295` (`T16`, 53)** | Standard only |
-| **Total** | **104 primary modules (+ 65 zero-import shard files = 169 Lean files)** | **5,164** | **Unified `lake build` passes, zero `sorry`, zero custom axioms** | **Standard only** |
+| **Total** | **105 primary modules (+ 65 zero-import shard files = 170 Lean files)** | **5,187** | **Unified `lake build` passes, zero `sorry`, zero custom axioms** | **Standard only** |
