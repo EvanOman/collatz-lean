@@ -233,16 +233,23 @@
 
 ---
 
-## Proven Registry (Lean 4.36.0 + Mathlib4 Kernel-Checked — 4,826 Public Theorems, Zero `sorry`, Standard Axioms Only)
+## Wave 16 & Theory T16 (`IN PROGRESS` — 89 New Lean Theorems Integrated!)
+| Track | Focus | Output Artifacts | Status |
+|---|---|---|---|
+| **T16** | **[Theory T16]** **Smashed the `2.3958` pair-factor wall (`2.37591396 = 1.5414²`) via overlapping-window potential `Φ(h, c)`** (`potR_step`, `t16_budget`, `t16_dominates_t13_t14`, `overlap_game_tight`): circuits at `2^71` jump **`64 → 80`** (`86` with one-sided CF windows `t16_local_shell_71`), at `2^100` jump **`106 → 125`** (`135` one-sided `t16_local_shell_100`); **collapsed T15's 3-log Baker threshold `n = 1740 → 295`** (`three_log_baker_window_sharp`, `t16_first_bit_length`) | `Collatz/Theory/PrimeCancellationPadeAndPairWall.lean`, `research/theory/t16-prime-cancellation-pade.md`, `scripts/theory_t16.py` | `DONE` (53 thms) |
+| **16B** | **[Universal Two-Block Christoffel Cocycle Algebra & 14/16 `r = 4` Closure]** Complete 2-adic proof `cocycleDet [c₁] [c₂] = 0 ↔ c₁ = c₂` (`cocycleDet_zero_iff`); **all-`K` unconditional exclusion of ALL distinct two-circuit Christoffel alphabets with `k₁, l₁, k₂, l₂ ≤ 30,000`** (`christoffel_all_circuit_pairs_le_30000_no_cycle`, `3^{79200} < cutDen w`) + 4 infinite smooth families (`christoffel_smooth_singleton_families_no_cycle`); exact 1-swap S-unit congruence (`one_swap_christoffel_sunit_congruence`); **14/16 `r = 4` multi-perturbation sign classes closed unconditionally** (`four_perturbation_non_alternating_no_cycle`) | `Collatz/Wave16/ChristoffelCocycleAndFourPert.lean`, `research/wave16/16b-christoffel-and-four-pert.md`, `scripts/wave16_16b.py` | `DONE` (36 thms) |
+
+---
+
+## Proven Registry (Lean 4.36.0 + Mathlib4 Kernel-Checked — 4,915 Public Theorems, Zero `sorry`, Standard Axioms Only)
 
 | Wave / Track | Module | Theorems | Key Verified Results | Axioms |
 |---|---|---:|---|---|
 | Setup | `Collatz/Statement.lean` | 1 def | `Collatz.Conjecture` (canonical frozen target) | N/A |
 | Waves 1–13 (65 mods) | `Collatz/Wave{1..13}/*.lean` | 3,323 | **`seventy_one_circuit_exclusion` (`≥ 72` circuits!)**, conditional `2^71` ceiling `114`, **Tao 1.3 on `3n+1` & `3n-1` (`four_property_route_sealed`)**, `no_residue_filter_separates`, `circuit_ceiling_finite`, kernel Bařina $2^{71}$ SLP floors, `budget_conservation`, `plus439_escapes_square_window`, `every_word_hits_cycle_minus` | Standard only |
 | Wave 14 (7 mods) | `Collatz/Wave14/*.lean` | 426 | `seventy_two_exponents_pinned` (`14A`, 54), `conjecture_iff_kAutomatic_all_bases` (`14G`, 58), aperiodic Bařina SLPs (`14E`, 53), backward tree (`14B`, 73), carry correlation (`14F`, 65), CRT lattice 99.97% (`14H`, 55), Wave 14 Red-Team & Elimination Filter (`14D`, 68) | Standard only |
-| Wave 15B | `Collatz/Wave15/ConvergentCloseCorridor.lean` | 39 | Closed all 215 Wave 14H survivors + all-`m` zero-Baker through `(41,65)` + `5 · 431 · 5233 ∣ D_72` + `open_crt_gap_index_bound` | Standard only |
-| Wave 15C | `Collatz/Wave15/MultiPerturbationExclusion.lean` | 62 | **`two_perturbation_no_cycle` (`r = 2`)**, **`three_perturbation_no_cycle` (`r = 3`, all 8 signs)**, **`single_pos_defect_no_cycle_le_fifteen` (`1 ≤ r ≤ 15`)**, `four_perturbation_all_pos_no_cycle`, Perron spectral barrier at `r = 4` alternating, trivial-block caps | Standard only |
-| Wave 15D | `Collatz/Wave15/FlatWordCorridorAndBoundedRise.lean` | 52 | **All-`K` Christoffel/Sturmian flat exclusion (`det = -2^X 3^Y`)**, mod-432 automaton, all 4 Wave 14D corridor witnesses excluded unconditionally, Bařina `2^71` `K ≥ 72.05B` (`m ≥ 42.15B` flat), certified `d = 5, 13, 233` `StripFlat` cycles | Standard only |
-| Theory T1–T14 + T14C + L1 | `Collatz/Theory/*.lean` (15 mods) | 890 | LTE, CF, Syracuse, Fourier, 2-log bounds, Padé, KL `0.84` (`T9`), Laurent det (`T10`), `M^8`/`M^6` (`T11`), Weak-PNT `K^{-8.1}` (`T12`), all-height `log(4/3)/K^{8.95}` & `1/(82K)` (`T13`), **Full Cobham 1969 Theorem (`T14C`, 24)**, symmetric `M^{6.8}` & 3-log det (`T14`, 41) | Standard only |
-| Theory T15 | `Collatz/Theory/ThreeLogZeroEstimateAndBaker.lean` | 34 | **Unconditional from-scratch 3-log Baker theorem in Lean 4** (`planar_zero_estimate`, `threeLogZeroEstimate_collatz`, `three_log_baker_unconditional`, `three_log_sunit_gap`, `three_log_beats_two_sided`) | Standard only |
-| **Total** | **94 integrated Lean 4 + Mathlib4 modules** | **4,826** | **Unified `lake build` passes, zero `sorry`, zero custom axioms** | **Standard only** |
+| Wave 15 (3 mods) | `Collatz/Wave15/*.lean` | 153 | `15B` (39, 215 survivors + `D_72` primes), `15C` (62, `r=2,3` & `1≤r≤15` single-pos unconditional), `15D` (52, all-`K` Christoffel flat words & `42.15B` Bařina flat ceiling) | Standard only |
+| Wave 16B | `Collatz/Wave16/ChristoffelCocycleAndFourPert.lean` | 36 | `cocycleDet_zero_iff`, all-`K` exclusion of all circuit pairs `≤ 30,000` + 4 infinite smooth families, 1-swap S-unit congruence, **14/16 `r = 4` non-alternating unconditional closure** | Standard only |
+| Theory T1–T15 + T14C + L1 | `Collatz/Theory/*.lean` (16 mods) | 924 | LTE, CF, Syracuse, Fourier, 2-log bounds, Padé, KL `0.84` (`T9`), Laurent det (`T10`), `M^8`/`M^6` (`T11`), Weak-PNT `K^{-8.1}` (`T12`), all-height `log(4/3)/K^{8.95}` & `1/(82K)` (`T13`), **Full Cobham 1969 Theorem (`T14C`, 24)**, symmetric `M^{6.8}` (`T14`, 41), **Unconditional 3-log Baker (`T15`, 34)** | Standard only |
+| Theory T16 | `Collatz/Theory/PrimeCancellationPadeAndPairWall.lean` | 53 | **Smashed `2.3958` pair-factor wall (`2.37591396`) via overlapping-window potential**, circuits at `2^71`: `64 → 80` (`86` one-sided), at `2^100`: `106 → 125` (`135` one-sided), **T15 threshold `n = 1740 → 295`** | Standard only |
+| **Total** | **96 integrated Lean 4 + Mathlib4 modules** | **4,915** | **Unified `lake build` passes, zero `sorry`, zero custom axioms** | **Standard only** |

@@ -17,6 +17,7 @@ import Collatz.Theory.EffectiveLinearFormsAndPade
 import Collatz.Theory.CobhamTheorem
 import Collatz.Theory.SymmetricPadeAndThreeVarDet
 import Collatz.Theory.ThreeLogZeroEstimateAndBaker
+import Collatz.Theory.PrimeCancellationPadeAndPairWall
 import Collatz.Wave1.DiophantineCycles
 import Collatz.Wave1.AdelicSpectral
 import Collatz.Wave1.ReverseTree
@@ -92,3 +93,4 @@ import Collatz.Wave14.Wave14RedTeam
 import Collatz.Wave15.ConvergentCloseCorridor
 import Collatz.Wave15.MultiPerturbationExclusion
 import Collatz.Wave15.FlatWordCorridorAndBoundedRise
+import Collatz.Wave16.ChristoffelCocycleAndFourPert
