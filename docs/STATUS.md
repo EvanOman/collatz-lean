@@ -2,7 +2,7 @@
 
 > **Current Status:** `Collatz.Conjecture` ([`Collatz/Statement.lean`](../Collatz/Statement.lean), SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`) remains **OPEN** — neither proved nor disproved.
 >
-> **Verified Baseline:** **5,480 kernel-checked public theorems** across **119 primary Lean 4.36.0 + Mathlib4 modules** (+ 215 zero-import corridor/SIMD shard files = **334 Lean files**; standalone `Collatz/Theory/` = **1,033 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+> **Verified Baseline:** **5,659 kernel-checked public theorems** across **125 primary Lean 4.36.0 + Mathlib4 modules** (+ 234 zero-import/pure-core shard files = **359 Lean files**; standalone `Collatz/Theory/` = **1,151 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -30,7 +30,7 @@ Before proposing a new theorem or proof strategy, check this table. Every mechan
 | **Qualitative 2-adic / aperiodicity escape arguments** | Infinite positive-defect circuits & aperiodicity hold verbatim for EVERY `(d+2)n + 1` map (including `5n + 1`, which cycles at `13`); `3n - 1` has expanding periodic tails `5, 17` | `no_expanding_periodic_tail_ctl`, `five_n_plus_one_escape_analogs`, `three_n_minus_one_expanding_periodic_tail` | [`Wave17/Wave17RedTeam.lean`](../Collatz/Wave17/Wave17RedTeam.lean) |
 | **Pure `2`-adic cylinders beyond Korec's `log₂(3)/2` wall** | Every `n ∈ ℕ` is a `2`-adic limit of positive rational `3n + 1` cycles, and fitting `2^S ≤ N` cylinders (`S ≤ 2K`) satisfy `(syrIter K n)^q > n^p` for all `p/q ≤ log₂(3)/2` | `every_nat_two_adic_limit_of_rational_cycles`, `korec_cylinder_entropy_wall` | [`Wave19/TwoAdicConjugacyAndBohmSontacchi.lean`](../Collatz/Wave19/TwoAdicConjugacyAndBohmSontacchi.lean), [`Wave20/SyracusePushforwardAndSpectralGap.lean`](../Collatz/Wave20/SyracusePushforwardAndSpectralGap.lean) |
 | **Sub-linear reach-1 lower bounds (`α < 1`) & `p`-adic Fourier decay alone** | On `5n + 1`, three pairwise-disjoint basins (`1, 13, 17`) simultaneously grow `≥ c·N^{1/4}`, and `ℤ₅` Fourier decay `(17/45)^m` is *faster* than `ℤ₃`'s `(5/9)^m` | `sublinear_reach_one_barrier_on_five_n_plus_one`, `three_vs_five_adic_fourier_parity` | [`Wave19/ReachOnePowerLowerBound.lean`](../Collatz/Wave19/ReachOnePowerLowerBound.lean), [`Wave20/TaoThreeAdicMeasureAndFourier.lean`](../Collatz/Wave20/TaoThreeAdicMeasureAndFourier.lean) |
-| **Corridor sharding beyond `m = 75` & 3-log Baker at `2^71`** | Corridor costs jump `×5.6` at `m = 76` (`229` CPU-h); even T17's `2.4×10^{13}×`-sharper `63.6M n^3 H` 3-log bound sits `7.5×10^{12}×` above the `2^71` floor | `corridor_shard_scaling_wall`, `t17_bit_loss_wall`, `t17_gap_to_floor` | [`Wave17/Wave17RedTeam.lean`](../Collatz/Wave17/Wave17RedTeam.lean), [`Theory/SharperThreeLogBaker.lean`](../Collatz/Theory/SharperThreeLogBaker.lean) |
+| **Corridor sharding beyond `m = 75`, 3-log Baker at `2^71` & `3^k` LP at `α ≥ 1`** | Corridor costs jump `×5.6` at `m = 76` (`229` CPU-h); even T18's `2.236×10^{17}×`-sharper `1.98M n^2 H` 3-log bound sits `6.44×10^8×` above `2^71`; primal weak duality proves NO `3^k` Krasikov–Lagarias LP (`∀ k ≥ 2`) can reach `α ≥ 1` | `corridor_shard_scaling_wall`, `t18_bit_loss_wall`, `krasikov_lp_all_k_strictly_below_one` | [`Wave17/Wave17RedTeam.lean`](../Collatz/Wave17/Wave17RedTeam.lean), [`Theory/SharperZeroEstimateAndFeldman.lean`](../Collatz/Theory/SharperZeroEstimateAndFeldman.lean), [`Wave21/KrasikovBeyond84AndPrimalWall.lean`](../Collatz/Wave21/KrasikovBeyond84AndPrimalWall.lean) |
 
 ---
 
@@ -66,7 +66,7 @@ All five original Wave 15 PR targets (`m = 72/73` unconditional closure, general
 
 ---
 
-## 3. Complete Thematic Index of All 119 Primary Lean Modules (+ 215 Shard Files = 334 Files)
+## 3. Complete Thematic Index of All 125 Primary Lean Modules (+ 234 Shard Files = 359 Files)
 
 ### A. Core Target (2 modules)
 | Module | Role |
@@ -74,7 +74,7 @@ All five original Wave 15 PR targets (`m = 72/73` unconditional closure, general
 | [`Collatz/Statement.lean`](../Collatz/Statement.lean) | **Frozen canonical target** (`Collatz.step`, `Collatz.iter`, `Collatz.Conjecture`) |
 | [`Collatz/Basic.lean`](../Collatz/Basic.lean) | Base library entry point |
 
-### B. Standalone Theory Tower (`Collatz/Theory/`, 19 modules, 1,033 public theorems)
+### B. Standalone Theory Tower (`Collatz/Theory/`, 21 modules, 1,151 public theorems)
 | Track | Module | Key Formalized Infrastructure |
 |---|---|---|
 | T1 | [`ValuationsAndOrders.lean`](../Collatz/Theory/ValuationsAndOrders.lean) | General `padicVal`/`padicValInt`, all 4 LTE theorems, `ord_{3^k}(2) = 2·3^{k-1}`, `DyadicRat` (`ℤ_{(2)}` `CommRing`), Bézout & `crtTwoThree` |
@@ -96,8 +96,10 @@ All five original Wave 15 PR targets (`m = 72/73` unconditional closure, general
 | T15 | [`ThreeLogZeroEstimateAndBaker.lean`](../Collatz/Theory/ThreeLogZeroEstimateAndBaker.lean) | **From-scratch unconditional 3-log Baker theorem** (`three_log_baker_unconditional`) via resultant-based planar zero estimates (`planar_zero_estimate`, `exists_eliminant`) |
 | T16 | [`PrimeCancellationPadeAndPairWall.lean`](../Collatz/Theory/PrimeCancellationPadeAndPairWall.lean) | Overlapping-window potential `Φ(h, c)` breaking `2.3958 → 2.3759` (`86`/`135` floors) & T15 3-log threshold collapse `n = 1740 → 295` |
 | T17 | [`SharperThreeLogBaker.lean`](../Collatz/Theory/SharperThreeLogBaker.lean) | **`2.4 × 10^{13}×` 3-log Baker collapse** (`63,600,000 n^3 H`, `n = 128`), cap-free `three_log_baker_global_unconditional`, all-`m` `three_log_all_m_global`, & `t17_bit_loss_wall` |
+| T18 | [`SharperZeroEstimateAndFeldman.lean`](../Collatz/Theory/SharperZeroEstimateAndFeldman.lean) | **3D Bézout on `ℙ¹ × ℙ¹ × ℙ¹` (Krull's height theorem) + Feldman binomial polynomials (`99` thms):** collapses 3-log Baker to **`1,980,000 n^2 H`** (`n = 76`, `log₂ E = 35.41`, `2.236×10^{17}×` sharper than T15) & `t18_bit_loss_wall` |
+| T19 | [`PadicLinearFormsAndPrimePowerDens.lean`](../Collatz/Theory/PadicLinearFormsAndPrimePowerDens.lean) | **Exact `p`-adic logarithm & linear-form valuation theory on `1 + p ℤ`** + unconditional zero-floor/zero-Baker exclusion of square & **`62.5%` (`5/8`) of prime-power Collatz denominators** (`{1, 7, 11, 17, 19} mod 24`) |
 
-### C. Cycle Exclusions & Diophantine Rigidity (30 primary modules + 215 zero-import shard files)
+### C. Cycle Exclusions & Diophantine Rigidity (31 primary modules + 215 zero-import shard files)
 - [`Wave1/DiophantineCycles.lean`](../Collatz/Wave1/DiophantineCycles.lean) — Exact cycle equation, `short_cycle` (`1 ≤ k ≤ 16`), mixed-block exclusions
 - [`Wave2/CycleRigidity.lean`](../Collatz/Wave2/CycleRigidity.lean) — Superlinear cycle-span (`cycle_span_power_twenty`), `short_cycle_305`, 1-circuit `k ≥ 10,590,737`
 - [`Wave3/TwoSidedCycles.lean`](../Collatz/Wave3/TwoSidedCycles.lean) — Unconditional 1–5 circuit cutoff `> 2.90 × 10²⁹`, denominator-free stopping depth, arc-splitting bound
@@ -128,10 +130,11 @@ All five original Wave 15 PR targets (`m = 72/73` unconditional closure, general
 - [`Wave18/EscapeDriftAndUniversalMultiSwap.lean`](../Collatz/Wave18/EscapeDriftAndUniversalMultiSwap.lean) — `3n+1` vs `5n+1` escape-drift separation, smooth multi-swap algebra, **Bařina `2^71` Raney `1 ≤ r ≤ 43`** (`> 17.59T` classes)
 - [`Wave18/SeventyFourPinningAndEscapeDecay.lean`](../Collatz/Wave18/SeventyFourPinningAndEscapeDecay.lean) — **`m = 74` unique pinning** (`q_21` enters at `m = 75`), algebraic Chernoff decay (`0` vs `> 1/2`), `> 41.5037%` `x ≡ 3 (mod 4)` density
 - [`Wave19/EliahouHercherCyclesAndThreeNPlusD.lean`](../Collatz/Wave19/EliahouHercherCyclesAndThreeNPlusD.lean) — **Frozen-`iter` Eliahou–Hercher `L ≥ 492,531` unconditional & `L ≥ 186,265,759,595` under `RawFloor 71`**, unique decomposition below `q_23`, & 25 certified primitive `3n + d` cycles
+- [`Wave21/HigherConvergentsAndStubbornPrimes.lean`](../Collatz/Wave21/HigherConvergentsAndStubbornPrimes.lean) — Zero-Baker/zero-`RawFloor` all-`m` exclusions through `q_7 = (306, 485)` & `K ≤ 970`, plus complete `< 2M` prime-order anatomy & small-prime insufficiency witnesses for `D(q_7)..D(q_21)` & `D(q_21 + q_22)`
 
-*(30 primary modules in Section C + 215 zero-import shard files.)*
+*(31 primary modules in Section C + 215 zero-import shard files.)*
 
-### D. Density, Tao's Theorem 1.3, Escape, Rewriting, Backward Tree & Automaticity (34 modules)
+### D. Density, Tao's Theorem 1.3, Escape, Rewriting, Backward Tree & Automaticity (37 primary modules + 19 `k = 12` pure-core shards)
 - [`Wave1/AdelicSpectral.lean`](../Collatz/Wave1/AdelicSpectral.lean) — `ParityBijection`, modular periodicity, finite-quotient spectral obstruction
 - [`Wave1/ReverseTree.lean`](../Collatz/Wave1/ReverseTree.lean) — Stopping-time equivalences, residual-8 reduction, fixed-horizon impossibility
 - [`Wave2/EscapeObstruction.lean`](../Collatz/Wave2/EscapeObstruction.lean) — `no_escape_iff_infinite_jumps`, expanding-block divisibility, factor-dictionary growth (kills Sturmian escape)
@@ -166,6 +169,9 @@ All five original Wave 15 PR targets (`m = 72/73` unconditional closure, general
 - [`Wave19/KrasikovLagariasLPAndReachOne81.lean`](../Collatz/Wave19/KrasikovLagariasLPAndReachOne81.lean) — **Zero-floor-loss discrete Abel-summation Krasikov–Lagarias `π_1(N) ≥ c · N^{21/25}` (`0.84`)** (all `118,098` classes mod `3^{11}`)
 - [`Wave20/TaoThreeAdicMeasureAndFourier.lean`](../Collatz/Wave20/TaoThreeAdicMeasureAndFourier.lean) — Tao (2022) projective `ℤ₃` measure (`L^∞ ≤ (2/3)^m`, `L^2 ≤ (5/9)^m`), exact Eq. (6.1) Fourier recursion, Parseval & `ℤ₅` comparison
 - [`Wave20/SyracusePushforwardAndSpectralGap.lean`](../Collatz/Wave20/SyracusePushforwardAndSpectralGap.lean) — Uniform spectral gaps `≤ 1/√3` (`m ≥ 1`), `≤ 1/7` (`m ≥ 2`), `≤ 1/15` (`m ≥ 3`), Syracuse AP bijection, pushforward multiplicity & Korec entropy wall
+- [`Wave21/KrasikovBeyond84AndPrimalWall.lean`](../Collatz/Wave21/KrasikovBeyond84AndPrimalWall.lean) (+ `Krasikov12Core.lean` + 18 pure-core shards) — **NEW WORLD RECORD `π_1(N) ≥ c · N^{17/20}` (`0.85` > Krasikov–Lagarias `0.84`!)** & universal all-`k` primal ceiling (`< 1`)
+- [`Wave21/TaoPrimitiveDecayAndRenewal.lean`](../Collatz/Wave21/TaoPrimitiveDecayAndRenewal.lean) — Exact cube-root-of-unity fiber-folding on Eq. (6.1), `≤ 1/31` (`m ≥ 4`) primitive Fourier bound & two-stage `3`-adic log-weight transfer
+- [`Wave21/SyracuseConcentrationAndBoundedGlides.lean`](../Collatz/Wave21/SyracuseConcentrationAndBoundedGlides.lean) — Exact Syracuse independence (`E = Var = 2K`), two-sided `(3/4)^K` vs `(5/4)^K` drift LLN & almost-all bounded peak glides (`≤ n^{1+ε}`) before `< n^{4/5}`
 
 ### E. Cycle & Divergence Forcing (18 modules)
 - [`Wave5/CycleForcingAlgebraic.lean`](../Collatz/Wave5/CycleForcingAlgebraic.lean) — 1,081,456-step primitive rational cycle (99.24% cancellation), common-rise ceiling, prefix obstruction
@@ -205,4 +211,4 @@ All five original Wave 15 PR targets (`m = 72/73` unconditional closure, general
 - [`Wave16/Wave16RedTeam.lean`](../Collatz/Wave16/Wave16RedTeam.lean)
 - [`Wave17/Wave17RedTeam.lean`](../Collatz/Wave17/Wave17RedTeam.lean)
 
-*(Module count check: 2 Core + 19 Theory + 30 Cycle Exclusions + 34 Density/Tao/Escape/Rewriting/Automaticity + 18 Cycle/Divergence Forcing + 16 Red-Team = **119 primary modules** + **215 zero-import shard files** = **334 Lean files**.)*
+*(Module count check: 2 Core + 21 Theory + 31 Cycle Exclusions + 37 Density/Tao/Escape/Rewriting/Automaticity + 18 Cycle/Divergence Forcing + 16 Red-Team = **125 primary modules** + **234 zero-import/pure-core shard files** = **359 Lean files**.)*
