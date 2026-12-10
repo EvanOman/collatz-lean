@@ -109,3 +109,4 @@ import Collatz.Wave18.SeventyFourPinningAndEscapeDecay
 import Collatz.Wave19.TerrasKorecPowerSavingAndEnvelopes
 import Collatz.Wave19.ReachOnePowerLowerBound
 import Collatz.Wave19.TwoAdicConjugacyAndBohmSontacchi
+import Collatz.Wave19.ConwayFractranAndStoppingBounds
