@@ -103,3 +103,5 @@ import Collatz.Wave17.GlobalSixPertAndStripSwaps
 import Collatz.Wave17.OddFloor190537AndSeventyThree
 import Collatz.Wave17.MultiSwapCorridorAndEscapeDensity
 import Collatz.Wave18.SeventyThreeCorridorAndDensity
+import Collatz.Wave18.SeventyThreeExcluded
+import Collatz.Wave18.EscapeDriftAndUniversalMultiSwap
