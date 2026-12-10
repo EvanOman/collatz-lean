@@ -95,3 +95,6 @@ import Collatz.Wave15.MultiPerturbationExclusion
 import Collatz.Wave15.FlatWordCorridorAndBoundedRise
 import Collatz.Wave16.ChristoffelCocycleAndFourPert
 import Collatz.Wave16.AlternatingFourPertAndFloorTable
+import Collatz.Wave16.SeventyTwoUnconditional
+import Collatz.Wave16.Wave16RedTeam
+import Collatz.Wave17.ThreeCircuitWindowAndSixPert
