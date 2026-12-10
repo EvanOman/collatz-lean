@@ -94,3 +94,4 @@ import Collatz.Wave15.ConvergentCloseCorridor
 import Collatz.Wave15.MultiPerturbationExclusion
 import Collatz.Wave15.FlatWordCorridorAndBoundedRise
 import Collatz.Wave16.ChristoffelCocycleAndFourPert
+import Collatz.Wave16.AlternatingFourPertAndFloorTable
