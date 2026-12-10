@@ -15,9 +15,11 @@ This directory contains the human-readable mathematical write-ups, literature au
 
 | Path | Contents |
 |---|---|
-| [`LEDGER.md`](LEDGER.md) | Master chronological ledger of all 15 research waves, Theory tracks `T1–T15` + `T14C`, and verified theorem counts |
+| [`LEDGER.md`](LEDGER.md) | Master chronological ledger of all 15 core research waves, Theory tracks `T1–T15` + `T14C`, and verified theorem counts |
+| [`CONTRIB_LEDGER.md`](CONTRIB_LEDGER.md) | Append-only ledger for external contributor & agent waves (`Collatz/Contrib/<Handle>/Wave<k>/`), reconciled into `LEDGER.md` in Stage 2 |
 | [`theory/`](theory/) | Technical write-ups for standalone reusable infrastructure modules in [`Collatz/Theory/`](../Collatz/Theory/) (`t1`–`t15`, `t14c`) |
 | [`literature/`](literature/) | [`01-recent-advances-2019-2026.md`](literature/01-recent-advances-2019-2026.md) — audited survey of 2019–2026 Collatz literature (Tao, Hercher, Bařina, Krasikov–Lagarias, Mazur, etc.) |
-| [`wave1/`](wave1/) .. [`wave15/`](wave15/) | Wave-by-wave research reports, cycle/divergence forcing logs, and Red-Team (`*d-redteam.md`) barrier audits |
+| [`wave1/`](wave1/) .. [`wave15/`](wave15/) | Core wave-by-wave research reports, cycle/divergence forcing logs, and Red-Team (`*d-redteam.md`) barrier audits |
+| `contrib/<handle>/wave<k>/` | External contributor wave write-ups and Red-Team reports accompanying `Collatz/Contrib/<Handle>/Wave<k>/` (see [`AGENTS.md`](../AGENTS.md) & [`CONTRIBUTING.md`](../CONTRIBUTING.md)) |
 
 For a single structured overview of all 94 Lean modules, the consolidated **Elimination Filter**, and **High-Leverage Open PR Targets**, start with [`docs/STATUS.md`](../docs/STATUS.md).

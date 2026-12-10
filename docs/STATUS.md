@@ -30,7 +30,7 @@ Before proposing a new theorem or proof strategy, check this table. Every mechan
 
 ## 2. High-Leverage Open PR Targets
 
-These are concrete, well-scoped open problems directly anchored to existing verified modules:
+These are concrete, well-scoped open problems directly anchored to existing verified modules. External contributors and coding agents should place new work under `Collatz/Contrib/<Handle>/Wave<k>/`, log their wave in [`research/CONTRIB_LEDGER.md`](../research/CONTRIB_LEDGER.md), and follow the wave-based Red-Team & Two-Stage Reconciliation workflow in [`AGENTS.md`](../AGENTS.md) and [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 1. **Unconditional 72-Circuit Closure (`m ≥ 73`):**
    - Wave 14A (`seventy_two_exponents_pinned`) already pinned every hypothetical `≤ 72`-circuit cycle to the single exponent pair `(K, S) = (397,573,379, 630,138,897)` with valley `< 2^35`, and provides the exact hooks `seventy_two_of_raw_two_pow_35` and `seventy_two_of_stubborn_cut`.

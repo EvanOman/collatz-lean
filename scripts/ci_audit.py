@@ -43,6 +43,7 @@ TOP_LEVEL_DOCS = (
     "CONTRIBUTING.md",
     "AGENTS.md",
     "research/README.md",
+    "research/CONTRIB_LEDGER.md",
     "scripts/README.md",
 )
 

@@ -3,7 +3,13 @@ name: Lean Build & Axiom Audit
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
   pull_request:
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
   workflow_dispatch:
 
 concurrency:
@@ -14,7 +20,11 @@ jobs:
   build:
     name: Build & Verify Lean 4 Library
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
+    env:
+      # Cap concurrent Lean worker threads so multiple heavy decide+kernel
+      # modules do not exceed the 16 GiB runner RAM and thrash swap.
+      LEAN_NUM_THREADS: "2"
 
     steps:
       - name: Checkout repository
@@ -45,6 +55,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          nproc && free -h
           lake build 2>&1 | tee build.log
 
       - name: Audit #print axioms output

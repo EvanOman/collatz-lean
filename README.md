@@ -66,14 +66,17 @@ collatz-lean/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 17 reusable Lean 4 + Mathlib4 theory modules (T1–T15, T14C, L1)
-│   └── Wave1/ .. Wave15/        # 75 research, cycle-exclusion, density, forcing & red-team modules
+│   ├── Wave1/ .. Wave15/        # 75 core research, cycle-exclusion, density, forcing & red-team modules
+│   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
 │   └── STATUS.md                # Full 94-module index, Elimination Filter & Open PR Targets
 ├── research/
 │   ├── README.md                # Guide to research write-ups & epistemic status tags
-│   ├── LEDGER.md                # Chronological wave-by-wave research & proof ledger
+│   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
+│   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
 │   ├── theory/                  # Technical reports for Theory tracks T1–T15 & T14C
-│   ├── wave1/ .. wave15/        # Wave research reports & red-team audits
+│   ├── wave1/ .. wave15/        # Core wave research reports & red-team audits
+│   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/
 │   ├── README.md                # Guide to exact-arithmetic Python/C scripts & CI audit
@@ -114,9 +117,10 @@ lake env lean Collatz/Wave15/FlatWordCorridorAndBoundedRise.lean
 Pull requests that add kernel-checked Lean 4 theorems, close open targets, sharpen existing bounds, or formalize new proof barriers are warmly welcomed from both human mathematicians and autonomous coding agents:
 
 1. **Read the current frontier & killed routes first:** [`docs/STATUS.md`](docs/STATUS.md) lists every module, the complete **Elimination Filter** of dead-end proof mechanisms, and concrete **High-Leverage Open PR Targets**.
-2. **Follow the PR contract:**
+2. **Use the collision-free wave workflow (`Collatz/Contrib/`):**
+   - Run orthogonal tracks in tension (positive proof, permanent theory, control-map disproof, and mandatory red-team), place modules under `Collatz/Contrib/<Handle>/Wave<k>/`, register imports in [`Collatz.lean`](Collatz.lean), and log a row in [`research/CONTRIB_LEDGER.md`](research/CONTRIB_LEDGER.md). Merged `Contrib` waves are reconciled into core waves, `docs/STATUS.md`, and `research/LEDGER.md` via our Two-Stage Reconciliation Protocol.
    - Humans: [`CONTRIBUTING.md`](CONTRIBUTING.md)
-   - Coding agents: [`AGENTS.md`](AGENTS.md)
+   - Coding agents & multi-agent teams: [`AGENTS.md`](AGENTS.md)
 3. **Pass CI before opening a PR:** `python3 scripts/ci_audit.py --check-links` and clean `lake env lean <your_module>` / `lake build` with zero `sorry`, zero warnings, targeted Mathlib imports, and standard-only `#print axioms`.
 
 ---
