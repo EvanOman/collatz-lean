@@ -145,3 +145,5 @@ import Collatz.Wave26.RaneyExcursionTypicalWordCycles
 import Collatz.Wave26.GlobalIntegralityAndCarryDivergence
 import Collatz.Wave27.ExponentialRaneyExcursionTail
 import Collatz.Wave27.SublinearAperiodicDivergenceAndCarryCoupling
+import Collatz.Wave28.SFreeExcursionTailAndForcing
+import Collatz.Wave28.SturmianMahlerCarryAndMultiDefect
