@@ -22,6 +22,7 @@ import Collatz.Theory.SharperThreeLogBaker
 import Collatz.Theory.SharperZeroEstimateAndFeldman
 import Collatz.Theory.PadicLinearFormsAndPrimePowerDens
 import Collatz.Theory.PadicBakerAndInterpolation
+import Collatz.Theory.SharpPadicBakerAndWieferich
 import Collatz.Wave1.DiophantineCycles
 import Collatz.Wave1.AdelicSpectral
 import Collatz.Wave1.ReverseTree
@@ -130,3 +131,8 @@ import Collatz.Wave22.KrasikovThirteenAndComparativeLP
 import Collatz.Wave22.FunctionFieldCollatzAndCarryBarrier
 import Collatz.Wave22.MonksAPSufficiencyAndInverseSemigroup
 import Collatz.Wave22.UnconditionalSmoothDenominatorExclusion
+import Collatz.Wave23.TwoWindowAndDiscrepancyExclusions
+import Collatz.Wave23.TaoSuperPolynomialDecayAndRenewal
+import Collatz.Wave23.AsymptoticKrasikovAndTransferSpectrum
+import Collatz.Wave23.HammingWeightStoppingAndBranching
+import Collatz.Wave24.SmallQuotientAndSemiconvergentExclusions
