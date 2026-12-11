@@ -147,3 +147,6 @@ import Collatz.Wave27.ExponentialRaneyExcursionTail
 import Collatz.Wave27.SublinearAperiodicDivergenceAndCarryCoupling
 import Collatz.Wave28.SFreeExcursionTailAndForcing
 import Collatz.Wave28.SturmianMahlerCarryAndMultiDefect
+import Collatz.Wave29.BenfordPopcountAndCriticalDriftObstructions
+import Collatz.Wave29.Wave29RedTeam
+import Collatz.Wave30.ModularCycleDivisibilityAndClusterSuppression
