@@ -136,3 +136,5 @@ import Collatz.Wave23.TaoSuperPolynomialDecayAndRenewal
 import Collatz.Wave23.AsymptoticKrasikovAndTransferSpectrum
 import Collatz.Wave23.HammingWeightStoppingAndBranching
 import Collatz.Wave24.SmallQuotientAndSemiconvergentExclusions
+import Collatz.Wave24.NonFlatSBDescentAndGeneralCycles
+import Collatz.Wave24.CoupledTwoAdicDivergenceAndMahler
