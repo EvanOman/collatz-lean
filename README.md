@@ -1,6 +1,6 @@
 # collatz-lean
 
-**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,314 kernel-checked public theorems across 143 primary modules (+ 271 zero-import/pure-core shard files = 414 Lean files).**
+**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,344 kernel-checked public theorems across 145 primary modules (+ 271 zero-import/pure-core shard files = 416 Lean files).**
 
 > **Epistemic Status: `Collatz.Conjecture` remains OPEN.**
 > Nothing in this repository proves or disproves the Collatz conjecture. Every result is classified transparently into kernel-verified Lean theorems, exact-arithmetic computational evidence, formalized proof barriers, and open bottlenecks.
@@ -34,10 +34,11 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
+- **LANDMARK — FIRST TEST-14 TYPICAL-WORD CYCLE EXCLUSION (`> 91%` Unconditional at `q_13`, `> 90%–99.999999%` Through `q_35` = `397.5` Quadrillion Under `RawFloor 71`!):** **Wave 26A** ([`Wave26/RaneyExcursionTypicalWordCycles.lean`](Collatz/Wave26/RaneyExcursionTypicalWordCycles.lean)) passes Wave 25R's **Test 14 Typical-Word Entropy Gate** for the first time with zero measure theory and zero Stirling: proves coprimality-free `3 x_min D / 2^S ≤ excursionPot S K b` on frozen `Collatz.iter` and proves a **universal pure-combinatorial average bound `E[excursionPot] ≤ 105`** (`excursionPot_sum_le_105`, completely independent of `K, S`), excluding **`≥ 91.2%` at `q_13` (`≥ 53.5%` at `q_15`, `≥ 99.84%` at `q_11` & `q_13 + q_11`) unconditionally** and **`≥ 99.999998%` at `q_23` (`137.5B`) all the way to `≥ 90.2%` at `q_35` (`397.56` quadrillion odd steps!) under `RawFloor 71`** — forming the exact high-excursion dual half of the vise opposite Waves 24A–25A (`wave26a_honest_wall`).
 - **LANDMARK: Universal Aperiodic Reduced-Subword Cancellation (`2^M` Aperiodic & Cube-Free Thue–Morse Bans!), Periodic-Subword & Non-Flat `SBState` Descent:**
   - **Wave 25A** ([`Wave25/AperiodicReducedSubwordExclusions.lean`](Collatz/Wave25/AperiodicReducedSubwordExclusions.lean)) generalizes cancellation to **ANY** nonempty subword `T` (periodic or completely aperiodic) via `g = gcd(|D(T)|, C(T))`: proves exponential cancellation `G_M ∣ gcd(|D(T)|, C(T))` across **`2^M` strictly aperiodic, non-square, non-Sturmian complemented-pair subwords `w(ε) ++ w(¬ε)`**, general `r`-fold balanced tuples, and **overlap-free / cube-free Thue–Morse subwords `T_n`** — banning them at `O(log K)` length (`70–126` odd steps) and proving **`68.0%–71.6%` completely unrestricted linear-density aperiodic exclusions** (`≥ 2^{25.64B}` words at `q_23`) across **every** signature `(K, S)` on frozen `Collatz.iter` (passing Tests 8–10, with `D₀ < 0` breaking `3n + 1` vs `3n - 1` sign symmetry).
   - **Wave 24D** ([`Wave24/UniversalPeriodicSubwordExclusions.lean`](Collatz/Wave24/UniversalPeriodicSubwordExclusions.lean)) proves convergent-free, Christoffel-free periodic-subword exclusions (`77.3%–87.2%` unrestricted & `28–56`-step `O(log K)` bans on 8 blocks); **Wave 24A–24B** ([`Wave24/SmallQuotientAndSemiconvergentExclusions.lean`](Collatz/Wave24/SmallQuotientAndSemiconvergentExclusions.lean), [`Wave24/NonFlatSBDescentAndGeneralCycles.lean`](Collatz/Wave24/NonFlatSBDescentAndGeneralCycles.lean)) prove non-flat `SBState` modular descent (`M = 143..640` out of `137.5B`, `99.925%–99.9999995%` non-flat `B = 1` & `60.8%–71.7%` unrestricted).
-- **Coupled Archimedean + `2`-Adic `c_∞` / Mahler-`3/2` Divergent-Orbit Theory on Frozen `Collatz.iter`:** **Wave 24C** ([`Wave24/CoupledTwoAdicDivergenceAndMahler.lean`](Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean)) proves the exact product-sum law `(2^{S_K}/3^K) x_K = x_0 ∏ (1 + 1/(3 x_j)) = x_0 + ∑ 2^{S_j}/3^{j+1}`, `c_∞ < ∞ ↔ ∑ 1/x_j < ∞`, strict monotonicity reversal on `3n - 1`, exact **`3n - 1` shadow recurrence `2^{a_K} T_{K+1} = 3 T_K - 1`** on the Mahler tail `T_K > 1`, impossibility of bounded-denominator/repeating/periodic shadows (`¬ T_K → 1`, bounce-back `> 5/3`), unconditional `lim sup S_K / K ≤ log₂ 3`, and explicit `2`-adic box-counting dimension **`≤ 21/22 < 1`** vs. `> 1/2` exponential growth on `5n + 1`.
+- **Coupled Archimedean + `2`-Adic `c_∞` / Mahler-`3/2` Divergent-Orbit Theory, First Test-15 Victory & Exact `M_K = K (log₂ 3 - 1) + O(1)` Law:** **Wave 24C** ([`Wave24/CoupledTwoAdicDivergenceAndMahler.lean`](Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean)) and **Wave 26B** ([`Wave26/GlobalIntegralityAndCarryDivergence.lean`](Collatz/Wave26/GlobalIntegralityAndCarryDivergence.lean)) prove the exact product-sum law `c_∞ < ∞ ↔ ∑ 1/x_j < ∞`, `3n - 1` monotonicity reversal, `3n - 1` shadow recurrence `2^{a_K} T_{K+1} = 3 T_K - 1`, `2`-adic box-counting dimension **`≤ 21/22 < 1`**, the exact **Slow (`c_∞ = ∞` ⇒ `S_K / K → log₂ 3`) vs. Exponential (`c_∞ < ∞`) Divergence Dichotomy**, global `2^{L · S(p) + 1}` integrality locks refuting linear-gap aperiodic Mahler shadows (`wave26b_kills_linear_gap_aperiodic_shadows`, **first Test-15 victory!**), and the exact `S_K`-cancelling carry law proving **universal asymptotic MSB-carry density `M_K / K → log₂ 3 - 1 ≈ 58.49625%`** on every divergent orbit (`c_∞ < ∞ ↔ BddAbove {M_K - K (log₂ 3 - 1)}`).
 - **Unconditional 73-circuit exclusion (`≥ 74` maximal circuits), `m = 74` pinning, & Eliahou–Hercher frozen-`iter` cycle lengths (`≥ 492,531` unconditional; `≥ 186.26B` under `RawFloor 71`):** `seventy_three_circuits_excluded`, `min_nontrivial_cycle_circuits_ge_74`, and `seventy_three_anchored_to_frozen_iter` ([`Collatz/Wave18/SeventyThreeExcluded.lean`](Collatz/Wave18/SeventyThreeExcluded.lean), [`Wave20/Wave20RedTeam.lean`](Collatz/Wave20/Wave20RedTeam.lean)) unconditionally exclude every nontrivial positive cycle (`∉ {1, 2, 4}`) with `≤ 73` maximal circuits — **6 full circuits past Simons–de Weger (2005, 68 circuits)** completely inside Lean's kernel via 149 import-free shards; Wave 18D (`seventy_four_exponents_pinned`) uniquely pins `m = 74` to `(397,573,379, 630,138,897)`. Wave 19G ([`Wave19/EliahouHercherCyclesAndThreeNPlusD.lean`](Collatz/Wave19/EliahouHercherCyclesAndThreeNPlusD.lean)) proves zero-flatness frozen-`iter` period floors `L ≥ 492,531` unconditional and **`L ≥ 186,265,759,595`** under `RawFloor 71`.
 - **Unconditional `P⁺(2^S - 3^K) ≥ 4001` (Past Both Known Wieferich Primes `1093` & `3511`!) & All-`ℕ` `popcount ≤ 6` Stopping-Time Floor (`popcount(x_min) ≥ 7`):** Combining T19's `p`-adic logarithm, **Theory T21**'s true `O(p / (log₃ p)²)` Yu/Bugeaud–Laurent-style `p`-adic Baker theorem (`49,963×` sharper than T20 at `p = 4001`, formalizing `wieferich_prime_1093`, `wieferich_prime_3511`, `mirimanoff_prime_11`, [`Collatz/Theory/SharpPadicBakerAndWieferich.lean`](Collatz/Theory/SharpPadicBakerAndWieferich.lean)), and Wieferich-safe 2D Gauss lattices, `collatz_cycle_den_largest_prime_ge_4001` proves every nontrivial Collatz cycle denominator has a prime factor **`q ≥ 4001`** (zero `RawFloor`, zero shards, all 548 odd primes `5 ≤ p ≤ 3989` excluded). Wave 23D ([`Wave23/HammingWeightStoppingAndBranching.lean`](Collatz/Wave23/HammingWeightStoppingAndBranching.lean)) proves every `n > 1` with `popcount n ≤ 6` strictly drops in `≤ 349` steps (`collatz_popcount_le_6_finite_stopping_time`), forcing **`popcount(x_min) ≥ 7`** on every nontrivial cycle and divergent orbit and separating `3n + 1` from both `3n - 1` (`5, 17`) and `5n + 1` (`17, 13`) already at `popcount = 2`.
 - **NEW WORLD RECORD — Krasikov–Lagarias `π_1(N) ≥ c · N^{43/50}` (`N^{0.86}`), `p = 3` Uniqueness Across All Odd `p n + 1` Maps & Monks AP `N^{0.85}` Density:** `krasikov_lagarias_reach_one_86` ([`Wave22/KrasikovThirteenAndComparativeLP.lean`](Collatz/Wave22/KrasikovThirteenAndComparativeLP.lean)) kernel-certifies all **`1,062,882`** classes mod `3^{13}` (36 pure-core shards) alongside `3n - 1` `0.86` mirror barriers on `basin{5}`/`{17}` and `5n + 1` universal `< 0.652` separation. Wave 23C ([`Wave23/AsymptoticKrasikovAndTransferSpectrum.lean`](Collatz/Wave23/AsymptoticKrasikovAndTransferSpectrum.lean)) proves **`p = 3` is the unique odd multiplier** whose Krasikov–Lagarias uniform primal ceiling reaches `1` (all `p ≥ 5` satisfy `< 4/p → 0`), exact `L^1` conservation (`lim α*(k) = 1 ↔ lim topDigitOsc = 0`), and closed-form all-`k` gap `alphaStar k ≤ 1 - 1/(32 · 7^(k-2))`. Wave 22C ([`Wave22/MonksAPSufficiencyAndInverseSemigroup.lean`](Collatz/Wave22/MonksAPSufficiencyAndInverseSemigroup.lean)) proves **full Monks (2006) universal AP sufficiency**, `N^{0.85}` density in EVERY AP `A ℕ + B`, and Farkas (2005) solvable twins.
@@ -67,12 +68,12 @@ See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave17/17f-redteam.md`](re
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library reaching all 414 Lean files (143 primary + 271 shard files)
+├── Collatz.lean                 # Root Lake library reaching all 416 Lean files (145 primary + 271 shard files)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 23 reusable Lean 4 + Mathlib4 theory modules (T1–T21, T14C, L1; 1,197 thms)
-│   ├── Wave1/ .. Wave25/        # 118 primary wave modules + 271 zero-import/pure-core shard files
+│   ├── Wave1/ .. Wave26/        # 120 primary wave modules + 271 zero-import/pure-core shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
 │   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
@@ -81,7 +82,7 @@ collatz-lean/
 │   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
 │   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
 │   ├── theory/                  # Technical reports for Theory tracks T1–T21 & T14C
-│   ├── wave1/ .. wave25/        # Core wave research reports & red-team audits
+│   ├── wave1/ .. wave26/        # Core wave research reports & red-team audits
 │   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/
@@ -107,7 +108,7 @@ lake exe cache get
 # 2. Run fast static & hygiene checks (< 2s)
 python3 scripts/ci_audit.py --check-links
 
-# 3. Build and kernel-verify all 143 primary modules (+ 271 shards)
+# 3. Build and kernel-verify all 145 primary modules (+ 271 shards)
 lake build
 
 # 4. Single-file verification (fast iteration when working on one module)

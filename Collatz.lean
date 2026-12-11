@@ -141,3 +141,5 @@ import Collatz.Wave24.CoupledTwoAdicDivergenceAndMahler
 import Collatz.Wave24.UniversalPeriodicSubwordExclusions
 import Collatz.Wave25.AperiodicReducedSubwordExclusions
 import Collatz.Wave25.Wave25RedTeam
+import Collatz.Wave26.RaneyExcursionTypicalWordCycles
+import Collatz.Wave26.GlobalIntegralityAndCarryDivergence

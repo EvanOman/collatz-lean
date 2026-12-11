@@ -2,7 +2,7 @@
 
 > **Current Status:** `Collatz.Conjecture` ([`Collatz/Statement.lean`](../Collatz/Statement.lean), SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`) remains **OPEN** — neither proved nor disproved.
 >
-> **Verified Baseline:** **6,314 kernel-checked public theorems** across **143 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **414 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+> **Verified Baseline:** **6,344 kernel-checked public theorems** across **145 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **416 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -34,7 +34,7 @@ Before proposing a new theorem or proof strategy, check this table. Every mechan
 | **Carry-free `𝔽_2[t]` / parity-vector / degree-boundedness arguments** | Carry-free `3n + b` (`b = 13, 31, 35`) in `𝔽_2[t]` has zero divergence, exact `X`-adic parity bijection, and exact Böhm–Sontacchi equations yet certified nontrivial primitive cycles; carry-free `5n + 1` has infinitely many primitive cycles of every period `2^m` | `carry_blindness_barrier`, `ffStepB_certified_nontrivial_cycles`, `ffStep5_infinitely_many_primitive_cycles` | [`Wave22/FunctionFieldCollatzAndCarryBarrier.lean`](../Collatz/Wave22/FunctionFieldCollatzAndCarryBarrier.lean) |
 | **Universal AP sufficiency / backward-tree transitivity alone** | Monks AP sufficiency & backward-tree transitivity hold identically on `3n - 1` and `5n + 1`, where every arithmetic progression `A ℕ + B` hits all three disjoint basins infinitely often | `ap_sufficiency_basin_mixing_barrier`, `three_n_minus_one_ap_hits_all_three_basins`, `five_n_plus_one_ap_hits_all_three_basins` | [`Wave22/MonksAPSufficiencyAndInverseSemigroup.lean`](../Collatz/Wave22/MonksAPSufficiencyAndInverseSemigroup.lean) |
 | **Wave 18C band-strip sign-only bounds, 18D threshold comparisons & Terras horizon counts** | 18C's non-flat `{(3,2),(4,2)}` band-strip bound is sign-only silent (same 17F `hunbal` effect; `q_v`-pinning & `S`-unit parts remain non-vacuous); 18D Chernoff compares thresholds not maps; `escaping_set_zero_upper_density` counts non-dropping starts by horizon (`x ↦ 4x + 1` shifts escaping orbits) | `mixed_sign_32_42_band_strip_bound_is_silent`, `chernoff_separation_is_a_threshold_not_a_map`, `seventy_three_anchored_to_frozen_iter` | [`Wave20/Wave20RedTeam.lean`](../Collatz/Wave20/Wave20RedTeam.lean) |
-| **Single-subword `\|R\| < D` typical-word entropy gap (`Test 14`), `g = 1` wall & 7 pruned incremental tracks** | Any forbidden subword family `F` of length `L` with `K · \|F\| < 2^{L - 1}` is avoided by `> 50%` of `{0,1}^K` (`328 K^2 < 3^L` always forces `10 K < 2^L`, so `24B/24D/25A` miss `> 99.998%` of typical `binom(S-2, K-1)` words; `24D` `f ↑` inverts word entropy); `g = 1` blocks give zero gain; `wave25r_pruned_dead_ends_sealed` formally seals all 7 pruned incremental tracks | `union_bound_subword_avoidance`, `wave25r_subword_entropy_gap`, `wave25r_wave24d_asymptotic_k2_overshoot`, `wave25a_honest_wall`, `wave25r_pruned_dead_ends_sealed` | [`Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean), [`Wave25/AperiodicReducedSubwordExclusions.lean`](../Collatz/Wave25/AperiodicReducedSubwordExclusions.lean) |
+| **Single-subword `\|R\| < D` typical-word entropy gap (`Test 14`), Raney flat-word wall & sublinear-gap `aperSeq` wall (`Test 15`)** | Any single-subword family `F` with `K · \|F\| < 2^{L - 1}` misses `> 50%` of `{0,1}^K` (`328 K^2 < 3^L` ⇒ `10 K < 2^L`); conversely, Wave 26A's Raney Excursion filter kills `> 90%–99.999999%` of typical high-excursion words (`Test 14 PASS!`) while Christoffel/flat words survive (`excursionPot > K / 2`); Wave 26B kills linear-gap aperiodic shadows (`Test 15 PASS!`) while `aperSeq`'s `O(√K)` runs stay below `0.195 K`; `wave25r_pruned_dead_ends_sealed` seals all 7 pruned incremental tracks | `union_bound_subword_avoidance`, `wave26a_honest_wall`, `wave26b_honest_wall`, `wave25r_pruned_dead_ends_sealed` | [`Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean), [`Wave26/RaneyExcursionTypicalWordCycles.lean`](../Collatz/Wave26/RaneyExcursionTypicalWordCycles.lean), [`Wave26/GlobalIntegralityAndCarryDivergence.lean`](../Collatz/Wave26/GlobalIntegralityAndCarryDivergence.lean) |
 
 ---
 
@@ -44,22 +44,22 @@ All Wave 15, Wave 17F/20, AND Wave 22 open targets — including **beyond-50% li
 
 We have formally sealed all 7 pruned incremental tracks (`wave25r_pruned_dead_ends_sealed`) and established the **15-Test Elimination Filter** ([`research/wave25/25r-redteam-waves20-24.md`](../research/wave25/25r-redteam-waves20-24.md), adding **Test 14: Typical-Word Entropy Gate** `log₂ |F| ≥ L - log₂ K` and **Test 15: Aperiodic Integrality Gate**). Every new Wave 26+ proposal should target one of the genuinely live frontiers below:
 
-1. **Breaking the Test 14 Typical-Word Entropy Barrier (`log₂ |F| ≥ L - log₂ K` / Beyond Single-Subword `|R| < D`):**
-   - Wave 25A broke into the aperiodic frontier (`2^M` complemented-pair & cube-free Thue–Morse subwords via `g = gcd(|D(T)|, C(T))`), while Wave 25R proved that any single-subword `|R| < D` argument needing `G > 82 K^2` structurally forces `10 K < 2^L` and misses `> 99.998%` of typical `binom(S-2, K-1)` words. Wave 25R also noted `PrefixDiscrepancyLe24` is **one-sided**, so by Raney's Cycle Lemma 100% of parity words admit a `B = 0` rotation!
-   - **PR Goal:** Exploit the one-sided Raney `B = 0` rotation + global cycle integrality (`D ∣ C(w)` across ALL rotations simultaneously, or multi-cut / lattice / sum-product / `C(w) mod D` collisions rather than a single `O(log K)` subword!) to push toward a **positive-density / non-vanishing fraction of typical `binom(S-2, K-1)` parity words** (passing Test 14).
-   - *Relevant files:* [`Collatz/Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean), [`Collatz/Wave25/AperiodicReducedSubwordExclusions.lean`](../Collatz/Wave25/AperiodicReducedSubwordExclusions.lean).
+1. **Closing the Dual Vise on Cycles — Exponential Raney-Excursion Tails & Intermediate-Excursion Coupling (`T ∈ [105, K/2]`):**
+   - Wave 26A **passed Test 14** via first-moment Markov (`E[excursionPot] ≤ 105`), killing `≥ 91.2%` of all parity words at `q_13` unconditionally and `≥ 90.2%–99.999999%` through `q_35` (`397.56Q`) under `RawFloor 71`, while Waves 24A–25A kill flat/Christoffel/periodic/aperiodic-reduced low-excursion words.
+   - **PR Goal:** Upgrade Wave 26A's Markov `105 / T` bound to an **exponential tail `P(excursionPot ≥ T) ≤ C · ρ^T`** (or higher-moment / super-polynomial tail) AND attack the intermediate excursion band (`T ∈ [10^3, K/2]`) where words have neither typical Brownian excursion nor an `O(log K)` structured anchor!
+   - *Relevant files:* [`Collatz/Wave26/RaneyExcursionTypicalWordCycles.lean`](../Collatz/Wave26/RaneyExcursionTypicalWordCycles.lean), [`Collatz/Wave25/AperiodicReducedSubwordExclusions.lean`](../Collatz/Wave25/AperiodicReducedSubwordExclusions.lean).
 
-2. **Passing Test 15 — Global Integrality Coupling Beyond the Aperiodic Mahler-`3/2` Shadow Wall (`wave24c_honest_wall`):**
-   - Wave 24C established the exact `c_∞ < ∞ ↔ ∑ 1/x_j < ∞` equivalence, `3n - 1` shadow recurrence `2^{a_K} T_{K+1} = 3 T_K - 1`, `2`-adic box dimension `≤ 21/22 < 1`, and isolated the exact remaining divergence bottleneck via `aperSeq`; Wave 25R also separated slow `c_∞ = ∞` divergence (`slow_divergence_has_infinite_c_infty`).
-   - **PR Goal:** Couple `T_K` with global integrality of `x_K` across scales (or handle slow `∑ 1/x_K = ∞` divergence directly) to exclude genuinely aperiodic divergent orbits passing Test 15.
-   - *Relevant files:* [`Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean`](../Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean), [`Collatz/Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean).
+2. **Deepening Test 15 — Killing Sublinear-Gap Aperiodic Shadows (`aperSeq`, `O(√K)` Runs) & Exploiting `M_K = K (log₂ 3 - 1) + O(1)`:**
+   - Wave 26B **passed Test 15** against linear-gap aperiodic shadows (`linGapSeq`), closed Wave 25R's slow-divergence gap (`c_∞ = ∞` ⇒ `S_K / K → log₂ 3`), and proved the exact `S_K`-cancelling MSB-carry law `M_K / K → log₂ 3 - 1` (`c_∞ < ∞ ↔ BddAbove {M_K - K (log₂ 3 - 1)}`).
+   - **PR Goal:** Push global integrality past `O(K)` runs down to `O(√K)` / sublinear-gap shadows (attacking `aperSeq` directly!) or exploit `M_K - K (log₂ 3 - 1) = O(1)` to constrain binary carry propagation across scales on frozen `Collatz.iter`.
+   - *Relevant files:* [`Collatz/Wave26/GlobalIntegralityAndCarryDivergence.lean`](../Collatz/Wave26/GlobalIntegralityAndCarryDivergence.lean), [`Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean`](../Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean).
 
 3. **Asymptotic Krasikov–Lagarias `lim_{k → ∞} α*(k) = 1` vs. `< 1` via Exact `L^1` Top-Digit Oscillation (`topDigitOsc`):**
    - Wave 23C proved `lim α*(k) = 1 ↔ lim topDigitOsc(Q_k*) = 0` and `alphaStar k ≤ 1 - 1/(32 · 7^(k-2))` (note: even `lim α*(k) = 1` cannot prove `Collatz.Conjecture` because `3n - 1` shares `0.86`, but it *would* resolve Krasikov–Lagarias 2003's open conjecture and prove `π_1(N) ≫ N^{1 - ε}` for every `ε > 0`!).
 
 ---
 
-## 3. Complete Thematic Index of All 143 Primary Lean Modules (+ 271 Shard Files = 414 Files)
+## 3. Complete Thematic Index of All 145 Primary Lean Modules (+ 271 Shard Files = 416 Files)
 
 ### A. Core Target (2 modules)
 | Module | Role |
@@ -94,7 +94,7 @@ We have formally sealed all 7 pruned incremental tracks (`wave25r_pruned_dead_en
 | T20 | [`PadicBakerAndInterpolation.lean`](../Collatz/Theory/PadicBakerAndInterpolation.lean) | **From-scratch Non-Archimedean `p`-adic Baker theorem (`O((log B)^2)` for every prime `p ≥ 5` & arbitrary coprime bases)** via pure-integer `p`-adic interpolation determinant; conquers `{5, 13, 23} mod 24` & effective `P`-smooth finiteness |
 | T21 | [`SharpPadicBakerAndWieferich.lean`](../Collatz/Theory/SharpPadicBakerAndWieferich.lean) | **True `O(p / (log₃ p)²)` linear-in-`p` Yu-style `p`-adic Baker (`49,963×` sharper at `p = 4001`), formalized Wieferich primes `1093` & `3511` + Mirimanoff `11`, & unconditional `P⁺(2^S - 3^K) ≥ 4001` on frozen `Collatz.iter`** |
 
-### C. Cycle Exclusions & Diophantine Rigidity (38 primary modules + 215 zero-import shard files)
+### C. Cycle Exclusions & Diophantine Rigidity (39 primary modules + 215 zero-import shard files)
 - [`Wave1/DiophantineCycles.lean`](../Collatz/Wave1/DiophantineCycles.lean) — Exact cycle equation, `short_cycle` (`1 ≤ k ≤ 16`), mixed-block exclusions
 - [`Wave2/CycleRigidity.lean`](../Collatz/Wave2/CycleRigidity.lean) — Superlinear cycle-span (`cycle_span_power_twenty`), `short_cycle_305`, 1-circuit `k ≥ 10,590,737`
 - [`Wave3/TwoSidedCycles.lean`](../Collatz/Wave3/TwoSidedCycles.lean) — Unconditional 1–5 circuit cutoff `> 2.90 × 10²⁹`, denominator-free stopping depth, arc-splitting bound
@@ -133,10 +133,11 @@ We have formally sealed all 7 pruned incremental tracks (`wave25r_pruned_dead_en
 - [`Wave24/NonFlatSBDescentAndGeneralCycles.lean`](../Collatz/Wave24/NonFlatSBDescentAndGeneralCycles.lean) — **LANDMARK: Non-flat & unrestricted arbitrary-circuit `SBState` descent + `4.3×–7.1×` T13 arc compression (`M = 143..640` out of `137.5B`!): `99.925%–99.9999995%` non-flat `B = 1` & `60.8%–71.7%` completely unrestricted arbitrary parity words (Tests 8–10!)**
 - [`Wave24/UniversalPeriodicSubwordExclusions.lean`](../Collatz/Wave24/UniversalPeriodicSubwordExclusions.lean) — **LANDMARK: Universal convergent-free & Christoffel-free periodic-subword cancellation (`77.3%–87.2%` completely unrestricted parity words on ALL signatures `(K, S)`, `O(log K)` bans `28–56` steps on 8 blocks, explicit `3n - 1` sign-breaking, Tests 8–10!)**
 - [`Wave25/AperiodicReducedSubwordExclusions.lean`](../Collatz/Wave25/AperiodicReducedSubwordExclusions.lean) — **LANDMARK: Universal `g = gcd(|D(T)|, C(T))` reduced-subword cancellation banning `2^M` completely aperiodic complemented-pair (`w(ε) ++ w(¬ε)`), `r`-fold balanced & cube-free Thue–Morse subwords (`O(log K)` & `68.0%–71.6%` unrestricted, Tests 8–10!)**
+- [`Wave26/RaneyExcursionTypicalWordCycles.lean`](../Collatz/Wave26/RaneyExcursionTypicalWordCycles.lean) — **LANDMARK (FIRST TEST-14 PASS!): Pure-combinatorial `E[excursionPot] ≤ 105` excluding `≥ 91.2%` at `q_13` (`≥ 53.5%` at `q_15`) unconditionally & `≥ 90.2%–99.999999%` through `q_35` (`397.56Q`) under `RawFloor 71`!**
 
-*(38 primary modules in Section C + 215 zero-import shard files.)*
+*(39 primary modules in Section C + 215 zero-import shard files.)*
 
-### D. Density, Tao's Theorem 1.3, Escape, Rewriting, Backward Tree, APs, Function-Field & Popcount (44 primary modules + 56 pure-core `k = 12, 13` shards)
+### D. Density, Tao's Theorem 1.3, Escape, Rewriting, Backward Tree, APs, Function-Field & Popcount (45 primary modules + 56 pure-core `k = 12, 13` shards)
 - [`Wave1/AdelicSpectral.lean`](../Collatz/Wave1/AdelicSpectral.lean) — `ParityBijection`, modular periodicity, finite-quotient spectral obstruction
 - [`Wave1/ReverseTree.lean`](../Collatz/Wave1/ReverseTree.lean) — Stopping-time equivalences, residual-8 reduction, fixed-horizon impossibility
 - [`Wave2/EscapeObstruction.lean`](../Collatz/Wave2/EscapeObstruction.lean) — `no_escape_iff_infinite_jumps`, expanding-block divisibility, factor-dictionary growth (kills Sturmian escape)
@@ -181,6 +182,7 @@ We have formally sealed all 7 pruned incremental tracks (`wave25r_pruned_dead_en
 - [`Wave23/AsymptoticKrasikovAndTransferSpectrum.lean`](../Collatz/Wave23/AsymptoticKrasikovAndTransferSpectrum.lean) — General odd `p n + 1` KL `p = 3` uniqueness (`< 4/p → 0` for all `p ≥ 5`), transfer-operator minimax & Tao linearization, rigidity/oscillation laws, exact `L^1` conservation (`lim α*(k) = 1 ↔ lim topDigitOsc = 0`), & closed-form `alphaStar k ≤ 1 - 1/(32 · 7^(k-2))`
 - [`Wave23/HammingWeightStoppingAndBranching.lean`](../Collatz/Wave23/HammingWeightStoppingAndBranching.lean) — Exact binary-extension `popcount` stopping trees (`∀ n > 1, popcount n ≤ 6 → drop in ≤ 349 steps`), unconditional cycle/divergence floor `popcount(x_min) ≥ 7`, & direct separation from `3n - 1` / `5n + 1` at `popcount = 2`
 - [`Wave24/CoupledTwoAdicDivergenceAndMahler.lean`](../Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean) — Coupled Archimedean + `2`-adic `c_∞` product-sum theory (`c_∞ < ∞ ↔ ∑ 1/x_j < ∞`), `3n - 1` Mahler shadow recurrence `2^{a_K} T_{K+1} = 3 T_K - 1`, `2`-adic box dimension `≤ 21/22 < 1` vs `5n + 1`, & aperiodic Mahler shadow wall
+- [`Wave26/GlobalIntegralityAndCarryDivergence.lean`](../Collatz/Wave26/GlobalIntegralityAndCarryDivergence.lean) — **FIRST TEST-15 PASS!** Slow (`c_∞ = ∞` ⇒ `S_K / K → log₂ 3`) vs Exponential dichotomy, `2^{L S(p)+1}` integrality locks refuting linear-gap aperiodic shadows (`linGapSeq`), & exact `S_K`-cancelling MSB-carry law `M_K / K → log₂ 3 - 1` (`c_∞ < ∞ ↔ BddAbove`)
 
 ### E. Cycle & Divergence Forcing (18 modules)
 - [`Wave5/CycleForcingAlgebraic.lean`](../Collatz/Wave5/CycleForcingAlgebraic.lean) — 1,081,456-step primitive rational cycle (99.24% cancellation), common-rise ceiling, prefix obstruction
@@ -222,4 +224,4 @@ We have formally sealed all 7 pruned incremental tracks (`wave25r_pruned_dead_en
 - [`Wave20/Wave20RedTeam.lean`](../Collatz/Wave20/Wave20RedTeam.lean)
 - [`Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean)
 
-*(Module count check: 2 Core + 23 Theory + 38 Cycle Exclusions + 44 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount + 18 Cycle/Divergence Forcing + 18 Red-Team = **143 primary modules** + **271 zero-import/pure-core shard files** = **414 Lean files**.)*
+*(Module count check: 2 Core + 23 Theory + 39 Cycle Exclusions + 45 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount + 18 Cycle/Divergence Forcing + 18 Red-Team = **145 primary modules** + **271 zero-import/pure-core shard files** = **416 Lean files**.)*
