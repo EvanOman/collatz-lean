@@ -143,3 +143,5 @@ import Collatz.Wave25.AperiodicReducedSubwordExclusions
 import Collatz.Wave25.Wave25RedTeam
 import Collatz.Wave26.RaneyExcursionTypicalWordCycles
 import Collatz.Wave26.GlobalIntegralityAndCarryDivergence
+import Collatz.Wave27.ExponentialRaneyExcursionTail
+import Collatz.Wave27.SublinearAperiodicDivergenceAndCarryCoupling
