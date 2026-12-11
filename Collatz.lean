@@ -21,6 +21,7 @@ import Collatz.Theory.PrimeCancellationPadeAndPairWall
 import Collatz.Theory.SharperThreeLogBaker
 import Collatz.Theory.SharperZeroEstimateAndFeldman
 import Collatz.Theory.PadicLinearFormsAndPrimePowerDens
+import Collatz.Theory.PadicBakerAndInterpolation
 import Collatz.Wave1.DiophantineCycles
 import Collatz.Wave1.AdelicSpectral
 import Collatz.Wave1.ReverseTree
@@ -118,8 +119,14 @@ import Collatz.Wave19.TaoSyracuseMarkovAndLogDensity
 import Collatz.Wave19.KrasikovLagariasLPAndReachOne81
 import Collatz.Wave19.EliahouHercherCyclesAndThreeNPlusD
 import Collatz.Wave20.TaoThreeAdicMeasureAndFourier
+import Collatz.Wave20.ConvergentSwapAndDensityObstruction
+import Collatz.Wave20.Wave20RedTeam
 import Collatz.Wave20.SyracusePushforwardAndSpectralGap
 import Collatz.Wave21.KrasikovBeyond84AndPrimalWall
 import Collatz.Wave21.HigherConvergentsAndStubbornPrimes
 import Collatz.Wave21.TaoPrimitiveDecayAndRenewal
 import Collatz.Wave21.SyracuseConcentrationAndBoundedGlides
+import Collatz.Wave22.KrasikovThirteenAndComparativeLP
+import Collatz.Wave22.FunctionFieldCollatzAndCarryBarrier
+import Collatz.Wave22.MonksAPSufficiencyAndInverseSemigroup
+import Collatz.Wave22.UnconditionalSmoothDenominatorExclusion
