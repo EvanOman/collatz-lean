@@ -1,6 +1,6 @@
 # collatz-lean
 
-**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,205 kernel-checked public theorems across 140 primary modules (+ 271 zero-import/pure-core shard files = 411 Lean files).**
+**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,241 kernel-checked public theorems across 141 primary modules (+ 271 zero-import/pure-core shard files = 412 Lean files).**
 
 > **Epistemic Status: `Collatz.Conjecture` remains OPEN.**
 > Nothing in this repository proves or disproves the Collatz conjecture. Every result is classified transparently into kernel-verified Lean theorems, exact-arithmetic computational evidence, formalized proof barriers, and open bottlenecks.
@@ -34,7 +34,9 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
-- **LANDMARK: Non-Flat & Unrestricted Arbitrary-Parity-Word Stern–Brocot Modular Descent (`99.9999995%` Non-Flat `B = 1` & `60.8%–71.7%` Completely Unrestricted Parity Words!):** Building on Wave 20B (`47%`), Wave 23A (`94%–98.2%` of `K(v)`), and Wave 24A (`SBState` modular descent, `99.999998%` flat, [`Wave24/SmallQuotientAndSemiconvergentExclusions.lean`](Collatz/Wave24/SmallQuotientAndSemiconvergentExclusions.lean)), **Wave 24B** ([`Wave24/NonFlatSBDescentAndGeneralCycles.lean`](Collatz/Wave24/NonFlatSBDescentAndGeneralCycles.lean)) generalizes `SBState` **beyond flat words** to **arbitrary Collatz circuit/parity words (`k_i ≥ 1, l_i ≥ 1`)** and compresses the fixed Christoffel subword arc **`4.3×–7.1×`** via T13's `82 K + 1` window: excluding **`99.925%`–`99.9999995%`** of all non-flat `B = 1` words (`M = 143` at `q_13`, `315` at `q_21`, `612` at Eliahou `q_21 + q_22`, **`640` out of `137.5B` steps at `q_23`**!) AND **`60.8%–71.7%`** of **completely unrestricted arbitrary circuit words** (ZERO flatness, ZERO rise/fall cap, ZERO discrepancy cap — `≥ 2^{27.95B}` words at Eliahou `q_21 + q_22`, **`≥ 2^{55.90B}`** words at `q_23`, approaching the sharp `1/(2 - log₃ 2) ≈ 73.04%` ceiling!), anywhere-in-period rotation-invariant on frozen `Collatz.iter` (passing Wave 17F Tests 8–10!).
+- **LANDMARK: Universal Convergent-Free & Christoffel-Free Periodic-Subword Cycle Exclusions (`77.3%–87.2%` Unrestricted Parity Words & `O(log K)` All-Signature Bans!) + Non-Flat `SBState` Descent (`99.9999995%`):**
+  - **Wave 24D** ([`Wave24/UniversalPeriodicSubwordExclusions.lean`](Collatz/Wave24/UniversalPeriodicSubwordExclusions.lean)) eliminates **BOTH** convergent signatures and Christoffel anchors via the exact identity `R(p, X' ++ p^L) = 3^{L K(p)} R(p, X')`: proves **all-`K`, all-signature `(K, S)` completely unrestricted arbitrary-parity-word exclusions** reaching **`77.3%` (`v_2 = 2`), `83.6%` (`v_2 = 3`), `87.2%` (`v_2 = 4`), `1 - (log₂ 3 - 1)/(log₂ 3 + f) → 100%`** (smashing Wave 24B's `73.04%` wall!), AND bans `O(log K)` repeats of 8 expanding/contracting blocks (`28–51` odd steps at non-convergent `200k`, **`56` odd steps** out of `137.5B` at `q_23`!) on bounded-discrepancy cycles across **ALL** convergent and non-convergent signatures, with `D(p) < 0` non-vanishing explicitly breaking `3n + 1` vs `3n - 1` sign symmetry (`5`- and `17`-cycles certified).
+  - **Wave 24A–24B** ([`Wave24/SmallQuotientAndSemiconvergentExclusions.lean`](Collatz/Wave24/SmallQuotientAndSemiconvergentExclusions.lean), [`Wave24/NonFlatSBDescentAndGeneralCycles.lean`](Collatz/Wave24/NonFlatSBDescentAndGeneralCycles.lean)) generalize `SBState` Stern–Brocot modular descent to **arbitrary non-flat circuit words (`k_i ≥ 1, l_i ≥ 1`)** with `4.3×–7.1×` T13 arc compression (`M = 143..640` out of `137.5B`): excluding **`99.925%`–`99.9999995%`** of non-flat `B = 1` words and **`60.8%–71.7%`** of completely unrestricted parity words (`≥ 2^{55.90B}` at `q_23`), plus **`98.18%`** on composite multiples `55 · q_21` — all passing Wave 17F Tests 8–10 on frozen `Collatz.iter`.
 - **Coupled Archimedean + `2`-Adic `c_∞` / Mahler-`3/2` Divergent-Orbit Theory on Frozen `Collatz.iter`:** **Wave 24C** ([`Wave24/CoupledTwoAdicDivergenceAndMahler.lean`](Collatz/Wave24/CoupledTwoAdicDivergenceAndMahler.lean)) proves the exact product-sum law `(2^{S_K}/3^K) x_K = x_0 ∏ (1 + 1/(3 x_j)) = x_0 + ∑ 2^{S_j}/3^{j+1}`, `c_∞ < ∞ ↔ ∑ 1/x_j < ∞`, strict monotonicity reversal on `3n - 1`, exact **`3n - 1` shadow recurrence `2^{a_K} T_{K+1} = 3 T_K - 1`** on the Mahler tail `T_K > 1`, impossibility of bounded-denominator/repeating/periodic shadows (`¬ T_K → 1`, bounce-back `> 5/3`), unconditional `lim sup S_K / K ≤ log₂ 3`, and explicit `2`-adic box-counting dimension **`≤ 21/22 < 1`** vs. `> 1/2` exponential growth on `5n + 1`.
 - **Unconditional 73-circuit exclusion (`≥ 74` maximal circuits), `m = 74` pinning, & Eliahou–Hercher frozen-`iter` cycle lengths (`≥ 492,531` unconditional; `≥ 186.26B` under `RawFloor 71`):** `seventy_three_circuits_excluded`, `min_nontrivial_cycle_circuits_ge_74`, and `seventy_three_anchored_to_frozen_iter` ([`Collatz/Wave18/SeventyThreeExcluded.lean`](Collatz/Wave18/SeventyThreeExcluded.lean), [`Wave20/Wave20RedTeam.lean`](Collatz/Wave20/Wave20RedTeam.lean)) unconditionally exclude every nontrivial positive cycle (`∉ {1, 2, 4}`) with `≤ 73` maximal circuits — **6 full circuits past Simons–de Weger (2005, 68 circuits)** completely inside Lean's kernel via 149 import-free shards; Wave 18D (`seventy_four_exponents_pinned`) uniquely pins `m = 74` to `(397,573,379, 630,138,897)`. Wave 19G ([`Wave19/EliahouHercherCyclesAndThreeNPlusD.lean`](Collatz/Wave19/EliahouHercherCyclesAndThreeNPlusD.lean)) proves zero-flatness frozen-`iter` period floors `L ≥ 492,531` unconditional and **`L ≥ 186,265,759,595`** under `RawFloor 71`.
 - **Unconditional `P⁺(2^S - 3^K) ≥ 4001` (Past Both Known Wieferich Primes `1093` & `3511`!) & All-`ℕ` `popcount ≤ 6` Stopping-Time Floor (`popcount(x_min) ≥ 7`):** Combining T19's `p`-adic logarithm, **Theory T21**'s true `O(p / (log₃ p)²)` Yu/Bugeaud–Laurent-style `p`-adic Baker theorem (`49,963×` sharper than T20 at `p = 4001`, formalizing `wieferich_prime_1093`, `wieferich_prime_3511`, `mirimanoff_prime_11`, [`Collatz/Theory/SharpPadicBakerAndWieferich.lean`](Collatz/Theory/SharpPadicBakerAndWieferich.lean)), and Wieferich-safe 2D Gauss lattices, `collatz_cycle_den_largest_prime_ge_4001` proves every nontrivial Collatz cycle denominator has a prime factor **`q ≥ 4001`** (zero `RawFloor`, zero shards, all 548 odd primes `5 ≤ p ≤ 3989` excluded). Wave 23D ([`Wave23/HammingWeightStoppingAndBranching.lean`](Collatz/Wave23/HammingWeightStoppingAndBranching.lean)) proves every `n > 1` with `popcount n ≤ 6` strictly drops in `≤ 349` steps (`collatz_popcount_le_6_finite_stopping_time`), forcing **`popcount(x_min) ≥ 7`** on every nontrivial cycle and divergent orbit and separating `3n + 1` from both `3n - 1` (`5, 17`) and `5n + 1` (`17, 13`) already at `popcount = 2`.
@@ -65,12 +67,12 @@ See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave17/17f-redteam.md`](re
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library reaching all 411 Lean files (140 primary + 271 shard files)
+├── Collatz.lean                 # Root Lake library reaching all 412 Lean files (141 primary + 271 shard files)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 23 reusable Lean 4 + Mathlib4 theory modules (T1–T21, T14C, L1; 1,197 thms)
-│   ├── Wave1/ .. Wave24/        # 115 primary wave modules + 271 zero-import/pure-core shard files
+│   ├── Wave1/ .. Wave24/        # 116 primary wave modules + 271 zero-import/pure-core shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
 │   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
@@ -105,7 +107,7 @@ lake exe cache get
 # 2. Run fast static & hygiene checks (< 2s)
 python3 scripts/ci_audit.py --check-links
 
-# 3. Build and kernel-verify all 140 primary modules (+ 271 shards)
+# 3. Build and kernel-verify all 141 primary modules (+ 271 shards)
 lake build
 
 # 4. Single-file verification (fast iteration when working on one module)
