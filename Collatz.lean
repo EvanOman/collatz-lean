@@ -158,3 +158,5 @@ import Collatz.Wave33.GlobalPotentialAndModNineEquivalences
 import Collatz.Wave33.GlobalBarriersAndExactContraction
 import Collatz.Wave34.DecoupledEscapeEnergyAndCycleProjection
 import Collatz.Wave34.UniversalCRTReconstructionAndHarmonicRigidity
+import Collatz.Wave35.RootArrivalSaturationAndPairTrichotomy
+import Collatz.Wave35.ArithmeticOperatorElectricalAndCyclePoly

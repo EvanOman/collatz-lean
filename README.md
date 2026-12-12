@@ -1,6 +1,6 @@
 # collatz-lean
 
-**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,731 kernel-checked public theorems across 160 primary modules (+ 271 zero-import/pure-core shard files = 431 Lean files).**
+**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,818 kernel-checked public theorems across 162 primary modules (+ 271 zero-import/pure-core shard files = 433 Lean files).**
 
 > **Epistemic Status: `Collatz.Conjecture` remains OPEN.**
 > Nothing in this repository proves or disproves the Collatz conjecture. Every result is classified transparently into kernel-verified Lean theorems, exact-arithmetic computational evidence, formalized proof barriers, and open bottlenecks.
@@ -34,6 +34,9 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
+- **LANDMARK — SINGLE-SCALAR ROOT-ARRIVAL SATURATION (`A_n → (1/2) log(4/3) ↔ Collatz.Conjecture`), EXACT PAIR-COLLISION TRICHOTOMY, STOPPING-TIME-FREE ARITHMETIC OPERATORS (`ker B = {0}`, `ker J = {0}`), ELECTRICAL POINCARÉ (`‖f‖_∞² ≤ 134 E(f)`), & ALL-FIELD CYCLE-POLYNOMIAL RIGIDITY:**
+  - **Wave 35A** ([`Wave35/RootArrivalSaturationAndPairTrichotomy.lean`](Collatz/Wave35/RootArrivalSaturationAndPairTrichotomy.lean), 55 thms) proves exact positive-integer `χ_3` transport (zero negative wraparound), global harmonic conservation `(1/2) log(4/3) = ∑ h(x)/(x(3x+1)) + ∑ F_B`, pure-kernel certified **`Γ_{13} < 0`** (`not_all_gammaDefect_nonneg`, zero `native_decide`!), **single-scalar Root-Arrival Saturation `root_arrival_saturation_iff_conjecture`** (`Collatz.Conjecture ↔ A_n → (1/2) log(4/3)`), unconditional cycle detector `no_nontrivial_cycles_iff_lateLoss_vanishes`, exact **Pair-Collision trichotomy** (`P_n / n^2 → ∑ G_{B_C}^2 / p_C`, `Collatz.Conjecture ↔ P_n / n → 0 ↔ P_{n+1} - P_n → 0`), cancellation-free moving spike `J_n → 0 ↔` bounded orbits, exact phase-slice Fatou equality & subsequence equivalence (`lim inf h(U^t x)/U^t x = 0`), and ordinary Cesàro-mean excess (`lim inf (1/X) ∑_{y ≤ X odd} h(y) ≤ 1/2 →` bounded orbits)!
+  - **Wave 35B** ([`Wave35/ArithmeticOperatorElectricalAndCyclePoly.lean`](Collatz/Wave35/ArithmeticOperatorElectricalAndCyclePoly.lean), 32 thms) proves **stopping-time-free operator equivalences** directly on frozen `Collatz.iter`: **`div_operator_injective_iff_all_orbits_bounded`** (`2 f(2r) = f(r) ∧ 2 f(2r-1) = 3 f(3r-1)` on `ℓ²` `↔` bounded orbits, without assuming no cycles), **`conserved_current_injective_iff_no_nontrivial_cycles`** (`j ∈ ℓ¹` grounded conserved current `↔` no nontrivial cycles), `combined_arithmetic_operators_iff_conjecture`, plus zero uniform spectral gap (`∀ α ≤ 1`); **Electrical-Network Poincaré** (`electrical_poincare_forward_134` & `electrical_poincare_iff_conjecture`, `‖f‖_∞² ≤ C E(f) ↔ Collatz.Conjecture`, plus unconditional finite-support Hardy trap across `3n±1, 5n+1, 3n+5`); and **exact `{0,1}`-polynomial cycle rigidity** (`E(w^2) - E(w) = w^2 O(w^3) - w O(w^2)` over any commutative ring, `mod_two_solution_lifts_to_binary`, false-Frobenius `𝔽_2[w]` refutation, & explicit 14-element `(X^3 - 1)^3` spurious binary witness)!
 - **LANDMARK — GLOBAL FULL-CONJECTURE EQUIVALENCES, DECOUPLED `ℓ²` ESCAPE-ENERGY / CYCLE-PROJECTION OPERATORS, UNIVERSAL `(3/2, √6)` CRT SPECTRAL GAP & ZERO-COMPLEX-ANALYSIS HARMONIC-BOUNDARY RIGIDITY:**
   - **Wave 33A** ([`Wave33/GlobalPotentialAndModNineEquivalences.lean`](Collatz/Wave33/GlobalPotentialAndModNineEquivalences.lean), 26 thms) proves three global non-incremental reductions on frozen `Collatz.iter`: (i) nonlinear ternary transfer potential `V(U x) - 5/21 ≥ (3x/(3x+1))(V(x) - 5/21)` forcing `V ≥ 5/21` on all cycles and dyadic peaks on all divergent orbits (`conjecture_of_potential_criterion`); (ii) exact signed mod-9 equivalence `mod9_signed_sublinear_iff_conjecture` (`sup_{Test H f} (6 B(f) - M(f)) = o(H) ↔ Collatz.Conjecture`, with explicit linear control-map violations on `3n - 1`, `5n + 1`, `3n + 5`); and (iii) exact `{12, 21}^ℕ` / `9/8` centered-window equivalence (`‖η (9/8)^n‖ ≤ 1/9`) + unconditional `> 0.857`-dim (`> 0.4285`-dim run-`≤ 2`) balanced-column kill (`9^{17} < 8^{18}`, zero sparsity!).
   - **Wave 33B** ([`Wave33/GlobalBarriersAndExactContraction.lean`](Collatz/Wave33/GlobalBarriersAndExactContraction.lean), 24 thms) seals three sweeping global barriers: (i) universal all-base (`∀ b ≥ 2`) synchronous-automatic rewriting no-go across all 11 Collatz SRS rules; (ii) exact sign-sensitive variation contraction `W(U_σ F) = (1/4) W(F) + M_σ(F)`, exact Hilbert defect valuation parity `v_p(D^2 + rad(D) C^2) = min(2 v_p(D), 1 + 2 v_p(C))` + global Jacobi classification + `3n + 5` `187`-cycle (`gcd(C,D) = D/5`) countermodel; and (iii) exact `p_k^+(y) = p_k^-(-y)` reflection, critical second-moment lower bound `(1/3^{k+1}) ∑ p_k^2 ≥ 2/3 + k/8`, and infinitely many transported `-1` singularities `q_j = -1 + (1/2)(3/2)^j`.
@@ -77,12 +80,12 @@ See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave17/17f-redteam.md`](re
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library reaching all 431 Lean files (160 primary + 271 shard files)
+├── Collatz.lean                 # Root Lake library reaching all 433 Lean files (162 primary + 271 shard files)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 23 reusable Lean 4 + Mathlib4 theory modules (T1–T21, T14C, L1; 1,197 thms)
-│   ├── Wave1/ .. Wave34/        # 135 primary wave modules + 271 zero-import/pure-core shard files
+│   ├── Wave1/ .. Wave35/        # 137 primary wave modules + 271 zero-import/pure-core shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
 │   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
@@ -91,7 +94,7 @@ collatz-lean/
 │   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
 │   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
 │   ├── theory/                  # Technical reports for Theory tracks T1–T21 & T14C
-│   ├── wave1/ .. wave34/        # Core wave research reports & red-team audits
+│   ├── wave1/ .. wave35/        # Core wave research reports & red-team audits
 │   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/
@@ -117,7 +120,7 @@ lake exe cache get
 # 2. Run fast static & hygiene checks (< 2s)
 python3 scripts/ci_audit.py --check-links
 
-# 3. Build and kernel-verify all 160 primary modules (+ 271 shards)
+# 3. Build and kernel-verify all 162 primary modules (+ 271 shards)
 lake build
 
 # 4. Single-file verification (fast iteration when working on one module)
