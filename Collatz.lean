@@ -162,3 +162,5 @@ import Collatz.Wave35.RootArrivalSaturationAndPairTrichotomy
 import Collatz.Wave35.ArithmeticOperatorElectricalAndCyclePoly
 import Collatz.Wave36.DivergentLogDensityAndThreeCoordinateRigidity
 import Collatz.Wave36.CycleFinitenessBarriersAndConwayBoundary
+import Collatz.Wave37.GramHankelPositivityAndMahlerBergman
+import Collatz.Wave37.Wave37RedTeamAndRosettaStone

@@ -1,6 +1,6 @@
 # collatz-lean
 
-**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,928 kernel-checked public theorems across 164 primary modules (+ 271 zero-import/pure-core shard files = 435 Lean files).**
+**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,966 kernel-checked public theorems across 166 primary modules (+ 271 zero-import/pure-core shard files = 437 Lean files).**
 
 > **Epistemic Status: `Collatz.Conjecture` remains OPEN.**
 > Nothing in this repository proves or disproves the Collatz conjecture. Every result is classified transparently into kernel-verified Lean theorems, exact-arithmetic computational evidence, formalized proof barriers, and open bottlenecks.
@@ -34,6 +34,9 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
+- **LANDMARK — MASTER 9-WAY GLOBAL-EQUIVALENCES ROSETTA STONE, EXACT GRAM–HANKEL DETERMINANT RATIO (`det H_N / det M_N → 0 ↔ Collatz.Conjecture`), MAHLER `(z^2, z^3)` / BERGMAN RIGIDITY, UNCONDITIONAL `5x + 1` ENTROPY FLOOR, & 20-TEST ELIMINATION FILTER:**
+  - **Wave 37A** ([`Wave37/GramHankelPositivityAndMahlerBergman.lean`](Collatz/Wave37/GramHankelPositivityAndMahlerBergman.lean), 23 thms) proves exact Schur-complement Gram–Hankel global equivalence (`collatz_conjecture_iff_gram_hankel_vanishes` & `collatz_conjecture_iff_det_ratio_vanishes`, `det H_N / det M_N → 0 ↔ Collatz.Conjecture`) together with universal finite-`N` strict positivity `0 < det H_N` across all four maps (`3n±1, 5n+1, 3n+5`) and exact rational first moments (`m_0 = 5/12`, `m_1 = 8980853657/240279621120`); proves all four `(z^2, z^3)` Berg–Meinardus / Mahler disk functional equations (`mahler_functional_eq_iff_invariant`), radial `H^2` blowup, approximate-fixed-point no-spectral-gap, and jump/mirror-energy density dichotomy (`local_bergman_arc_energy_rigidity`); and proves `K_{8/9} ∩ ℤ = {0, 1, 8, 9} ↔` no `9/8` orbit in `ℤ_[2]` plus exact strong duality `‖x_H‖_{ℓ¹} / H → 0 ↔ Collatz.Conjecture` for the pointwise mod-9 dual recurrence `x_{h+1} = (c + P x_h)_+`!
+  - **Wave 37B** ([`Wave37/Wave37RedTeamAndRosettaStone.lean`](Collatz/Wave37/Wave37RedTeamAndRosettaStone.lean), 15 thms) independently audits all 13 Wave 30A–36B modules (**13/13 SOUND**, 0 `sorry`/custom axioms, frozen `Statement.lean` untouched), proves the **Master 9-Way Global-Equivalences Rosetta Stone** (`collatz_global_equivalences_rosetta_stone`, `List.TFAE` uniting frozen `Collatz.Conjecture` with mod-9 flow, decoupled `ℓ²` escape/cycle energy, root-arrival saturation, pair-collision sublinear & first-difference vanishing, stopping-time-free `ker B`/`ker J`, electrical Poincaré, and De Mol's 3-symbol `2`-tag halting, plus 6-way No-Divergence & 4-way No-Cycles Rosetta Stones!), closes Wave 35B's caveat with the **100% unconditional quintic Syracuse entropy floor** (`quintic_syracuse_entropy_floor_unconditional`: `∀ n, τ_n^{(5)} ≥ 8 log(5/4)/(5 log 5) > 0`), and kernel-verifies **Tests 18 & 20** (`martingale_moment_conservation_barrier` & `decoupled_phase_flow_countermodel`)!
 - **LANDMARK — DIVERGENT LOG-DENSITY, THREE-COORDINATE DIAGONAL RIGIDITY, CYCLE-FINITENESS DENOMINATORS, EXPONENTIAL FOURIER & GROWING-CRT BARRIERS, DE MOL `2`-TAG SIMULATION, & MODULUS-`2` NEGATIVE-DRIFT CLASSIFICATION:**
   - **Wave 36A** ([`Wave36/DivergentLogDensityAndThreeCoordinateRigidity.lean`](Collatz/Wave36/DivergentLogDensityAndThreeCoordinateRigidity.lean), 49 thms) proves every hypothetical divergent component carries strictly positive lower logarithmic density (`divergent_witness_not_summable`, `divergent_component_pos_lower_log_density`) and completes the exact weighted `ℓ²(n^α)` admissibility phase boundary (`α < 1` and logarithmic endpoint `β < -1`); proves phase-slice structural rigidity (`h`-weighted ray concentration `ν_t({r_t}) → 1` vs universal unweighted atom cap `μ_t({x}) ≤ 3/4`, sibling `3`-adic valuation isometry `v_3(x_j - x_i) = v_3(j - i)`, exact mod-`3^m` bounds, & `2/7 ≤ P(t-1)/P(t) ≤ 11/7`); and kernel-verifies the three-coordinate diagonal ratio lock `Q(x) / Q(y) ∈ 2^ℤ` across every slice `S_t`, single-slice Shannon entropy equivalence, and the `-1`-shadow spike `ρ_n(2·3^n - 1) ≥ (3/2)^n`.
   - **Wave 36B** ([`Wave36/CycleFinitenessBarriersAndConwayBoundary.lean`](Collatz/Wave36/CycleFinitenessBarriersAndConwayBoundary.lean), 61 thms) proves the exact reduced-denominator equivalence for simultaneous fixed-`d` cycle finiteness (`min_reduced_denom_tendsto_iff_all_fixed_d_finitely_many`), valid Raney bound `Q < 2 K 3^{K-1}` + `(48, 77)` strict counterexample & `(20, 32)` non-cyclic `⟨2, 3⟩ mod 65`; permanently seals absolute Fourier inversion on `ℤ / D ℤ` (`absolute_fourier_exponential_barrier`, `≥ 2^{S/50}`) and growing-CRT switch-carry filters (`switch_carry_block_equidistribution`, `log m log log m = o(K)`); proves the 5-way Bernstein `2`-adic `Basin(1)` characterization; proves **De Mol's 3-symbol, deletion-2 tag system** simulates shortcut Collatz step-for-step (`collatz_conjecture_iff_de_mol_tag_halting`); and gives the **complete classification of all positive-slope, modulus-`2`, negative-drift totality problems**, isolating `3n + 1` as the sole unresolved case!
@@ -83,12 +86,12 @@ See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave17/17f-redteam.md`](re
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library reaching all 435 Lean files (164 primary + 271 shard files)
+├── Collatz.lean                 # Root Lake library reaching all 437 Lean files (166 primary + 271 shard files)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 23 reusable Lean 4 + Mathlib4 theory modules (T1–T21, T14C, L1; 1,197 thms)
-│   ├── Wave1/ .. Wave36/        # 139 primary wave modules + 271 zero-import/pure-core shard files
+│   ├── Wave1/ .. Wave37/        # 141 primary wave modules + 271 zero-import/pure-core shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
 │   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
@@ -97,7 +100,7 @@ collatz-lean/
 │   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
 │   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
 │   ├── theory/                  # Technical reports for Theory tracks T1–T21 & T14C
-│   ├── wave1/ .. wave36/        # Core wave research reports & red-team audits
+│   ├── wave1/ .. wave37/        # Core wave research reports & red-team audits
 │   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/
@@ -123,7 +126,7 @@ lake exe cache get
 # 2. Run fast static & hygiene checks (< 2s)
 python3 scripts/ci_audit.py --check-links
 
-# 3. Build and kernel-verify all 164 primary modules (+ 271 shards)
+# 3. Build and kernel-verify all 166 primary modules (+ 271 shards)
 lake build
 
 # 4. Single-file verification (fast iteration when working on one module)

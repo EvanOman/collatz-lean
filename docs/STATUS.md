@@ -2,7 +2,7 @@
 
 > **Current Status:** `Collatz.Conjecture` ([`Collatz/Statement.lean`](../Collatz/Statement.lean), SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`) remains **OPEN** — neither proved nor disproved.
 >
-> **Verified Baseline:** **6,928 kernel-checked public theorems** across **164 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **435 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+> **Verified Baseline:** **6,966 kernel-checked public theorems** across **166 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **437 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -38,6 +38,7 @@ Before proposing a new theorem or proof strategy, check this table. Every mechan
 | **All-base synchronous-automatic SRS rewriting, fixed-modulus reciprocity / Hilbert defect signatures, critical `L^2` blowup, & unrestricted `√M_L` normalization** | No base `b ≥ 2` synchronous-automatic order orients all 11 Collatz SRS rules; Hilbert defect parity + global Jacobi classification passes `3n + 5`'s `187`-cycle (`gcd(C,D) = D/5`); `p_k^+` reflects `p_k^-(-y)` with `(1/3^{k+1}) ∑ p_k^2 ≥ 2/3 + k/8 → ∞` and infinitely many transported `-1` poles `q_j`; irrational `spikeWord` beats `√M_L` normalization (`H_L^2/M_L ≤ 4(3/4)^L`) | `no_sync_auto_all_base_srs`, `hilbert_defect_val_parity`, `pk_second_moment_linear_growth`, `spikeWord_normalized_decay` | [`Wave33/GlobalBarriersAndExactContraction.lean`](../Collatz/Wave33/GlobalBarriersAndExactContraction.lean), [`Wave34/UniversalCRTReconstructionAndHarmonicRigidity.lean`](../Collatz/Wave34/UniversalCRTReconstructionAndHarmonicRigidity.lean) |
 | **All-depth `Γ_n ≥ 0`, uniform `ℓ²(n^α)` spectral gaps (`α ≤ 1`), finitely-supported Poincaré approximations, false Frobenius `𝔽_2[w]` reductions, & fixed cyclotomic derivative tests** | Pure-kernel certified `Γ_{13} < 0` refutes `∀ n, 0 ≤ Γ_n`; `B` has zero spectral gap on `ℓ²(n^α)` for every `α ≤ 1`; `(f n)^2 ≤ E(f)/n` holds unconditionally for finitely supported `f` on `3n±1, 5n+1, 3n+5`; `O(w^3) ≠ O(w)^3` in `𝔽_2[w]` while genuine `ZMod 2` cycle polynomials lift verbatim to `{0,1}`; explicit 14-element disjoint binary set `S` satisfies `(X^3-1)^3 ∣ (∑_{S} X^n - ∑_{T(S)} X^n)` | `gammaDefect_thirteen_neg`, `subcritical_weighted_l2_no_gap`, `finitely_supported_hardy_trap_unconditional`, `mod_two_solution_lifts_to_binary`, `spurious_binary_cyclotomic_witness_14` | [`Wave35/RootArrivalSaturationAndPairTrichotomy.lean`](../Collatz/Wave35/RootArrivalSaturationAndPairTrichotomy.lean), [`Wave35/ArithmeticOperatorElectricalAndCyclePoly.lean`](../Collatz/Wave35/ArithmeticOperatorElectricalAndCyclePoly.lean) |
 | **Absolute Fourier inversion on `ℤ / D ℤ`, growing-CRT small-divisor sieves (`log m log log m = o(K)`), & `ℓ¹` / `ℓ²(n^α)` (`α ≥ 1`) divergent-witness exclusion** | Normalized absolute Fourier mass on Raney necklaces grows exponentially (`≥ 2^{S/50}`); disjoint `10`/`01` carry-switch blocks hit every residue mod `m` (`log m log log m = o(K)`) with full entropy; every divergent witness satisfies `f_B ∉ ℓ¹`, `f_B ∈ ℓ²(n^α) ↔ α < 1`, and unweighted slice probability `μ_t({x}) ≤ 3/4` everywhere | `absolute_fourier_exponential_barrier`, `switch_carry_block_equidistribution`, `divergent_witness_weighted_l2_threshold`, `unweighted_phase_atom_le_three_fourths` | [`Wave36/CycleFinitenessBarriersAndConwayBoundary.lean`](../Collatz/Wave36/CycleFinitenessBarriersAndConwayBoundary.lean), [`Wave36/DivergentLogDensityAndThreeCoordinateRigidity.lean`](../Collatz/Wave36/DivergentLogDensityAndThreeCoordinateRigidity.lean) |
+| **Finite-`N` Hankel positivity, fixed-`q` martingale moment + scalar conservation (`Test 18`), `5x + 1` summable-source transfer (`Test 19`), & purely local phase-flow rigidity (`Test 20`)** | Every finite `det H_N > 0` holds across `3n±1, 5n+1, 3n+5`; explicit `3^n`-periodic martingale agreeing through depth 13 has exponential `L^1` decay, uniform `L^q` (`∀ q ≥ 1`), and exact `Γ̃_n = D̃_n - (1/2) log(4/3)` yet `lim Γ̃_n < 0`; unconditional `τ_n^{(5)} ≥ 8 log(5/4)/(5 log 5) > 0` separates `3x+1` from `5x+1`; explicit decoupled binary/ternary coalescing phase flow satisfies every local slice law | `finite_hankel_strictly_positive_all_controls`, `martingale_moment_conservation_barrier`, `quintic_syracuse_entropy_floor_unconditional`, `decoupled_phase_flow_countermodel` | [`Wave37/GramHankelPositivityAndMahlerBergman.lean`](../Collatz/Wave37/GramHankelPositivityAndMahlerBergman.lean), [`Wave37/Wave37RedTeamAndRosettaStone.lean`](../Collatz/Wave37/Wave37RedTeamAndRosettaStone.lean) |
 
 ---
 
@@ -58,7 +59,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 
 ---
 
-## 3. Complete Thematic Index of All 164 Primary Lean Modules (+ 271 Shard Files = 435 Files)
+## 3. Complete Thematic Index of All 166 Primary Lean Modules (+ 271 Shard Files = 437 Files)
 
 ### A. Core Target (2 modules)
 | Module | Role |
@@ -200,6 +201,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave35/ArithmeticOperatorElectricalAndCyclePoly.lean`](../Collatz/Wave35/ArithmeticOperatorElectricalAndCyclePoly.lean) — **LANDMARK (32 thms): Stopping-time-free arithmetic operators (`ker B = {0} ↔` bounded orbits; `ker J = {0} ↔` no nontrivial cycles; combined `↔ Collatz.Conjecture`; zero spectral gap ∀ `α ≤ 1`), Electrical-Network Poincaré (`‖f‖_∞² ≤ 134 E(f) ↔ Collatz.Conjecture` + unconditional finite-support Hardy trap across `3n±1, 5n+1, 3n+5`), exact `{0,1}`-polynomial cycle rigidity over any commutative ring (`mod_two_solution_lifts_to_binary`, false-Frobenius `𝔽_2[w]` refutation), & 14-element `(X^3-1)^3` cyclotomic witness!**
 - [`Wave36/DivergentLogDensityAndThreeCoordinateRigidity.lean`](../Collatz/Wave36/DivergentLogDensityAndThreeCoordinateRigidity.lean) — **LANDMARK (49 thms): Strictly positive lower logarithmic density of every divergent component (`f_B ∉ ℓ¹`, `f_B ∈ ℓ²(n^α) ↔ α < 1`, log endpoint `β < -1`), phase-slice rigidity (`ν_t({r_t}) → 1` vs `μ_t({x}) ≤ 3/4`, sibling `3`-adic isometry, `2/7 ≤ P(t-1)/P(t) ≤ 11/7`), three-coordinate diagonal ratio lock `Q(x)/Q(y) ∈ 2^ℤ` on `S_t`, single-slice Shannon entropy equivalence, & `-1`-shadow spike `(3/2)^n`!**
 - [`Wave36/CycleFinitenessBarriersAndConwayBoundary.lean`](../Collatz/Wave36/CycleFinitenessBarriersAndConwayBoundary.lean) — **LANDMARK (61 thms): Reduced rational-cycle denominator equivalence for simultaneous fixed-`d` cycle finiteness, `(48,77)` & `(20,32)` counterexamples, exponential absolute-Fourier barrier (`≥ 2^{S/50}`), growing-CRT switch-carry equidistribution (`log m log log m = o(K)`), 5-way Bernstein `2`-adic `Basin(1)` characterization, De Mol's 3-symbol `2`-tag exact simulation (`collatz_conjecture_iff_de_mol_tag_halting`), & complete classification of positive-slope modulus-`2` negative-drift totality!**
+- [`Wave37/GramHankelPositivityAndMahlerBergman.lean`](../Collatz/Wave37/GramHankelPositivityAndMahlerBergman.lean) — **LANDMARK (23 thms): Exact global Gram–Hankel determinant-ratio equivalence (`det H_N / det M_N → 0 ↔ Collatz.Conjecture`) + universal finite-`N` `PosDef` barrier across all 4 maps + exact `m_0, m_1`; all 4 `(z^2, z^3)` Mahler/Berg–Meinardus functional equations + Local Bergman arc-energy rigidity; `K_{8/9} ∩ ℤ = {0, 1, 8, 9} ↔` no `9/8` orbit in `ℤ_[2]`; & strong duality `‖x_H‖_{ℓ¹} / H → 0 ↔ Collatz.Conjecture`!**
 
 ### E. Cycle & Divergence Forcing (18 modules)
 - [`Wave5/CycleForcingAlgebraic.lean`](../Collatz/Wave5/CycleForcingAlgebraic.lean) — 1,081,456-step primitive rational cycle (99.24% cancellation), common-rise ceiling, prefix obstruction
@@ -221,7 +223,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave14/HalfPeriodDescentAndSpreadForcing.lean`](../Collatz/Wave14/HalfPeriodDescentAndSpreadForcing.lean) — `gfold_cyclotomic_collision_iff`, kernel-certified aperiodic Bařina SLPs (`≥ 2^74`), sharp square-escape bounds
 - [`Wave14/UnsteeredCarryCorrelation.lean`](../Collatz/Wave14/UnsteeredCarryCorrelation.lean) — `block_carry_isolation`, `zeroRun_window_parity_decoupled`, `controls_post_horizon_zero_bias`
 
-### F. Adversarial Red-Team & Barrier Modules (19 modules)
+### F. Adversarial Red-Team & Barrier Modules (20 modules)
 - [`Wave1/AdversarialBarriers.lean`](../Collatz/Wave1/AdversarialBarriers.lean)
 - [`Wave2/DisproofAndMetaBarriers.lean`](../Collatz/Wave2/DisproofAndMetaBarriers.lean)
 - [`Wave3/Wave3RedTeam.lean`](../Collatz/Wave3/Wave3RedTeam.lean)
@@ -241,5 +243,6 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave20/Wave20RedTeam.lean`](../Collatz/Wave20/Wave20RedTeam.lean)
 - [`Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean)
 - [`Wave29/Wave29RedTeam.lean`](../Collatz/Wave29/Wave29RedTeam.lean)
+- [`Wave37/Wave37RedTeamAndRosettaStone.lean`](../Collatz/Wave37/Wave37RedTeamAndRosettaStone.lean)
 
-*(Module count check: 2 Core + 23 Theory + 44 Cycle Exclusions + 58 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount/Global-Equivalences + 18 Cycle/Divergence Forcing + 19 Red-Team = **164 primary modules** + **271 zero-import/pure-core shard files** = **435 Lean files**.)*
+*(Module count check: 2 Core + 23 Theory + 44 Cycle Exclusions + 59 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount/Global-Equivalences + 18 Cycle/Divergence Forcing + 20 Red-Team = **166 primary modules** + **271 zero-import/pure-core shard files** = **437 Lean files**.)*
