@@ -2,7 +2,7 @@
 
 > **Current Status:** `Collatz.Conjecture` ([`Collatz/Statement.lean`](../Collatz/Statement.lean), SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`) remains **OPEN** — neither proved nor disproved.
 >
-> **Verified Baseline:** **7,110 kernel-checked public theorems** across **170 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **441 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+> **Verified Baseline:** **7,145 kernel-checked public theorems** across **172 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **443 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -61,7 +61,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 
 ---
 
-## 3. Complete Thematic Index of All 170 Primary Lean Modules (+ 271 Shard Files = 441 Files)
+## 3. Complete Thematic Index of All 172 Primary Lean Modules (+ 271 Shard Files = 443 Files)
 
 ### A. Core Target (2 modules)
 | Module | Role |
@@ -208,6 +208,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave38/PositiveEntropyShiftExclusionsAndRationalApproximants.lean`](../Collatz/Wave38/PositiveEntropyShiftExclusionsAndRationalApproximants.lean) — **LANDMARK (58 thms): Closed shift-invariant `000`/`111`-free (`log₂ φ`) & `> 0.992`-entropy (`(199/100)^m → 1`) `{12, 21}^ℕ` / `9/8` exclusions, near-full critical-drift entropy (`→ H_2(1/log₂ 3)`) unbounded-valuation shift exclusion, exact simultaneous Archimedean + `2`-adic rational-cycle escape equivalence, & general 6-form `{∞, 2, 3}` Bernstein–Ridout product barrier!**
 - [`Wave39/FiniteDepthSignedRestrictionAndDyadicMellin.lean`](../Collatz/Wave39/FiniteDepthSignedRestrictionAndDyadicMellin.lean) — **LANDMARK (22 thms): Exact single-period backward-tree/source/Fourier identities, certified `Δ_0, Δ_1, Δ_2 < 0`, Test-18 martingale exponential blowup (`≥ c k 2^{k/3}`), early-tail absolute vanishing through `B_k + C`, exact 3-way finite-depth signed restriction equivalence (`M_k → 0 ↔` bounded orbits), & demodulated dyadic Mellin Wiener criterion!**
 - [`Wave39/AllWordNineEighthsGapAndCycleFourierHeightBarriers.lean`](../Collatz/Wave39/AllWordNineEighthsGapAndCycleFourierHeightBarriers.lean) — **LANDMARK (30 thms): Exact all-word 18-row `9/8` arithmetic dichotomy (`R_L = o(8^L) ↔` realizable) + bounded-run full-dimension (`dim → 1`, `> 0.9999` at `m=12`) exclusion, signed-block averaging (`‖G‖_1 ≥ 2^{S/50} h^{-3/2}`), BGK trivial-mode & all-proper-conductors reflection barriers (`187`-cycle witness), & infinite strict Raney `D^{1 - o(1)}`-cancellation family (`b(a) ≤ D(a)^ε` i.o.)!**
+- [`Wave40/TwistedHarmonicConservationAndMellinSpectrum.lean`](../Collatz/Wave40/TwistedHarmonicConservationAndMellinSpectrum.lean) — **LANDMARK (28 thms): Complex-frequency conservation law family at `s_ℓ = 1 - 2πi ℓ / log 2` (`H_ℓ(x)`, exact twisted transfer equation `(L_ℂ H_ℓ)(y) = ω_ℓ⁻¹(H_ℓ(y) - (ρ_1(y) - 1))`, doubling invariance, one-step twisted telescoping, `twistedCutoffConst ℓ = twistedTotalDefectLim ℓ + atomicFourierCoeff ℓ`), 4-way `ℓ`-spectrum No-Divergence `List.TFAE`, & signed-measure Parseval/Wiener energy rigidity!**
 
 ### E. Cycle & Divergence Forcing (18 modules)
 - [`Wave5/CycleForcingAlgebraic.lean`](../Collatz/Wave5/CycleForcingAlgebraic.lean) — 1,081,456-step primitive rational cycle (99.24% cancellation), common-rise ceiling, prefix obstruction
@@ -229,7 +230,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave14/HalfPeriodDescentAndSpreadForcing.lean`](../Collatz/Wave14/HalfPeriodDescentAndSpreadForcing.lean) — `gfold_cyclotomic_collision_iff`, kernel-certified aperiodic Bařina SLPs (`≥ 2^74`), sharp square-escape bounds
 - [`Wave14/UnsteeredCarryCorrelation.lean`](../Collatz/Wave14/UnsteeredCarryCorrelation.lean) — `block_carry_isolation`, `zeroRun_window_parity_decoupled`, `controls_post_horizon_zero_bias`
 
-### F. Adversarial Red-Team & Barrier Modules (20 modules)
+### F. Adversarial Red-Team & Barrier Modules (21 modules)
 - [`Wave1/AdversarialBarriers.lean`](../Collatz/Wave1/AdversarialBarriers.lean)
 - [`Wave2/DisproofAndMetaBarriers.lean`](../Collatz/Wave2/DisproofAndMetaBarriers.lean)
 - [`Wave3/Wave3RedTeam.lean`](../Collatz/Wave3/Wave3RedTeam.lean)
@@ -250,5 +251,6 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave25/Wave25RedTeam.lean`](../Collatz/Wave25/Wave25RedTeam.lean)
 - [`Wave29/Wave29RedTeam.lean`](../Collatz/Wave29/Wave29RedTeam.lean)
 - [`Wave37/Wave37RedTeamAndRosettaStone.lean`](../Collatz/Wave37/Wave37RedTeamAndRosettaStone.lean)
+- [`Wave40/Wave40RedTeamAndMultiMapCancellation.lean`](../Collatz/Wave40/Wave40RedTeamAndMultiMapCancellation.lean)
 
-*(Module count check: 2 Core + 23 Theory + 44 Cycle Exclusions + 63 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount/Global-Equivalences + 18 Cycle/Divergence Forcing + 20 Red-Team = **170 primary modules** + **271 zero-import/pure-core shard files** = **441 Lean files**.)*
+*(Module count check: 2 Core + 23 Theory + 44 Cycle Exclusions + 64 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount/Global-Equivalences + 18 Cycle/Divergence Forcing + 21 Red-Team = **172 primary modules** + **271 zero-import/pure-core shard files** = **443 Lean files**.)*
