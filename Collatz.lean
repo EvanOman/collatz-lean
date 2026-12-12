@@ -150,3 +150,7 @@ import Collatz.Wave28.SturmianMahlerCarryAndMultiDefect
 import Collatz.Wave29.BenfordPopcountAndCriticalDriftObstructions
 import Collatz.Wave29.Wave29RedTeam
 import Collatz.Wave30.ModularCycleDivisibilityAndClusterSuppression
+import Collatz.Wave31.UniversalResidueMultiplicityAndCycleMass
+import Collatz.Wave31.DivergentSummabilityAndAffineDefects
+import Collatz.Wave32.TernaryBlockSeparationAndSubquadraticCycles
+import Collatz.Wave32.SuperpolynomialKrasikovAndCoalescence
