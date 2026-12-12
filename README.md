@@ -1,6 +1,6 @@
 # collatz-lean
 
-**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,608 kernel-checked public theorems across 156 primary modules (+ 271 zero-import/pure-core shard files = 427 Lean files).**
+**A Lean 4 + Mathlib4 formal research program on the Collatz conjecture: 6,731 kernel-checked public theorems across 160 primary modules (+ 271 zero-import/pure-core shard files = 431 Lean files).**
 
 > **Epistemic Status: `Collatz.Conjecture` remains OPEN.**
 > Nothing in this repository proves or disproves the Collatz conjecture. Every result is classified transparently into kernel-verified Lean theorems, exact-arithmetic computational evidence, formalized proof barriers, and open bottlenecks.
@@ -34,6 +34,11 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
+- **LANDMARK — GLOBAL FULL-CONJECTURE EQUIVALENCES, DECOUPLED `ℓ²` ESCAPE-ENERGY / CYCLE-PROJECTION OPERATORS, UNIVERSAL `(3/2, √6)` CRT SPECTRAL GAP & ZERO-COMPLEX-ANALYSIS HARMONIC-BOUNDARY RIGIDITY:**
+  - **Wave 33A** ([`Wave33/GlobalPotentialAndModNineEquivalences.lean`](Collatz/Wave33/GlobalPotentialAndModNineEquivalences.lean), 26 thms) proves three global non-incremental reductions on frozen `Collatz.iter`: (i) nonlinear ternary transfer potential `V(U x) - 5/21 ≥ (3x/(3x+1))(V(x) - 5/21)` forcing `V ≥ 5/21` on all cycles and dyadic peaks on all divergent orbits (`conjecture_of_potential_criterion`); (ii) exact signed mod-9 equivalence `mod9_signed_sublinear_iff_conjecture` (`sup_{Test H f} (6 B(f) - M(f)) = o(H) ↔ Collatz.Conjecture`, with explicit linear control-map violations on `3n - 1`, `5n + 1`, `3n + 5`); and (iii) exact `{12, 21}^ℕ` / `9/8` centered-window equivalence (`‖η (9/8)^n‖ ≤ 1/9`) + unconditional `> 0.857`-dim (`> 0.4285`-dim run-`≤ 2`) balanced-column kill (`9^{17} < 8^{18}`, zero sparsity!).
+  - **Wave 33B** ([`Wave33/GlobalBarriersAndExactContraction.lean`](Collatz/Wave33/GlobalBarriersAndExactContraction.lean), 24 thms) seals three sweeping global barriers: (i) universal all-base (`∀ b ≥ 2`) synchronous-automatic rewriting no-go across all 11 Collatz SRS rules; (ii) exact sign-sensitive variation contraction `W(U_σ F) = (1/4) W(F) + M_σ(F)`, exact Hilbert defect valuation parity `v_p(D^2 + rad(D) C^2) = min(2 v_p(D), 1 + 2 v_p(C))` + global Jacobi classification + `3n + 5` `187`-cycle (`gcd(C,D) = D/5`) countermodel; and (iii) exact `p_k^+(y) = p_k^-(-y)` reflection, critical second-moment lower bound `(1/3^{k+1}) ∑ p_k^2 ≥ 2/3 + k/8`, and infinitely many transported `-1` singularities `q_j = -1 + (1/2)(3/2)^j`.
+  - **Wave 34A** ([`Wave34/DecoupledEscapeEnergyAndCycleProjection.lean`](Collatz/Wave34/DecoupledEscapeEnergyAndCycleProjection.lean), 42 thms) proves an unconditional uniform unit atom floor `β > 0` (`syracuse_density_uniform_unit_floor`), pointwise absolute convergence `∀ y odd, ∑_n |ρ_{n+1}(y) - ρ_n(y)| < ∞`, existence of the stationary integer trace `h(y) = lim_n ρ_n(y) ≥ β > 0`, and **decoupled `ℓ²` global equivalences directly on frozen `Collatz.iter`**: **`escape_energy_vanishes_iff_all_orbits_bounded`** (`E_n → 0 ↔` all orbits bounded), **`cycle_projection_vanishes_iff_no_nontrivial_cycles`** (`‖W_n‖_{ℓ²(y>1)}^2 → 0 ↔` no nontrivial cycles), `collatz_conjecture_iff_escape_and_cycle_energy_vanish`, and the exact mod-9 coboundary identity + `3n - 1` contrast!
+  - **Wave 34B** ([`Wave34/UniversalCRTReconstructionAndHarmonicRigidity.lean`](Collatz/Wave34/UniversalCRTReconstructionAndHarmonicRigidity.lean), 31 thms) proves the universal all-valuation (`∀ a_i ≥ 1`) `3^L · 2^{B_L}` CRT reconstruction spectral gap forbidding `(3/2, √6)`, the sharp `72^L` `(9/8, √72)` dichotomy, the `spikeWord` irrational counterexample to `√M_L` normalization, all-rotation local cycle reconstruction + unconditional `3 x_min ≤ K^{10}` on frozen `Collatz.iter`, and **100% elementary zero-complex-analysis harmonic-boundary rigidity** (`finite_harmonic_boundary_forces_trivial_density` & `finite_harmonic_boundary_implies_conjecture_of_pos_density` + `3n - 1` contrast)!
 - **LANDMARK — ZERO ASYMPTOTIC CYCLE ENTROPY RATE (`N_0^{odd} < 145 K^{39/20}`), EXACT `S = ⌈K log₂ 3⌉`, GLOBAL SIMULTANEOUS CYCLE MASS (`∑ Λ_c < 0.5875 < log 2`), & ALL-HEIGHT BOUNDED-RATIO EXCLUSION (`x_max / x_min > 2.23`, `> 2.8` THROUGH `10^{3500}`):**
   - **Wave 31A** ([`Wave31/UniversalResidueMultiplicityAndCycleMass.lean`](Collatz/Wave31/UniversalResidueMultiplicityAndCycleMass.lean)) annihilates Test 16's full-entropy wall completely (`0.000000` cycle entropy rate, zero `RawFloor`, zero shards): proves exact binary-offset injectivity (`v_2(C(w) - C(v)) = t`) ⇒ `N_0 ≤ K^2(K^9 + 1)/3` unconditionally (`≤ K^2(82K + 1)/3` for `K ≤ 10^{105}`), `max_a N_a ≤ S K(B + 1)` across ALL residues mod `D`, **global simultaneous reciprocal mass `∑_{x ∈ P} 1/x < 2.35` & gap budget `∑_{c ∈ C} (S_c log 2 - K_c log 3) < 0.5875 < log 2`** across ALL distinct nontrivial primitive cycles combined, forcing **`S = ⌈K log₂ 3⌉` (`2^{S-1} < 3^K < 2^S`) unconditionally** and global odd-period sparsity `r(N) < √(98.4 N)` (`N ≤ 10^{105}`) & `< 4 N^{9/10}` unconditionally!
   - **Wave 32A** ([`Wave32/TernaryBlockSeparationAndSubquadraticCycles.lean`](Collatz/Wave32/TernaryBlockSeparationAndSubquadraticCycles.lean)) proves two-sided ternary block separation (`y_i - y_j = 2^{s+1} ℓ`, `y_{i+t} - y_{j+t} = 2 · 3^t ℓ`), forcing **`x_max / x_min > 2.8` (`K ≤ 10^{3500}`) and `x_max / x_min > 2.23` at ALL heights** on frozen `Collatz.iter` (plus rational-cycle bounds `62500 d^2 > K` & `d^{20} > K`), and sharpens zero-fiber multiplicity via a 129-entry Pascal certificate to **`N_0^{odd}(S, K) < 145 K^{39/20}`** (`N_0^{bin} < 230 K^{39/20}`, `K ≤ 10^{105}`).
@@ -72,12 +77,12 @@ See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave17/17f-redteam.md`](re
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library reaching all 427 Lean files (156 primary + 271 shard files)
+├── Collatz.lean                 # Root Lake library reaching all 431 Lean files (160 primary + 271 shard files)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 23 reusable Lean 4 + Mathlib4 theory modules (T1–T21, T14C, L1; 1,197 thms)
-│   ├── Wave1/ .. Wave32/        # 131 primary wave modules + 271 zero-import/pure-core shard files
+│   ├── Wave1/ .. Wave34/        # 135 primary wave modules + 271 zero-import/pure-core shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
 │   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
@@ -86,7 +91,7 @@ collatz-lean/
 │   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
 │   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
 │   ├── theory/                  # Technical reports for Theory tracks T1–T21 & T14C
-│   ├── wave1/ .. wave32/        # Core wave research reports & red-team audits
+│   ├── wave1/ .. wave34/        # Core wave research reports & red-team audits
 │   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/
@@ -112,7 +117,7 @@ lake exe cache get
 # 2. Run fast static & hygiene checks (< 2s)
 python3 scripts/ci_audit.py --check-links
 
-# 3. Build and kernel-verify all 156 primary modules (+ 271 shards)
+# 3. Build and kernel-verify all 160 primary modules (+ 271 shards)
 lake build
 
 # 4. Single-file verification (fast iteration when working on one module)
