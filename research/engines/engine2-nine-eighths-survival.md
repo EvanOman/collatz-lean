@@ -1,6 +1,6 @@
 # Engine #2 Spec — `K_{8/9} ∩ ℤ = {0, 1, 8, 9}`, Survival Exponent `τ(u) ≤ C log u`, and the `ℤ / 8^m ℤ` Cantor Distance-to-Zero Engine
 
-> **Stage:** Stage 0–1 (Gate-0 Scaling Spec + Executable Control-Group Gauntlet; `0` lines of Lean written in this wave).
+> **Stage:** **`DEMOTED` (Benchmark / Control — Wave 47 Autopsy [`wave47-engine2-mahler-window-demotion.md`](../autopsies/wave47-engine2-mahler-window-demotion.md), Test 34).** Stage 0–1 spec, `m = 36` MITM data, and Wave 44B Lean bridge remain valid; active closure sprints paused because Gap #1 is exact-equivalent to Mahler's classical `Z_{9/8}([-1/9, 1/9)) = ∅` window barrier (`2×` past Flatto–Lagarias–Pollington).
 > **Target:** Full global `{12, 21}^ℕ` Collatz trajectory exclusion (`K_{8/9} ∩ ℤ = {0, 1, 8, 9}`, kernel-equivalent to `∀ b, ¬ RealizesPairedCollatz b` on frozen `Collatz.iter` by Wave 44B [`LEAN_CHECKED`]).
 > **Executable Gauntlet:** [`scripts/gauntlet_engine2_nine_eighths.py`](../../scripts/gauntlet_engine2_nine_eighths.py) (exact integer stdlib Python, exit code `0`, runtime `~7.6s`).
 
