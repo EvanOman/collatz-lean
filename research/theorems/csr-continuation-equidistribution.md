@@ -77,3 +77,20 @@ Zero custom axioms (`RidoutTwoThreeHyp` passed as an explicit `Prop` hypothesis)
 - `CSR/Triangles.lean` (`D1`, triangle invariance, clean-exit lemma, stay bound from `RidoutTwoThreeHyp`, deterministic count — **highest-risk core, `~500–700` lines**),
 - `CSR/Walk.lean` (`W1, W2, W3`, real-valued cycle lemma, Lemma `C`, geometric `K`-tail, tail ratio & domination),
 - `CSR/Main.lean` (smoothing, `csr_first_continuation_bit_equidist`, `csr_fixed_j_block_equidist`).
+
+---
+
+## 5. Free Stage-2 Corollaries (`Theorem 3`, `Joint Theorem 3'`, `Theorem A`, & `S″` — Wave 55)
+
+1. **Theorem 3 (Archimedean Weyl Equidistribution of `E_1(L)` in `[0, 1]`, `[P]` modulo `RidoutTwoThreeHyp`):**
+   From $2^L y_0 = 3^K x_0 + Q$, we have the exact real identity $x_0/2^L = y_0/3^K - Q/(2^L 3^K)$ with $0 < Q/(2^L 3^K) < K/(3 \cdot 2^L)$ (`0 / 37,897` violations across `L = 12..20`), hence for every fixed $t \neq 0$,
+   $$\sum_{E_K} e\!\left(\frac{t x_0}{2^L}\right) \;=\; \Phi_K(t) + O\!\left(|t| L 2^{-L} |E_K|\right),$$
+   which uses the exact `c = +t`, `shift = 0` case already established in Step 14 (`U_K(t) → 0`). Summing over $K$ with the geometric $K$-tail and applying Weyl's criterion gives, for every fixed $[a, b] \subset [0, 1]$,
+   $$\#\!\left\{x \in E_1(L) : \frac{x}{2^L} \in [a, b]\right\} \;=\; \big((b - a) + o(1)\big)\,|E_1(L)| \qquad (L \to \infty).$$
+   *(Verified in [`scripts/gauntlet_wave55_csr_weyl_and_mpt_eps.py`](../../scripts/gauntlet_wave55_csr_weyl_and_mpt_eps.py): $D^*(E_1(L))$ drops `0.01751 → 0.00222` over `L = 12..20`, and $\Phi_L(\eta) = 0$ identically for odd $\eta$ whenever $\lceil L \alpha \rceil = \lceil (L - 1)\alpha \rceil$.)*
+2. **Joint Theorem `3'` (`[P]` modulo `RidoutTwoThreeHyp`):**
+   $(x_0 / 2^L,\; b_L, \dots, b_{L+j-1})$ is jointly equidistributed on $[0, 1] \times \{0, 1\}^j$ (whereas $(x_0 / 2^L, y_0 / 3^K)$ is locked to the diagonal within $K/(3 \cdot 2^L)$).
+3. **Exact `η`-Averaged Markov Law (`Theorem A`, elementary, Ridout-free `[P][C]`):**
+   For any fixed skeleton, $\eta$ uniform on $\mathbb{Z}/3^{J^*}\mathbb{Z}$, and $\varepsilon < 1/18$, the `D1` digit $\kappa_m \in \mathbb{Z}/9\mathbb{Z}$ is uniform and independent of $\eta \bmod 3^{J_m}$ and all gaps whenever $J_m + 2 \le J^*$, forcing $P(A_{m+1}\text{ black} \mid \text{past}) \le 1/9$ in every state (`0 / 1,328,580` violations).
+4. **Uniform Ridout `S″` (`[P]` sketch from Schlickewei, pending Stage-2 referee):**
+   Keeping $|c|$ inside the six-form product yields an $N_0(\delta)$ independent of $c$: for $r \cdot 2^n - q \cdot 3^D = c$ ($c, r, q \neq 0$, $n + D \ge N_0(\delta)$), $|c|\cdot|r| \ge \frac{1}{4} 3^D (2^n 3^D)^{-\delta}$. Still ineffective.
