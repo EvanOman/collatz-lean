@@ -34,6 +34,9 @@ end Collatz
 ## Headline Verified Milestones
 
 ### 1. Unconditional & Conditional Cycle Exclusions
+- **LANDMARK — `wave-research` METHODOLOGY (WAVES 46–57), 49-TEST ELIMINATION FILTER, & STAGE-2 CERTIFIED `CSR` (`p = 1` WALL-CROSSING BREAKTHROUGH: `THEOREMS 1, 2, 3 & 3'`):**
+  - Adopted [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) (fast-kill exact Python gauntlets, zero Lean on dead ends, selective Lean only after Stage-2 adversarial refereeing), expanding the Elimination Filter from `31` to **`49` tests** across `17` mathematical continents (`L1–L8` including particle–hole duality `~(3n+1) = 3(~n)+1`, `N1–N5`, BHV `K ≥ K_0` constraints `C1–C5` & coprime `C5*`, exact `b_min(K, S)` MITM census through `K = 30`, `m = 36` `K_{8/9}` benchmark, and `22,002` deep `2^{64}..2^{512}` counterexample hunts).
+  - **Stage-2 Certified `CSR` (Critical-Slope Renewal + Ridout, [`research/theorems/csr-continuation-equidistribution.md`](research/theorems/csr-continuation-equidistribution.md)):** First construction clearing both Test 38's `T_g` offset-scramble depth wall (`A4`) and Rényi-2 criticality (`A5`, `H_2(Geom(1/2)) = log₂ 3`) simultaneously — giving complete Stage-2 refereed proofs (modulo classical `RidoutTwoThreeHyp`, zero custom axioms, `0 / 1,660,215` white-wall violations & `3/3` rate/CF-trap checks passing through `L = 4096`) of `S(L) = ∑_{x ∈ E_1} (-1)^{T^L(x)} = o(|E_1|)` (**Theorem 1**), fixed-`j` continuation-block equidistribution past Terras's `p = 1` ceiling (**Theorem 2**), and joint Archimedean Weyl equidistribution of `(x_0 / 2^L, b_L, ..., b_{L+j-1})` (**Theorems 3 & `3'`**).
 - **LANDMARK — SPARSE TEST 28b, MOD-768 PERIODIC MAP, HARMONIC RIGIDITY (`d ≡ 1`), PRIMITIVE FOURIER CROSSING CUT `C_v`, EXPONENTIAL-MODULUS COVERING (`m ≤ D^{0.246046 - η}` → `r ≤ 4` ALMOST-PRIMALITY), & TEST 31 CRITICAL WEIGHTED-CURRENT THRESHOLD (`b ≤ 2` VS `b > 2`):**
   - **Wave 45A** ([`Wave45/SparseMixingTest28bHarmonicRigidityAndCrossingCut.lean`](Collatz/Wave45/SparseMixingTest28bHarmonicRigidityAndCrossingCut.lean), 8 thms, 10,188 lines) formalizes the exact 384-odd-class mod-768 periodic escaping map (`2 · 3^n`-periodic, mean valuation `2`, `L^1 = 1/3`, universal exponential escape); proves **Harmonic Rigidity** (`ρ_1^* = ρ_1 ∧ E[a] = 2 ∧ d(x) ≡ 1 (mod 6) ⟹ d(x) ≡ 1` identically); proves **Sparse Test 28b** (`1 ≤ d_*(x) ≤ 47` globally, preserving exact spatial Tao `3^n`-laws, `O_A(m^{-A})` Fourier decay, initial-period summable variation, and `(1/2) log(4/3)` conservation yet escaping with `F_R^* > 0` and `liminf E_L^* ≥ (F_R^*)^2 > 0`); and proves the exact **Primitive Fourier Crossing Identity** on the truncated inverse lattice `C_v = {x : d(U x) < v ≤ d(x)}` (`T_0(v) → F`)!
   - **Wave 45B** ([`Wave45/ExponentialModulusCoveringAndCriticalCurrentTest31.lean`](Collatz/Wave45/ExponentialModulusCoveringAndCriticalCurrentTest31.lean), 32 thms, 11,671 lines) proves the 4-stage **`exponential_modulus_covering_theorem`** (`log₂ m ≤ (2/3 (log₂ 3 - 1) - η) K` hit by dispersed strict Raney words) and its unconditional **`r ≤ 4` almost-primality consequence** (`b(a) = D^{1 - o(1)}` universally on dispersed coprime words `⟹ D = D^{o(1)} p_1 ··· p_r` with `r ≤ 4`), certifying `K = 41, S = 65, b = 29 < D^{1/12}` (`≥ 17` exceptions at all 40 lags); and proves **Test 31** directly on frozen `Collatz.iter`: unconditionally **`∀ b ≤ 2, (ker J ∩ {E_b < ∞} = {0} ↔ NoNontrivialCollatzCycles)`** (via `M_k ≥ 1 + c_1 k` and off-cycle `E_N ≥ c_v N log N`) vs. for **`b > 2`**, infinite linearly independent exact spurious conserved currents supported strictly inside `Basin(1)` (under `HasTernaryWeakL2Tail`)!
@@ -110,21 +113,26 @@ See [`docs/STATUS.md`](docs/STATUS.md) and [`research/wave17/17f-redteam.md`](re
 
 ```text
 collatz-lean/
-├── Collatz.lean                 # Root Lake library reaching all 441 Lean files (170 primary + 271 shard files)
+├── Collatz.lean                 # Root Lake library reaching all 453 Lean files (182 primary + 271 shard files)
 ├── Collatz/
 │   ├── Statement.lean           # Frozen canonical Collatz.Conjecture target
 │   ├── Basic.lean               # Base namespace entry
 │   ├── Theory/                  # 23 reusable Lean 4 + Mathlib4 theory modules (T1–T21, T14C, L1; 1,197 thms)
-│   ├── Wave1/ .. Wave39/        # 145 primary wave modules + 271 zero-import/pure-core shard files
+│   ├── Wave1/ .. Wave45/        # 157 primary wave modules + 271 zero-import/pure-core shard files
 │   └── Contrib/<Handle>/Wave<k>/# Collision-free namespace for external contributor & agent waves
 ├── docs/
-│   └── STATUS.md                # Full module index, Elimination Filter & Open PR Targets
+│   ├── METHODOLOGY.md           # Wave-research methodology (fast-kill gauntlets & selective Stage-3 Lean)
+│   └── STATUS.md                # Full module index, 49-Test Elimination Filter & Open PR Targets
 ├── research/
 │   ├── README.md                # Guide to research write-ups & epistemic status tags
 │   ├── LEDGER.md                # Core chronological wave-by-wave research & proof ledger
 │   ├── CONTRIB_LEDGER.md        # Append-only ledger for external Contrib waves (conflict-free)
+│   ├── theorems/                # Stage-2 certified permanent-theory proofs (CSR Theorems 1–3')
+│   ├── engines/                 # Active & benchmark engine specs
+│   ├── autopsies/               # Fast-kill barrier autopsies (Waves 46–57, zero Lean on dead ends)
+│   ├── experiments/             # Exact-arithmetic Python gauntlet reports
 │   ├── theory/                  # Technical reports for Theory tracks T1–T21 & T14C
-│   ├── wave1/ .. wave39/        # Core wave research reports & red-team audits
+│   ├── wave1/ .. wave45/        # Core wave research reports & red-team audits
 │   ├── contrib/<handle>/wave<k>/# External contributor wave reports & red-team audits
 │   └── literature/              # Audited 2019–2026 literature survey
 ├── scripts/
@@ -150,7 +158,7 @@ lake exe cache get
 # 2. Run fast static & hygiene checks (< 2s)
 python3 scripts/ci_audit.py --check-links
 
-# 3. Build and kernel-verify all 170 primary modules (+ 271 shards)
+# 3. Build and kernel-verify all 182 primary modules (+ 271 shards)
 lake build
 
 # 4. Single-file verification (fast iteration when working on one module)
