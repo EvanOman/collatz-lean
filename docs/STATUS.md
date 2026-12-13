@@ -73,8 +73,8 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 2. **Pointwise Divergence Obstructions Sensitive to Orbitwise Digit Entropy `≥ δ₀` (Amended Filter A):**
    - By `N5` and `E4` (Test 36), Sparse Test 28b is sparse in `ℕ` but dense along its orbit, and orbitwise steering escapes once digit entropy exceeds `δ₀ = 0.05004` bits/halving (`ρ ≥ ρ** ≈ 0.007`). Any proof of `NoDivergence` must break once orbitwise digit entropy hits `δ₀`, avoid classical Mahler `Z_{p/q}(I)` walls (`Test 34`), avoid stopping-time tautologies (`Test 35`), and break `N2`'s zero-margin pointwise neutrality.
 
-3. **Benchmark Problems & Smallest Honest Wall-Crossing Frontier (Tests 34, 37, 38):**
-   - **Smallest open wall-crossing benchmark (beyond `p = 1`):** Proving `∑_{x ∈ E_1} (-1)^{T^L(x)} = o(|E_1|)` (equidistribution of the single deterministic continuation bit `L + 1`, breaking Test 38's `T_g` control).
+3. **Active Permanent-Theory Wall-Crossing Breakthrough & Demoted Classical Benchmarks (Tests 34, 37, 38, 44):**
+   - **`CSR` (`p = 1` Wall-Crossing Lead — Stage 1 Complete, `5/5` Gate-0 `PASS`, queued for Stage-2 Referee in Wave 54):** [`research/engines/csr-p1-wall-crossing.md`](../research/engines/csr-p1-wall-crossing.md) & [`research/experiments/wave53-csr-gauntlet.md`](../research/experiments/wave53-csr-gauntlet.md) — first construction in 53 waves clearing both `T_g` (`A4`) and Rényi-2 criticality (`A5`), targeting unconditional (modulo Ridout) `S(L) = ∑_{x ∈ E_1} (-1)^{T^L(x)} = o(|E_1|)` and fixed-`j` continuation equidistribution past Terras's `p = 1` ceiling (sign-blind Permanent-Theory benchmark; `G3` negative for `p = 1 + η`).
    - **Demoted classical benchmarks:** `K_{8/9} ∩ ℤ = {0, 1, 8, 9} ⟺ Z_{9/8}([-1/9, 1/9)) = ∅` (`m = 36` MITM verified; `ℤ[1/d]` family `d ≤ 10,000` verified) and post-square-root `b_min(K, S) → ∞` (`M = D/b > N(K, S)`).
 
 ---
