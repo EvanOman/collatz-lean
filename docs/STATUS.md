@@ -2,7 +2,7 @@
 
 > **Current Status:** `Collatz.Conjecture` ([`Collatz/Statement.lean`](../Collatz/Statement.lean), SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`) remains **OPEN** — neither proved nor disproved.
 >
-> **Verified Baseline:** **7,311 kernel-checked public theorems** across **178 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **449 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+> **Verified Baseline:** **7,351 kernel-checked public theorems** across **180 primary Lean 4.36.0 + Mathlib4 modules** (+ 271 zero-import/pure-core shard files = **451 Lean files**; standalone `Collatz/Theory/` = **1,197 permanent theorems**), unified `lake build` passing with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and every EOF `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -63,7 +63,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 
 ---
 
-## 3. Complete Thematic Index of All 178 Primary Lean Modules (+ 271 Shard Files = 449 Files)
+## 3. Complete Thematic Index of All 180 Primary Lean Modules (+ 271 Shard Files = 451 Files)
 
 ### A. Core Target (2 modules)
 | Module | Role |
@@ -216,6 +216,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave42/ResonantShellAnalysisAndUnboundedRunNineEighths.lean`](../Collatz/Wave42/ResonantShellAnalysisAndUnboundedRunNineEighths.lean) — **LANDMARK (11 thms): 14-Way No-Divergence Rosetta Stone, unconditional `0 < 1/(3x+1) ≤ Re(λ_ℓ(x))` everywhere + zero support `1 + H_ℓ(3m) = 0` + ray-shell localization, uncountable full-dimension (`dim = 1`) unbounded-run `{12, 21}^ℕ` exclusion, & closed shift-invariant Fekete entropy-`1` limit!**
 - [`Wave43/FejerAutocorrelationAndPerturbedTransferBarrier.lean`](../Collatz/Wave43/FejerAutocorrelationAndPerturbedTransferBarrier.lean) — **LANDMARK (13 thms, 12,882 lines): Exact two-frequency Fejér–Mellin autocorrelation `E_L = ∑ F_B F_{B'} T_L(θ_B - θ_{B'}) + o(1)` & logarithmic raw-diagonal growth `D_L / log L`, exact remaining-phase localization `v ∈ [ε/L, B/L]` & tail overshoot `≤ -(3/2 - o(1)) F_B`, and Test 28 (bounded positive-integer perturbed transfer `U_*` preserving all Wave 41A analytic invariants yet escaping with `E_L^* → (h^*/Q^*)^2 > 0` on shell `x ≍ L^{32/31}`)!**
 - [`Wave43/AllRotationAmbiguityJointRigidityAndCoprimeAlgebra.lean`](../Collatz/Wave43/AllRotationAmbiguityJointRigidityAndCoprimeAlgebra.lean) — **LANDMARK (29 thms, 5,164 lines): Test 29 (all-rotation marginal ambiguity at `K=68`, infinitely many coprime ceiling signatures, & unbounded binary `{1,2}` semiprimes `5q`), Test 30 (joint rotation-vector rigidity phase transition: high-order `ord_p(2) > max a_j` positive theorem vs. coprime `K=514, M=7·17·41` full 514-rotation joint counterexample), & unconditional coprime sparse-lag / unequal-power algebra + `9/8` innovation `v_2 = 3T` + `survWord` (`o(T)` runs, `O(log T)` max run, `O((log T)^2)` max repeat)!**
+- [`Wave44/NineEighthsMovingShiftAndCoprimeIrreducibility.lean`](../Collatz/Wave44/NineEighthsMovingShiftAndCoprimeIrreducibility.lean) — **LANDMARK (25 thms): Exact `9/8` moving-shift mismatch-block `{∞, 2, 3}` valuations & zero-axiom `R(T)/log T → ∞` Subspace-Theorem reduction, complete `K_{8/9} ∩ ℤ = {0, 1, 8, 9}` tail-reduction equivalence directly to frozen `Collatz.iter`, & elementary irreducibility of `c_K Y^m - 1 ∈ ℚ[Y]` + `B`-span `< K` multivariate coprimality!**
 
 ### E. Cycle & Divergence Forcing (18 modules)
 - [`Wave5/CycleForcingAlgebraic.lean`](../Collatz/Wave5/CycleForcingAlgebraic.lean) — 1,081,456-step primitive rational cycle (99.24% cancellation), common-rise ceiling, prefix obstruction
@@ -237,7 +238,7 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave14/HalfPeriodDescentAndSpreadForcing.lean`](../Collatz/Wave14/HalfPeriodDescentAndSpreadForcing.lean) — `gfold_cyclotomic_collision_iff`, kernel-certified aperiodic Bařina SLPs (`≥ 2^74`), sharp square-escape bounds
 - [`Wave14/UnsteeredCarryCorrelation.lean`](../Collatz/Wave14/UnsteeredCarryCorrelation.lean) — `block_carry_isolation`, `zeroRun_window_parity_decoupled`, `controls_post_horizon_zero_bias`
 
-### F. Adversarial Red-Team & Barrier Modules (22 modules)
+### F. Adversarial Red-Team & Barrier Modules (23 modules)
 - [`Wave1/AdversarialBarriers.lean`](../Collatz/Wave1/AdversarialBarriers.lean)
 - [`Wave2/DisproofAndMetaBarriers.lean`](../Collatz/Wave2/DisproofAndMetaBarriers.lean)
 - [`Wave3/Wave3RedTeam.lean`](../Collatz/Wave3/Wave3RedTeam.lean)
@@ -260,5 +261,6 @@ Every future PR should strictly avoid incremental constant-shaving (`m ≤ M` ci
 - [`Wave37/Wave37RedTeamAndRosettaStone.lean`](../Collatz/Wave37/Wave37RedTeamAndRosettaStone.lean)
 - [`Wave40/Wave40RedTeamAndMultiMapCancellation.lean`](../Collatz/Wave40/Wave40RedTeamAndMultiMapCancellation.lean)
 - [`Wave42/RotationInvariantsGrowingBlockAndRedTeam.lean`](../Collatz/Wave42/RotationInvariantsGrowingBlockAndRedTeam.lean)
+- [`Wave44/Wave44RedTeamThirtyTestSynthesisAndSeparation.lean`](../Collatz/Wave44/Wave44RedTeamThirtyTestSynthesisAndSeparation.lean)
 
-*(Module count check: 2 Core + 23 Theory + 44 Cycle Exclusions + 69 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount/Global-Equivalences + 18 Cycle/Divergence Forcing + 22 Red-Team = **178 primary modules** + **271 zero-import/pure-core shard files** = **449 Lean files**.)*
+*(Module count check: 2 Core + 23 Theory + 44 Cycle Exclusions + 70 Density/Tao/Escape/Rewriting/AP/Function-Field/Popcount/Global-Equivalences + 18 Cycle/Divergence Forcing + 23 Red-Team = **180 primary modules** + **271 zero-import/pure-core shard files** = **451 Lean files**.)*
