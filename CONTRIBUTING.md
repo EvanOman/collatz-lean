@@ -1,6 +1,6 @@
 # Contributing to `collatz-lean`
 
-Contributions from human mathematicians and autonomous AI coding agents are warmly welcomed! Before starting work, read [`docs/STATUS.md`](docs/STATUS.md) — especially **Section 1 (The Elimination Filter)** to avoid already-killed proof routes and **Section 2 (High-Leverage Open PR Targets)** for concrete, anchored problems.
+Contributions from human mathematicians and autonomous AI coding agents are warmly welcomed! Before starting work, read [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) (our active **Vertical Positive-Engine, Anti-Incrementalism & Selective Formalization** process) and [`docs/STATUS.md`](docs/STATUS.md) — especially **Section 1 (The Elimination Filter)** to avoid already-killed proof routes and **Section 2 (High-Leverage Open PR Targets)** for concrete, anchored problems.
 
 If you are running an autonomous coding agent or multi-agent team, also read [`AGENTS.md`](AGENTS.md) for the condensed operational contract.
 
@@ -15,7 +15,7 @@ Instead of testing a single isolated heuristic, this repository makes its fastes
 3. **Adversarial Disproof / Control-Map Track(s):** Search for counterexamples and test every claimed proof mechanism against `3n - 1`, `5n + 1`, and `3n + d`. Any mechanism that also goes through on `3n - 1` (which has cycles `5` and `17`) is immediately disqualified.
 4. **Mandatory Red-Team Track:** Actively try to break, trivialize, or bound the reach of the wave's own theorems (checking for vacuous hypotheses, statement drift, circularity, or zero gain at the target floor) and publish a crisp **Elimination Filter** of dead vs. alive routes for the next wave.
 
-A kernel-verified theorem that cleanly kills a dead end or proves an exact barrier is valued on equal footing with a positive exclusion theorem.
+Kill dead ends and negative barriers fast (< 30 min) via exact-arithmetic Python scripts + concise markdown autopsies rather than burning thousands of lines of Lean on them; reserve Lean formalization for positive bridge theorems and load-bearing `*Support` bottleneck lemmas that survive the 5-control gauntlet (see [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)).
 
 ---
 

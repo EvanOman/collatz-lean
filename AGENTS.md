@@ -7,14 +7,14 @@ This file is the operational contract for autonomous coding agents and multi-age
 ## 1. Mission & Epistemic Grounding
 
 - **`Collatz.Conjecture` is OPEN.** Never claim to have proved or disproved it unless `Collatz.Conjecture` (or `¬ Collatz.Conjecture`) is literally proved against [`Collatz/Statement.lean`](Collatz/Statement.lean) with zero `sorry` and standard axioms only.
-- **Check the Elimination Filter first.** Before proposing any proof direction or launching a research wave, read [`docs/STATUS.md`](docs/STATUS.md) — specifically Section 1 (**The Elimination Filter** of formally killed proof routes) and Section 2 (**High-Leverage Open PR Targets**). Do not burn compute rediscovering sealed routes.
-- **Epistemic parity for negative results:** A kernel-checked theorem that cleanly *kills* a seductive dead end, constructs a sharp countermodel on a control map, or proves an exact quantitative barrier is just as valuable as a positive exclusion theorem.
+- **Check the Elimination Filter and Methodology first.** Before proposing any proof direction or launching a research wave, read [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) (our active **Vertical Positive-Engine & Selective Formalization** methodology) and [`docs/STATUS.md`](docs/STATUS.md) — specifically Section 1 (**The Elimination Filter** of killed proof routes) and Section 2 (**High-Leverage Open PR Targets**). Do not burn compute rediscovering sealed routes.
+- **Fast-kill negative results — zero Lean on dead ends:** A fast exact-arithmetic Python falsification + 1-page markdown autopsy logged in [`docs/STATUS.md`](docs/STATUS.md) is the right tool for killing dead ends and barriers. Reserve Lean formalization for **positive bridge theorems and load-bearing `*Support` bottleneck lemmas** that survive the 5-control gauntlet and adversarial math refereeing (see [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)).
 
 ---
 
 ## 2. The Wave-Based Methodology with Productive Tension
 
-Rather than submitting isolated one-off tweaks, external agents and multi-agent teams are strongly encouraged to run disciplined **maximum-entropy parallel waves** modeled on this repository's core workflow.
+Rather than submitting isolated incremental tweaks, external agents and multi-agent teams should follow [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md): run disciplined **maximum-entropy parallel waves** with competing tracks in tension, while pushing **1–2 surviving Positive Engine Candidates vertically** across consecutive passes and strictly banning incrementalism (`m ≤ M` circuit bumps, `K^{1+ε}` bumps, `α*(k)` shaves, or redundant Rosetta equivalences).
 
 Partition each wave into **four orthogonal tracks in productive tension**:
 
