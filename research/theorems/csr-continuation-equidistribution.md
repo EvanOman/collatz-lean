@@ -94,3 +94,20 @@ Zero custom axioms (`RidoutTwoThreeHyp` passed as an explicit `Prop` hypothesis)
    For any fixed skeleton, $\eta$ uniform on $\mathbb{Z}/3^{J^*}\mathbb{Z}$, and $\varepsilon < 1/18$, the `D1` digit $\kappa_m \in \mathbb{Z}/9\mathbb{Z}$ is uniform and independent of $\eta \bmod 3^{J_m}$ and all gaps whenever $J_m + 2 \le J^*$, forcing $P(A_{m+1}\text{ black} \mid \text{past}) \le 1/9$ in every state (`0 / 1,328,580` violations).
 4. **Uniform Ridout `S″` (`[P]` sketch from Schlickewei, pending Stage-2 referee):**
    Keeping $|c|$ inside the six-form product yields an $N_0(\delta)$ independent of $c$: for $r \cdot 2^n - q \cdot 3^D = c$ ($c, r, q \neq 0$, $n + D \ge N_0(\delta)$), $|c|\cdot|r| \ge \frac{1}{4} 3^D (2^n 3^D)^{-\delta}$. Still ineffective.
+
+---
+
+## 6. Stage-2 Refereed Quantitative & Metric Upgrades (`Theorems 4, 5, 5'` — Wave 58)
+
+1. **Theorem 4 (`Q1`, Effective Rate Off a Sparse Set of Dyadic Scales, `[P]` modulo Evertse–Schlickewei 2002 / Evertse–Ferretti 2013):**
+   Rounding the varying exponents of $x = (X, X - c)$ to a $\delta/8$-grid (at most $16/\delta$ systems) turns Evertse–Schlickewei (2002, $A = 7$) / Evertse–Ferretti (2013, any $A > 4$) into **Proposition `S‴`**: for every $c \neq 0$ and $0 < \delta \le 1$, the number of $\delta$-exceptional triangles $X = r \cdot 2^n$ with $\max(n, D \log_2 3) \ge (8/\delta)(4 + \log_2 |c|)$ is at most $C_A \delta^{-A}$ (independent of $c$), and each exceptional $X$ affects at most `3` dyadic scales ($L \in [0.745, 2]\log_2 |X|$). Taking a triangle smoothing kernel ($T(\eta) \asymp \eta^{-3/2}$, $\sum |a_t| \le 2 + \ln T$) and $\eta = \delta = k^{-1/(2A+3)}$ yields a set $\mathcal{B} \subset \mathbb{N}$ of logarithmic density zero with $|\mathcal{B} \cap [1, k]| \le C \sqrt{k}$ such that for every $L \in [2^{k-1}, 2^k)$ with $k \notin \mathcal{B}$,
+   $$\frac{|S(L)|}{|E_1(L)|} \;\le\; C\,(\log L)^{-\beta} \qquad \text{for every fixed } \beta < \frac{1}{2A + 3} = \frac{1}{17}$$
+   (and identically for Theorems 2, 3, and `3'`; replacing Lemma `F`'s Chebyshev step by Chernoff upgrades $\beta < 1/17$ to $\beta < 1/3$, pending explicit $C_C(C_0) \le \mathrm{poly}(C_0)$ confirmation in Wave 59). Both $C$ and $|\mathcal{B} \cap [1, k]|$ are effective; the location of $\mathcal{B}$ is ineffective.
+2. **Theorem 5 (`Q2`, Ridout-Free Metric Exponential Rate, `[P][C]`):**
+   For $3^K > 2^L$, $J^* \ge 2$, and $N := \min(\lfloor (K-1)/2 \rfloor, \lfloor J^*/2 \rfloor)$, averaging $g_m(\xi) \le 1 - 2(1 - |\cos \pi\theta_m|)/|W_m|$ over the nine equispaced lifts $\kappa' \in \mathbb{Z}/9\mathbb{Z}$ ($\kappa_9 = 0.63986$) and applying the cycle lemma yields (with zero `D1`, `M_0`, or `ε` machinery):
+   $$3^{-J^*} \sum_{\eta \bmod 3^{J^*}} U_K(\eta) \;\le\; \frac{L}{P(\mathrm{Bin}(L, \alpha) = K)}\,(1 - c_0)^N, \qquad c_0 = 2(1 - \kappa_9)\alpha q^2 \approx 0.0619.$$
+   Hence for $J^* \ge K/2 + 2$, all but $C L^{3/2} e^{-0.03 N}$ of $\eta \bmod 3^{J^*}$ satisfy $U_K(\eta) \le e^{-0.03 N}$ (verified numerically in [`scripts/gauntlet_wave58_coprime_lll_q2.py`](../../scripts/gauntlet_wave58_coprime_lll_q2.py): $-\log_2 \mathbb{E}_\eta[U_K]/L = 0.145 \to 0.154$ over $L = 24..96$).
+3. **Theorem `5'` (3-Line Parseval Dominance for Generic `ξ`, `[P][C]`):**
+   Because $1 \le y_0(w) \le 3^K - 1$ and $y_0(w) = y_0(w') \implies 3^K |x_0 - x_0'| = |Q - Q'| < K \cdot 3^{K-1}$, each fiber has at most $K/3 + 1$ words, giving
+   $$3^{-K} \sum_{\xi \bmod 3^K} |\Phi_K(\xi)|^2 \;\le\; \left(\frac{K}{3} + 1\right)|E_K| \quad\implies\quad \mathbb{E}_\xi\!\left[\frac{|\Phi_K(\xi)|}{|E_K|}\right] \;\le\; \sqrt{\frac{K/3 + 1}{|E_K|}} \;\approx\; 2^{-0.47 L}.$$
+   *(Both Theorems 5 and `5'` are metric only and silent on the maximally structured target frequencies $\xi_0 + t$.)*
