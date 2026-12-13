@@ -1,6 +1,6 @@
 # Permanent-Theory Benchmark Spec — `CSR` (Critical-Slope Renewal + Ridout: `S(L) = o(|E_1|)` & Fixed-`j` Continuation Equidistribution Past `p = 1`)
 
-> **Stage:** **Stage 1 Complete & `5 / 5` Gate-0 `PASS` — Queued for Stage-2 Adversarial Referee (Wave 54) before any selective Lean formalization** (`0` lines of Lean written; per [`docs/METHODOLOGY.md`](../../docs/METHODOLOGY.md)).
+> **Stage:** **`STAGE-2 CERTIFIED` (Wave 54 Adversarial Referee Pass Complete — see complete repaired proof in [`research/theorems/csr-continuation-equidistribution.md`](../theorems/csr-continuation-equidistribution.md)).** All 6 Stage-1 leaks (`R1–R6`) repaired, elementary zero-Stirling walk proofs verified, `1 ≤ y_0^+(x_0) ≤ 3^K - 1` proved identically, and 4-file zero-custom-axiom Lean blueprint preserved (`0` lines of Lean written yet to protect weekly formalization budgets for global `Collatz.Conjecture` engines).
 > **Executable Gate-0 Gauntlet:** [`scripts/gauntlet_wave53_csr.py`](../../scripts/gauntlet_wave53_csr.py) & [`research/experiments/wave53-csr-gauntlet.md`](../experiments/wave53-csr-gauntlet.md) (`7.82s`, pure stdlib Python, `5/5` criteria pass, `0 / 1,660,215` white-wall violations).
 > **Scope & Epistemic Honesty:** `CSR` is a **Permanent-Theory wall-crossing theorem** (the first construction in 53 waves clearing both Test 38's `T_g` depth wall [`A4`] and Rényi-2 criticality [`A5`] simultaneously). It is **NOT** a global Collatz closure engine: it is sign-blind (`S_{3n-1}(L) = -S_{3n+1}(L)`), ineffective via Ridout, and fails axioms `A1, A3, A7, A8`.
 

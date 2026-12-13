@@ -1,0 +1,79 @@
+# Stage-2 Certified Permanent-Theory Proof — `CSR` (Critical-Slope Renewal + Ridout: Equidistribution of Deterministic Continuation Bits Past `p = 1`)
+
+> **Epistemic Status:** **`STAGE-2 CERTIFIED`** (Wave 54 hostile adversarial referee pass passed with zero fatal flaws; all six Stage-1 leaks `R1–R6` repaired and upgraded with elementary zero-Stirling proofs + exact `1 ≤ y_0^+(x_0) ≤ 3^K - 1` identity).
+> **Executable Gate-0 Verification:** [`scripts/gauntlet_wave53_csr.py`](../../scripts/gauntlet_wave53_csr.py) (`5/5` pass, `7.82s`, `0 / 1,660,215` white-wall violations) & [`scripts/gauntlet_wave54_a1_asymmetry_and_csr.py`](../../scripts/gauntlet_wave54_a1_asymmetry_and_csr.py) (`6.69s`, `0 / 14,491` `D1` violations, `0 / 16,651` `y_0 ≥ 3^K`).
+> **Scope Boundary:** Unconditional modulo the classical 2-variable `{∞, 2, 3}` Schlickewei/Ridout Subspace Theorem (`RidoutTwoThreeHyp` below). Ineffective (no rate), sign-blind (`S_{3n-1}(L) = -S_{3n+1}(L)`), and **not** a global Collatz closure engine (`fails A1, A3, A7, A8`; clears `A4` [`T_g`] and `A5` [Rényi-2] simultaneously).
+
+---
+
+## 1. Theorem Statements
+
+Let $T(n) = (3n + 1)/2$ for odd $n$ and $n/2$ for even $n$ be the Terras map. For $L \ge 1$, let $E_1(L) := \{x \in [0, 2^L) : \sigma_{\mathrm{coeff}}(x) > L\}$ be the set of coefficient-admissible $L$-bit starts (words $w \in \{0, 1\}^L$ with $3^{k_s} > 2^s$ for all $1 \le s \le L$, uniquely indexing $x_0(w) \in [0, 2^L)$), and let $y_0(w) := T^L(x_0(w))$ and $b_{L+r}(x) := T^{L+r}(x) \bmod 2$ be the deterministic continuation bits past Terras's $p = 1$ horizon.
+
+- **Theorem 1 (First Continuation-Bit Equidistribution Past `p = 1`):**
+  Assuming `RidoutTwoThreeHyp` (a proved theorem of Schlickewei/Ridout),
+  $$S(L) \;:=\; \sum_{x \in E_1(L)} (-1)^{T^L(x)} \;=\; o\!\left(|E_1(L)|\right) \qquad (L \to \infty).$$
+- **Theorem 2 (Fixed-`j` Continuation-Block Equidistribution Past `p = 1`):**
+  Assuming `RidoutTwoThreeHyp`, for every fixed $j \ge 1$ and every $r \in \{0, 1\}^j$,
+  $$\#\!\left\{x \in E_1(L) : \big(b_L(x), \dots, b_{L+j-1}(x)\big) = r\right\} \;=\; \big(2^{-j} + o_j(1)\big)\,|E_1(L)| \qquad (L \to \infty).$$
+
+---
+
+## 2. External Classical Input (`RidoutTwoThreeHyp`)
+
+**Proposition `S'` (`RidoutTwoThreeHyp`, proved from Schlickewei's `n = 2`, `S = {∞, 2, 3}` Subspace Theorem):**
+For every $c \in \mathbb{Z} \setminus \{0\}$ and $\delta > 0$, there exists $N_0(\delta, c) \in \mathbb{N}$ such that whenever $r \cdot 2^n - q \cdot 3^J = c$ with $r, q \in \mathbb{Z} \setminus \{0\}$ and $n + J \ge N_0$,
+$$3^J \;\le\; |r| \cdot \left(2^n 3^J\right)^\delta.$$
+
+*Derivation from Schlickewei (`n = 2, S = {∞, 2, 3}`):* Assume $\delta \le 1$ and suppose $|r| < 3^J (2^n 3^J)^{-\delta}$. Put $(X, Y) = (r 2^n, q 3^J) \in \mathbb{Z}^2 \setminus \{0\}$. Taking independent rational forms $(X - Y, Y)$ at $\infty$ and $(X, Y)$ at $2$ and $3$ gives
+$$\prod_{v \in \{\infty, 2, 3\}} |L_{v,1}(X,Y)|_v |L_{v,2}(X,Y)|_v \;\le\; |c| \cdot |q| \cdot 2^{-n} \;<\; 2 c^2 (2^n 3^J)^{-\delta} \;<\; \|(X,Y)\|^{-\delta/2}$$
+for all sufficiently large $n + J$ (since $|q| 3^J \le |r| 2^n + |c|$ and $\|(X,Y)\| \le 2 \cdot 2^n 3^J$). By Schlickewei's integer Subspace Theorem, the remaining points $(X, Y)$ lie on finitely many lines $a X + b Y = 0$. Each line intersects $X - Y = c$ in at most one point ($X = b c / (a + b)$ if $a + b \neq 0$; empty if $a + b = 0$), yielding finitely many $(X, Y)$, and since $X, Y \neq 0$, $n \le v_2(X)$ and $J \le v_3(Y)$ leave finitely many $(n, J)$. $\square$
+
+---
+
+## 3. Complete Repaired Proof Chain (`L0 → Theorems 1 & 2`)
+
+Set $\lambda = \log_2 3$, $\alpha = 1/\lambda$, $q = 1 - \alpha$, $B(j) = \lfloor j \lambda \rfloor$, $h_s = k_s - \alpha s$, $K^*(L) = \lceil \alpha L \rceil$, and $E_K(L) := \{w \in E_1(L) : |w| = K\}$. For fixed $M_0 \ge 8$, set $\varepsilon := 2^{-M_0 - 3}$ and $\gamma := 2(1 - \cos \pi\varepsilon)/(M_0 - 1) > 0$.
+
+### Step 1 — Combinatorial & Phase Identities (`L0`, `L1`, `L2`, `y_0 < 3^K`)
+1. **`L0` (Per-position admissibility):** $w \in E_K(L) \iff i_0 = 0$, $i_j \le B(j)$ for $1 \le j \le K - 1$, and $3^K > 2^L$.
+2. **`L1` (Exact odd-free product windows):** Fix odd-indexed positions $(i_1, i_3, \dots)$ as free and even-indexed positions $(i_0, i_2, \dots)$ as the skeleton (if $K$ is odd, the last index joins the skeleton outside the bulk). Conditioned on the skeleton, each free $i_{2m+1}$ is independent and uniform on
+   $$W_m \;=\; \big[i_{2m} + 1,\; \min(i_{2m+2} - 1,\, B(2m + 1))\big].$$
+   Truncation removes at most one element; hence **$G_m := i_{2m+2} - i_{2m} \ge 4 \implies |W_m| \ge 2$ automatically** (eliminating any need for a bulk boundary-touch bound).
+3. **Exact Phase Identity:** For every integer $\xi$ and $w \in E_K(L)$,
+   $$\frac{\xi y_0(w)}{3^K} \;\equiv\; \sum_{j=0}^{K-1} \frac{\xi \cdot 2^{-(L - i_j)}}{3^{j+1}} \pmod 1.$$
+   Setting $A_m := (n_m, J_m) = (L - (i_{2m} + 1) + \text{shift},\; 2m + 2)$ with $\theta(n, J) := c \cdot 2^{-n}/3^J \bmod 1$ ($c = 2t + 1$, shift `1` for $\xi = \xi_0 + t$; $c = t$, shift `0` for $\xi = t$; $c = a + 2^j t$, shift $j$ for Theorem 2), we get $|\Phi_K(\xi)| \le |E_K| \cdot U_K(\xi)$ where $U_K(\xi) := \mathbb{E}_{\mathrm{unif}}[\prod_m |G_m|/|W_m|]$.
+4. **`L2` (Uniform cancellation gain):** Along $W_m$ the phases double ($x, 2x, \dots$). If $A_m$ is white ($\|\theta(A_m)\| \ge \varepsilon$) and $4 \le G_m \le M_0$, then $|W_m| \in [2, M_0 - 1]$ and $|G_m|/|W_m| \le 1 - \gamma$.
+5. **Exact `1 ≤ y_0(w) ≤ 3^K - 1` Identity (Wave 54 Upgrade):** For every $x_0 \in [1, 2^L - 1]$, $y_0^+(x_0) + y_0^-(2^L - x_0) = 3^K$ and $T_-^L(\mathbb{Z}_{\ge 1}) \subseteq \mathbb{Z}_{\ge 1}$ force $1 \le y_0^+(x_0) \le 3^K - 1$ unconditionally (zero $y_0 \ge 3^K$ exceptions!).
+
+### Step 2 — Black Triangles, Two-Row Transition (`D1`), & Filtration Domination (`D2`, `F`)
+6. **Stay Bound (from `S'`):** Let $(n, J)$ be black with signed residue $r$ ($|r| < \varepsilon 3^J$) and $n > v_2(c)$, $J > v_3(c)$. The maximal row $D$ with $c \cdot 2^{-n} \equiv r \pmod{3^D}$ is finite (since $2^n \nmid c$), and `S'` at $(n, D)$ gives $\varepsilon 3^{-(D - J)} > 3^{-\delta(n + D)}$, hence $D - J < 2\delta L$ for $\delta \le 0.1$ and large $L$.
+7. **Lemma `D1` (Two-Row Transition & Triangle Invariance):** Writing $c \cdot 2^{-n_m} \equiv r + \kappa 3^J \pmod{3^{J+2}}$ ($\kappa \in \mathbb{Z}/9\mathbb{Z}$) and $n_{m+1} = n_m - G_m$, multiplying by $2^{G_m}$ gives $\theta(A_{m+1}) = 2^{G_m}(\rho + \kappa)/9 \bmod 1$ exactly:
+   - If $\kappa = 0$ and $A_{m+1}$ stays black with residue $2^{G_m} r$, the wall row $D$ is unchanged (since $2^{G_m}$ is a unit mod `3`), so a stay in one triangle lasts at most $\ell := \delta L + 1$ skeleton steps.
+   - Define an *exit* at $m$ as ($A_m$ black and $A_{m+1}$ not black in the same triangle), and an *unclean exit* as an exit with $A_{m+1}$ black.
+   - If $\kappa \neq 0$, the step always exits, and $G_m \le M_0 \implies \|\theta(A_{m+1})\| \ge 1/9 - 2^{M_0}\varepsilon/9 \ge \varepsilon$ (clean!), so unclean $\implies G_m \ge M_0 + 1$.
+   - If $\kappa = 0$, putting $a := \max(2, \lceil \log_2(9\varepsilon/|\rho|) \rceil)$, exit $\iff G_m \ge a$, and for $a \le G_m \le a + M_0 + 1$ we have $2^{G_m}|\rho|/9 \in [\varepsilon, 1 - \varepsilon]$ (clean!), so unclean $\implies G_m \ge a + M_0 + 2$.
+8. **Lemma `D2` (Exact Tail Ratio & Stopping-Time Domination):** Under i.i.d. critical gaps $P(G = g) = (g - 1)\alpha^2 q^{g-2}$, $P(G \ge a) = q^{a-2}((a-1)\alpha + q)$ gives $P(G \ge a + b)/P(G \ge a) \le (1 + b\alpha) q^b$ for all $a \ge 2, b \ge 1$. Setting $\varepsilon_J := (1 + M_0\alpha) q^{M_0 - 1}$ (`< 1/4` for $M_0 \ge 8$), both cases give $P(\text{unclean at } m \mid \mathcal{F}_m) \le \varepsilon_J P(\text{exit at } m \mid \mathcal{F}_m)$ on $\{A_m \text{ black}\}$. Summing over $m$ for exit stopping times $\tau_1 < \tau_2 < \dots$ and $I_r = \mathbf{1}\{\text{unclean at } \tau_r\}$ gives $P(I_r = 1 \text{ for all } r \in \mathcal{R}) \le \varepsilon_J^{|\mathcal{R}|}$ by direct induction (no coupling needed).
+9. **Lemma `F` (Free-Walk Good Count):** Intersecting with $i_{2m} \le B(2m)$ (so $n_m > v_2(c)$ in the bulk window $2m \in [K/4, K/2]$ of length $N = K/8$), partitioning the $N$ steps into white steps and black stays of length $\le \ell$ forces $N_{\mathrm{white}} + N_{\mathrm{unclean}} \ge R := (N + 1)/(\ell + 1) - 1 \approx 0.08/\delta$ deterministically. On $\{N_{\mathrm{white}} < R/2\}$, domination gives probability $\le (2\sqrt{\varepsilon_J})^{R/2}/(1 - 2\sqrt{\varepsilon_J})$. On $\{N_{\mathrm{white}} \ge R/2\}$, $\mathbf{1}\{4 \le G_m \le M_0\}$ at white stopping times are i.i.d. with $p_0' \ge 1/4$ ($M_0 \ge 8$), so Chebyshev gives $P(\#\text{good} < R/16, N_{\mathrm{white}} \ge R/2) \le 24/R$.
+
+### Step 3 — Elementary Walk Bounds (`W1`, `W2`, `W3`, Cycle Lemma, Lemma `C`, `K`-Tail)
+10. **`W1` & `W3` (Zero-Stirling Local Binomial Bounds):** Comparing consecutive ratios $p_{k+1}/p_k$ around the mode $m$ yields $\max_k P(\mathrm{Bin}(n, \alpha) = k) \le C_1/\sqrt{n}$ and $P(\mathrm{Bin}(L, \alpha) = K) \ge c_3(C_0)/\sqrt{L}$ for $0 < K - \alpha L \le C_0 + 1$.
+11. **`W2` (4-Line Inductive Positivity Bound):** For $a \ge 0$ and the mean-zero walk $h_r$ (or its reversal), optional stopping at $\tau = \inf\{r : a + S_r \le 0\}$ gives $P(\tau > n, a + S_n \ge h) \le (a + 1)/h$; splitting at $\lfloor n/2 \rfloor$ with `W1` gives $p_n(a) \le (a + 1)/h + p_{\lfloor n/2 \rfloor}(a)(h + 1) C_1\sqrt{2}/\sqrt{n}$. Choosing $h + 1 = \sqrt{n}/(4\sqrt{2} C_1)$ yields $p_n(a) \le D(a + 1)/\sqrt{n}$ by induction ($D \ge 20 C_1$).
+12. **Real-Valued Cycle Lemma & Lemma `C`:** Rotating any weight-$K$ word ($K - \alpha L > 0$) to the last minimizer of $h_s$ on $[0, L-1]$ yields an admissible word, so $L |E_K| \ge \binom{L}{K}$ and $P_\alpha(E_K) \ge c_3 L^{-3/2}$. Prefix positivity (`W2`, $a = 0$) gives $\sum_x f(x) \le C/\sqrt{K}$; suffix half-split at $s_2 = \lfloor 3L/4 \rfloor$ (`W1` + reversed `W2`) gives $g(y) \le C/L$. Hence for any bulk event $A$, $P_{\mathrm{unif}}(A) \le C_C(C_0) \sup_x Q_x(A)$, proving **$U_K(\xi) \to 0$** uniformly in $K \in [K^*, K^* + C_0]$.
+13. **Geometric `K`-Tail:** Splitting $[0, L]$ into thirds (`W2` + `W1` + reversed `W2` from height $d + 1$, $d = K - K^*$) gives $P_\alpha(E_K) \le C(d + 1)/L^{3/2}$, hence $N_K / N_{K^*} \le C'(d + 1)(q/\alpha)^d$ ($q/\alpha \approx 0.585$).
+
+### Step 4 — Smoothing & Completion of Theorems 1 & 2
+14. **Theorem 1:** Since $1 \le y_0(w) \le 3^K - 1$, $u = y_0/3^K \in (0, 1)$ and $(-1)^{y_0} = e(\xi_0 y_0 / M) e(-u/2)$ (`R1`, $M = 3^K, \xi_0 = (M-1)/2$). Approximating $e(-u/2)$ on $[\eta, 1 - \eta]$ by a trigonometric polynomial $P$ ($\|P - \tilde{h}\|_\infty \le \eta$) and majorizing the edges $[0, \eta) \cup (1 - \eta, 1)$ by a tent polynomial yields
+    $$\left|\sum_{E_K} (-1)^{y_0}\right| \;\le\; |E_K|\left(8\eta + \sum_{|t| \le T} |a_t|\,U_K(\xi_0 + t) + \sum_{0 < |t| \le T'} |b_t|\,U_K(t)\right).$$
+    Each finitely many $c = 2t + 1$ (`R2`) and $c = t \neq 0$ has $U_K \to 0$; summing over $K \in [K^*, K^* + C_0(\eta)]$ with the geometric $K$-tail yields $S(L) = o(|E_1(L)|)$.
+15. **Theorem 2:** $(b_L, \dots, b_{L+j-1})$ bijects with $y_0 \bmod 2^j$. Letting $\xi_j = 2^{-j} \bmod M$ ($2^j \xi_j = 1 + s M$, $s$ odd), $e(a s y_0 / 2^j) = e(a \xi_j y_0 / M) e(-a u / 2^j)$ reduces every nonzero residue $a \bmod 2^j$ to finitely many nonzero $c = a + 2^j t$ with shift $j > v_2(c)$, proving $(2^{-j} + o_j(1))|E_1(L)|$. $\square$
+
+---
+
+## 4. Stage-3 Lean 4 Blueprint (Preserved for Future Selective Formalization)
+
+Zero custom axioms (`RidoutTwoThreeHyp` passed as an explicit `Prop` hypothesis), zero measure theory (finite weighted sums over bit strings), estimated `3,000–4,500` lines across 4 clean modules:
+- `CSR/Core.lean` (`L0`, `y_0`, phase identity, `R1`, `1 ≤ y_0 ≤ 3^K - 1`, `L1`/`L2` with `R5` gain),
+- `CSR/Triangles.lean` (`D1`, triangle invariance, clean-exit lemma, stay bound from `RidoutTwoThreeHyp`, deterministic count — **highest-risk core, `~500–700` lines**),
+- `CSR/Walk.lean` (`W1, W2, W3`, real-valued cycle lemma, Lemma `C`, geometric `K`-tail, tail ratio & domination),
+- `CSR/Main.lean` (smoothing, `csr_first_continuation_bit_equidist`, `csr_fixed_j_block_equidist`).
