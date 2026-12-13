@@ -111,3 +111,20 @@ Zero custom axioms (`RidoutTwoThreeHyp` passed as an explicit `Prop` hypothesis)
    Because $1 \le y_0(w) \le 3^K - 1$ and $y_0(w) = y_0(w') \implies 3^K |x_0 - x_0'| = |Q - Q'| < K \cdot 3^{K-1}$, each fiber has at most $K/3 + 1$ words, giving
    $$3^{-K} \sum_{\xi \bmod 3^K} |\Phi_K(\xi)|^2 \;\le\; \left(\frac{K}{3} + 1\right)|E_K| \quad\implies\quad \mathbb{E}_\xi\!\left[\frac{|\Phi_K(\xi)|}{|E_K|}\right] \;\le\; \sqrt{\frac{K/3 + 1}{|E_K|}} \;\approx\; 2^{-0.47 L}.$$
    *(Both Theorems 5 and `5'` are metric only and silent on the maximally structured target frequencies $\xi_0 + t$.)*
+
+---
+
+## 7. Post-Horizon Terras Stopping-Time Law (`Theorems 6a, 6b, 6c`) & `β < 1/3` Closure (Wave 59, Pending Stage-2 Polish)
+
+1. **`Q1` Loose Ends Closed (`C_C(C_0) ≤ C(C_0 + 2)` & Chernoff `β < 1/3`, `[P][C]`):**
+   - In Lemma `C`, $C_0$ enters solely through reversed `W2` from end height $h_L \le C_0 + 1$, while $P(\mathrm{Bin}(L, \alpha) = K) \ge \frac{1}{2} P(\mathrm{Bin}(L, \alpha) = K^*)$ once $L \ge 5(C_0 + 2)^2$, proving $C_C(C_0) \le C(C_0 + 2)$ (verified in [`scripts/gauntlet_wave59_post_terras_and_halo.py`](../../scripts/gauntlet_wave59_post_terras_and_halo.py): exact $C_C \le 1.8154$ across the Gaussian bulk $C_0 \le \sqrt{\alpha q L}$).
+   - Replacing Chebyshev $24/R$ in Lemma `F` by binomial Chernoff $\exp(-R/64)$ (i.i.d. indicators with $p_0' \ge 1/4$) gives $U_K \le 3 C(C_0 + 2) e^{-c/\delta}$. Taking $\eta = k^{-\beta}$, $C_0 \asymp \log(1/\eta)$, and $\delta = c'/\log(1/\eta)$ gives $|\mathcal{B} \cap [1, k]| = O(k^{3\beta/2}(\log k)^A) \le C\sqrt{k}$ for every **$\beta < 1/3$** (independent of the Subspace exponent $A$; $\beta < 2/3$ if $\mathcal{B}$ only requires density zero).
+2. **Theorem 6a (Fixed-`j` Post-Horizon Terras Law, `[P]` modulo `RidoutTwoThreeHyp`):**
+   Because $\sigma_{\mathrm{coeff}}(x) > L + j$ depends solely on $(K, r)$ where $r = (b_L, \dots, b_{L+j-1})$, $N_{\mathrm{adm}}(L + j) = \sum_K |E_K(L)| A_j(K, L)$, and Theorem 2 holds uniformly on each slice $E_K(L)$ ($K \in [K^*, K^* + C_0]$), summing with the geometric $K$-tail and $N_{\mathrm{adm}}(L + j) \ge N_{\mathrm{adm}}(L)$ yields, for every fixed $j \ge 1$,
+   $$\#\!\left\{x < 2^L : \sigma_{\mathrm{coeff}}(x) > L + j\right\} \;=\; \big(1 + o_j(1)\big)\,2^L \frac{N_{\mathrm{adm}}(L + j)}{2^{L + j}} \qquad (L \to \infty).$$
+3. **Theorem 6b (True Archimedean Stopping Time `σ(x)` Past `S = L`, `[P]` modulo `RidoutTwoThreeHyp` + Rhin):**
+   Always $\sigma(x) \ge \sigma_{\mathrm{coeff}}(x)$. If $\sigma_{\mathrm{coeff}}(x) = s \le L + j$ yet $\sigma(x) > s$, then admissibility through $s - 1$ gives $Q_s \le k_s \cdot 3^{k_s - 1}$ while Rhin gives $2^s - 3^{k_s} \ge 3^{k_s} s^{-13.3}$, forcing $x < 0.22 (L + j)^{14.3}$. Hence
+   $$0 \;\le\; \#\{1 \le x < 2^L : \sigma(x) > L + j\} - \#\{1 \le x < 2^L : \sigma_{\mathrm{coeff}}(x) > L + j\} \;\le\; 0.22\,(L + j)^{14.3} \;=\; o(|E_1(L)|),$$
+   so Theorem 6a holds verbatim for the **true stopping time $\sigma(x) = \inf\{s \ge 1 : T^s(x) < x\}$** (verified with `0` exceptions on all $4{,}194{,}302$ integers $2 \le x < 2^{22}$ up to $j = 12$; `obs / pred ∈ [0.9943, 1.0002]`, and inheriting the $O_j((\log L)^{-\beta})$ rate off a $j$-dependent sparse scale set).
+4. **Theorem 6c (Diverging Post-Horizon Diagonalization, `[P]` modulo `RidoutTwoThreeHyp`):**
+   Since $\sup_L N_{\mathrm{adm}}(L + j)/(2^j N_{\mathrm{adm}}(L)) \le C \cdot 2^{-0.05005 j} \to 0$, diagonalization produces $j(L) \to \infty$ with $\#\{x < 2^L : \sigma(x) > L + j(L)\} = o(|E_1(L)|)$, strictly beating Terras's $p = 1$ tail by an unbounded factor $2^{0.05 j(L)} \to \infty$.
