@@ -1,6 +1,6 @@
 # Stage-2 Certified Permanent-Theory Proof — `Theorem Ω1` (Unconditional Exponential `L²(Haar)` Lower Bound for the Parity-Twisted Collatz Transfer Operator `𝓛_χ`)
 
-> **Epistemic Status:** **`STAGE-2 CERTIFIED` (Wave 77 hostile referee of Wave 76 Stage-1, with sharp termwise `(4/q)^m` telescoping eliminating log factors and tightening `q = 3` from `S^{-4}` to `S^{-1.701}` and `q ≥ 5` to `S^{-5/4}`)** — 100% elementary, zero collision counting, zero external Diophantine theorems.
+> **Epistemic Status:** **`STAGE-2 CERTIFIED` (Wave 77 hostile referee of `Theorem Ω1` with sharp termwise `(4/q)^m` telescoping eliminating log factors and tightening `q = 3` to `S^{-1.701}` and `q ≥ 5` to `S^{-5/4}`; Wave 78 hostile referee certifying `B_ℓ` localization §4 with scope amendments `ℓ ≥ 1` and super-annealed range `ℓ/S < 0.0756` / `0.204`, plus exact sign-antisymmetry `Theorem S` §5)** — 100% elementary, zero collision counting, zero external Diophantine theorems.
 > **Scope Boundary:** Control-uniform (`qn + 1` and `qn - 1` have identical `L²` norms via `z ↦ -z`; `F1/F4/F7`). Proves rigorously that the annealed Haar eigenvalue `w = 1 + 1/q` (`4/3` for Collatz) is **never** the `L²` spectral radius, permanently ruling out `L²` spectral-gap / Lasota–Yorke routes to `|B_3(S)| ≲ (2/3)^S`. Gives no upper or lower bound on the pointwise value `A_S = (𝓛_χ^S 1)(0, 1)` itself.
 
 ---
@@ -43,8 +43,23 @@ Set $c_q := \frac{q + 1}{2q(q - 1)}$ and $h_q := H_2\!\left(\max\!\left(\tfrac{1
 
 ---
 
-## 4. Stage-1 Localization on `q`-Adic Balls `B_ℓ` Around `δ_{(0, 1)}` (Wave 77)
+## 4. Stage-2 Certified Localization on `q`-Adic Balls `B_ℓ` Around `δ_{(0, 1)}` (Waves 77–78)
 
-For $B_\ell := \{r \equiv 0,\, u \equiv 1 \pmod{q^\ell}\}$, the martingale survives with exact conditional identity (verified as exact fractions through $S = 7$):
+For every $\ell \ge 1$ and $B_\ell := \{r \equiv 0,\, u \equiv 1 \pmod{q^\ell}\}$, the martingale survives with exact conditional identity (verified algebraically via $(r, u) \mapsto (Z, u)$ Haar bijection on $B_\ell$ and cross-cluster vanishing from the uniform top digit of $u' = (u - 1)/q^\ell$, and replayed as exact fractions for $(q, S, \ell) = (3, 6, 1), (3, 6, 2), (3, 7, 3), (5, 4, 1), (5, 4, 2)$):
 $$\mathbb{E}[F_S^2 \mid B_\ell] \;=\; F^{(\ell)}(0, 1)^2 + \sum_{j > \ell} q^{-(j - \ell)} \sum_{\kappa < q^{j - \ell}} \sum_{a \bmod q^{j - \ell}} |(g_\ell \star M_j)((\kappa \bmod q^\ell) + q^\ell a)|^2,$$
-where $|\widehat{g_\ell}(\xi)| = |\cos(\pi\xi/q^\ell)|^{-1} \ge 1$ ($q \nmid \xi$), yielding $\mathbb{E}[D_j^2 \mid B_\ell] \ge q^{-\ell} V_j$ for $j \ge 2\ell$. Thus localized $\Omega1$ holds unconditionally on syndetic scales up to $\ell \le (j_0 + 1)/2$ ($\ell/S \le 0.3155$ for $q = 3$, rate $2^{0.44995 S}$; $\ell/S \le 1/4$ for $q \ge 5$), hitting the `Tests 62–64` point-detection wall for $\ell > j/2$ (pending Wave 78 Stage-2 referee of the cross-cluster vanishing).
+where $|\widehat{g_\ell}(\xi)| = |\cos(\pi\xi/q^\ell)|^{-1} \ge 1$ for $q \nmid \xi$ and $0$ for $q \mid \xi$, yielding $\mathbb{E}[D_j^2 \mid B_\ell] \ge q^{-\ell} V_j$ for all $j \ge 2\ell$ and $\ell \ge 1$ (at $\ell = 0$, $u_0$ is uniform only on nonzero residues, giving the global constant $(q+1)/q$ of §1).
+
+- **Scope & Super-Annealed Range (`[P]`):** Pigeonholing over a syndetic window of width $d = O(\log S)$ (avoiding a false localized $G(S+m) \le 4^m G(S)$) certifies the conditional second-moment lower bound on balls up to $\ell \le (j_0 + 1)/2$ ($\ell/S \le 0.3155$ for $q = 3$, second moment $\gtrsim 2^{0.44995 S}$, RMS $\gtrsim 2^{0.225 S}$; $\ell/S \le 1/4$ for $q \ge 5$). This bound strictly beats the annealed square $w^{2S} = (1 + 1/q)^{2S}$ on the sub-range
+  $$\frac{\ell}{S} \;<\; \frac{h_3 - 2\log_2(4/3)}{\log_2 3} \;\approx\; 0.0756 \quad (q = 3), \qquad \frac{\ell}{S} \;<\; \frac{1 - 2\log_2(6/5)}{\log_2 5} \;\approx\; 0.204 \quad (q = 5).$$
+- **Sparse-Regime Artifact & Wall:** For singleton clusters the exact ratio $\mathbb{E}[D_j^2 \mid B_\ell]/(q^{-\ell} V_j)$ equals $(q + 1) q^{\ell - 1}$ (matching the global second moment), while recovering it rigorously requires injectivity $\bmod q^{j - \ell}$ (the `Tests 62–64` point-detection wall for $\ell > j/2$).
+
+---
+
+## 5. Exact Sign Antisymmetry of Martingale Increments (`Theorem S`, Wave 78)
+
+> **Theorem S (`[P][C]`):** For every odd $q \ge 3$, every $n \ge 1$, and every $j \ge 2$:
+> $$D_j^-(0, 1) \;=\; -D_j^+(0, 1), \qquad D_1^+(0, 1) + D_1^-(0, 1) \;=\; -2(w^n - 1), \qquad F^{(0), \pm}(0, 1) \;=\; w^n.$$
+
+*Proof.* Since $Y_\pi^- = -Y_\pi^+$ is a unit $\bmod q$, negation sends its lowest base-$q$ digit $t_0 \mapsto q - t_0$ (flipping parity since $q$ is odd) and every higher digit $t_i \mapsto q - 1 - t_i$ (preserving parity since $q - 1$ is even). Thus $\chi_{j-1}$ flips sign while $g(Z_{\mathrm{top}})$ is unchanged for all $j \ge 2$; for $j = 1$ the sum evaluates to $-(2/q)\sum_{p \le n} w^{n-p} = -2(w^n - 1)$. $\square$
+
+This re-derives $A_n^{(q, -)} = -A_n^{(q, +)} + 2$ level by level (verified exactly at operator level for $q = 3, n = 12$ and $q = 5, 7, n = 10$) and confirms that the martingale increment profile at $(0, 1)$ is completely sign-blind in modulus (`F1/F4`).
