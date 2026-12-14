@@ -17,6 +17,7 @@ This ledger tracks merged and incoming external contributor waves under `Collatz
 
 | Handle / Wave | PR | Lean Modules | Theorems | Headline Verified Results & Barriers | Reconciliation Status |
 |---|---|---|---|---|---|
+| `EvanOman / Wave1` | Pending | None | 0 Lean | [CSR metric correction](contrib/evanoman/wave1/csr-metric.md): exponential order in the zero count; [scope and exact checks](contrib/evanoman/wave1/redteam.md). Paper argument only. | Awaiting review |
 <!-- Example row (uncomment and replace with your wave details):
 | `Alice / Wave1` | `#42` | `Collatz/Contrib/Alice/Wave1/SharpPade.lean`, `Collatz/Contrib/Alice/Wave1/RedTeam.lean` | `38` | `LEAN_CHECKED`: tightened two-log Padé cofactor bound to `M^{6.5}`; Red-Team showed pair factor remains `> 2.3958` at `2^71` (`OPEN_OBSTRUCTION`). Report: `research/contrib/alice/wave1/redteam.md` | `Pending Stage 2` |
 -->
