@@ -25,7 +25,7 @@ The word $A$ enters $\mathrm{GL}_2$ solely as the Borel matrix $M_A = \begin{pma
 | **`F0`** | Uniform over periodically-linear maps (`[R]`) | Conway / Kurtz–Simon (`Π^0_2`-complete) | Same | Same |
 | **`F1`** | Closed condition on $\prod_{\ell \in P} \mathbb{Z}_\ell$ holding on $\mathbb{Z}_{>0}$ | Density of $\mathbb{Z}_{>0}$ in $\widehat{\mathbb{Z}}$ hits $-1, -5, -17$ | Finite $P$: $(S, K) \equiv (1, 0) \pmod{\mathrm{lcm}(p-1)}$ (`P = all primes`: no witness, only `C4`) | Every parity word occurs in $\mathbb{Z}_2$ |
 | **`F2`** | Strict inequality continuous under finite/sparse edits | 2-point edit $d(5)=d(11)=7$: $5 \leftrightarrow 11$ | Planted cycles (`F3`) | Planted sparse ray (`F3`) |
-| **`F3`** | Valid for every bounded offset $d(x) \in \{1, 7, \dots, 43\}$ | $3n + 7$ cycle `{5, 11}` | Planted simple cycles for `K = 2..40` (`≤ 8` edits; all `K` tested in Wave 61) | $3x + d \equiv 2 \pmod 4$ sparse escaping ray ($x \mapsto > 1.5 x$) |
+| **`F3`** | Valid for every bounded offset $d(x) \in \{1, 7, \dots, 43\}$ | $3n + 7$ cycle `{5, 11}` | **100% PROVED `[P]` for ALL `K ≥ 2`** (mod-3 disjoint ascent/descent + 27-connector proof, replayed `499/499` on `K = 2..500`; `e ≤ 4` for `K = 2..40`, [`wave61-f3-kummer-cdt.md`](../experiments/wave61-f3-kummer-cdt.md)) | $3x + d \equiv 2 \pmod 4$ sparse escaping ray ($x \mapsto > 1.5 x$) |
 | **`F4`** | Statistical bound "all but $\rho$-fraction", $\rho \ge 2^{-0.95 L}$ | $K$ words fit inside $2^{-0.95 S}$ | Same | Single orbit has density `0` |
 | **`F5a`** | Identity valid for every rational cycle $x_A = Q/D$ | All $2^S$ words have rational cycles | Same | N/A |
 | **`F5b`** | Fixed rank $m$, constants $C(m) \to \infty$ | Empirical non-uniformity | Same | N/A |
