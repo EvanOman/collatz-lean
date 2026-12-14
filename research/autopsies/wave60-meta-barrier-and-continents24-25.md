@@ -31,6 +31,7 @@ The word $A$ enters $\mathrm{GL}_2$ solely as the Borel matrix $M_A = \begin{pma
 | **`F5b`** | Fixed rank $m$, constants $C(m) \to \infty$ | Empirical non-uniformity | Same | N/A |
 | **`F6`** | Equivalence or functorial component count | $3n - 1$ has $\ge 3$ components; circular | Circular | Circular |
 | **`F7`** | Sub-$\ell^2$ termwise Fourier/sieve/spectral detector (`Wave 65B`, `E4`) | Parseval forces $\mathrm{RMS}(|F(a)|) \ge \sqrt{C} \approx 2^{0.475 S}$ (`r(0)=0` missed by `≥ 2^{0.475 S}`) | Same | N/A |
+| **`F8`** | Entropy–capacity / injective-transport proxy (`Wave 70`, `Theorem D`) | N/A | N/A | Positive-drift maps (`log_2 q > 2`, e.g. `5n+1`) have singular `q`-adic law (dim `2/log_2 q < 1`), forcing `TV ≥ 1 - X^{-c}` vs any uniform proxy |
 
 **Rational-Cycle Principle (`[P]`):** Cycles of $3n + d$ ($\gcd(x, d) = 1$) are exact Collatz cycles in $(1/d)\mathbb{Z}$. Hence any proof must use integrality at primes outside $\{2, 3\}$ **jointly**, not one prime at a time (`F1`).
 
