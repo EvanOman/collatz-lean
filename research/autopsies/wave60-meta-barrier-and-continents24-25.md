@@ -30,6 +30,7 @@ The word $A$ enters $\mathrm{GL}_2$ solely as the Borel matrix $M_A = \begin{pma
 | **`F5a`** | Identity valid for every rational cycle $x_A = Q/D$ | All $2^S$ words have rational cycles | Same | N/A |
 | **`F5b`** | Fixed rank $m$, constants $C(m) \to \infty$ | Empirical non-uniformity | Same | N/A |
 | **`F6`** | Equivalence or functorial component count | $3n - 1$ has $\ge 3$ components; circular | Circular | Circular |
+| **`F7`** | Sub-$\ell^2$ termwise Fourier/sieve/spectral detector (`Wave 65B`, `E4`) | Parseval forces $\mathrm{RMS}(|F(a)|) \ge \sqrt{C} \approx 2^{0.475 S}$ (`r(0)=0` missed by `≥ 2^{0.475 S}`) | Same | N/A |
 
 **Rational-Cycle Principle (`[P]`):** Cycles of $3n + d$ ($\gcd(x, d) = 1$) are exact Collatz cycles in $(1/d)\mathbb{Z}$. Hence any proof must use integrality at primes outside $\{2, 3\}$ **jointly**, not one prime at a time (`F1`).
 
