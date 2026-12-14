@@ -1,6 +1,7 @@
 # Stage-2 Certified Permanent-Theory Proof — `CSR` (Critical-Slope Renewal + Ridout: Equidistribution of Deterministic Continuation Bits Past `p = 1`)
 
 > **Epistemic Status:** **`STAGE-2 CERTIFIED` (`Theorems 1–7, 9`, Waves 54–66)** (Waves 54, 58, 60, 63, and 66 hostile adversarial referee passes passed with zero fatal flaws; all Stage-1 leaks `R1–R6`, Wave 59 errata `E1–E6`, Wave 63 errata `E7-1/2/3`, and Wave 66 errata `E9-1/2/3/4` repaired, reaching unconditional `j(L) = ⌊0.47617 log₂ log₂ L⌋` off `O(√k)` scales, conditional all-scale **`Master Theorem 7`** `j(L) = c_* √L` under `RST` `ABC`, and Stage-2 certified conditional reduction **`Theorem 9`** [`CSR ⟸ Deep-Chain Budget W`]).
+> **Q2 correction:** Theorem 5 below retains its binomial conditioning factor outside the central range. The [all-slice estimate](../contrib/evanoman/wave1/csr-metric.md) is a separate paper argument, not part of the earlier certification.
 > **Executable Gate-0 Verification:** [`scripts/gauntlet_wave53_csr.py`](../../scripts/gauntlet_wave53_csr.py) (`5/5` pass, `7.82s`, `0 / 1,660,215` white-wall violations) & [`scripts/gauntlet_wave54_a1_asymmetry_and_csr.py`](../../scripts/gauntlet_wave54_a1_asymmetry_and_csr.py) (`6.69s`, `0 / 14,491` `D1` violations, `0 / 16,651` `y_0 ≥ 3^K`).
 > **Scope Boundary:** Unconditional modulo the classical 2-variable `{∞, 2, 3}` Schlickewei/Ridout Subspace Theorem (`RidoutTwoThreeHyp` below). Ineffective (no rate), sign-blind (`S_{3n-1}(L) = -S_{3n+1}(L)`), and **not** a global Collatz closure engine (`fails A1, A3, A7, A8`; clears `A4` [`T_g`] and `A5` [Rényi-2] simultaneously).
 
@@ -37,7 +38,7 @@ Set $\lambda = \log_2 3$, $\alpha = 1/\lambda$, $q = 1 - \alpha$, $B(j) = \lfloo
 
 ### Step 1 — Combinatorial & Phase Identities (`L0`, `L1`, `L2`, `y_0 < 3^K`)
 1. **`L0` (Per-position admissibility):** $w \in E_K(L) \iff i_0 = 0$, $i_j \le B(j)$ for $1 \le j \le K - 1$, and $3^K > 2^L$.
-2. **`L1` (Exact odd-free product windows):** Fix odd-indexed positions $(i_1, i_3, \dots)$ as free and even-indexed positions $(i_0, i_2, \dots)$ as the skeleton (if $K$ is odd, the last index joins the skeleton outside the bulk). Conditioned on the skeleton, each free $i_{2m+1}$ is independent and uniform on
+2. **`L1` (Exact odd-free product windows):** Fix odd-indexed positions $(i_1, i_3, \dots)$ as free and even-indexed positions $(i_0, i_2, \dots)$ as the skeleton (when $K$ is even, set $i_K=L$ for the final free window). Conditioned on the skeleton, each free $i_{2m+1}$ is independent and uniform on
    $$W_m \;=\; \big[i_{2m} + 1,\; \min(i_{2m+2} - 1,\, B(2m + 1))\big].$$
    Truncation removes at most one element; hence **$G_m := i_{2m+2} - i_{2m} \ge 4 \implies |W_m| \ge 2$ automatically** (eliminating any need for a bulk boundary-touch bound).
 3. **Exact Phase Identity:** For every integer $\xi$ and $w \in E_K(L)$,
@@ -104,9 +105,11 @@ Zero custom axioms (`RidoutTwoThreeHyp` passed as an explicit `Prop` hypothesis)
    $$\frac{|S(L)|}{|E_1(L)|} \;\le\; C\,(\log L)^{-\beta} \qquad \text{for every fixed } \beta < \theta \;\;(\beta < 1/2 \text{ at } \theta = 1/2;\; \beta < 1 \text{ at density-zero } \theta = 1)$$
    (and identically for Theorems 2, `2'`, 3, and `3'`; independent of the Subspace exponent $A$). Both $C$ and $|\mathcal{B} \cap [1, k]|$ are effective; the location of $\mathcal{B}$ is ineffective.
 2. **Theorem 5 (`Q2`, Ridout-Free Metric Exponential Rate, `[P][C]`):**
-   For $3^K > 2^L$, $J^* \ge 2$, and $N := \min(\lfloor (K-1)/2 \rfloor, \lfloor J^*/2 \rfloor)$, averaging $g_m(\xi) \le 1 - 2(1 - |\cos \pi\theta_m|)/|W_m|$ over the nine equispaced lifts $\kappa' \in \mathbb{Z}/9\mathbb{Z}$ ($\kappa_9 = 0.63986$) and applying the cycle lemma yields (with zero `D1`, `M_0`, or `ε` machinery):
-   $$3^{-J^*} \sum_{\eta \bmod 3^{J^*}} U_K(\eta) \;\le\; \frac{L}{P(\mathrm{Bin}(L, \alpha) = K)}\,(1 - c_0)^N, \qquad c_0 = 2(1 - \kappa_9)\alpha q^2 \approx 0.0619.$$
-   Hence for $J^* \ge K/2 + 2$, all but $C L^{3/2} e^{-0.03 N}$ of $\eta \bmod 3^{J^*}$ satisfy $U_K(\eta) \le e^{-0.03 N}$ (verified numerically in [`scripts/gauntlet_wave58_coprime_lll_q2.py`](../../scripts/gauntlet_wave58_coprime_lll_q2.py): $-\log_2 \mathbb{E}_\eta[U_K]/L = 0.145 \to 0.154$ over $L = 24..96$).
+   For $3^K > 2^L$, $J^* \ge 2$, and $N := \min(\lfloor (K-1)/2 \rfloor, \lfloor J^*/2 \rfloor)$, averaging $g_m(\xi) \le 1 - 2(1 - |\cos \pi\theta_m|)/|W_m|$ on complete windows with $G_m\ge4$ over the nine equispaced lifts $\kappa' \in \mathbb{Z}/9\mathbb{Z}$ ($\kappa_9=1/(9\sin(\pi/18))\approx0.63986$) and applying the cycle lemma yields (with zero `D1`, `M_0`, or `ε` machinery):
+   $$3^{-J^*} \sum_{0\le\eta<3^{J^*}} U_K(\eta) \;\le\; \frac{L}{P(\mathrm{Bin}(L, \alpha) = K)}\,(1 - c_0)^N, \qquad c_0 = 2(1 - \kappa_9)\alpha q^2 \approx 0.0619.$$
+   Markov bounds the **fraction** with $U_K(\eta)>e^{-0.03N}$ by
+   $$\min\!\left(1,\frac{L[e^{0.03}(1-c_0)]^N}{P(\mathrm{Bin}(L,\alpha)=K)}\right).$$
+   Since $c_0>0.06$, this is $O_A(L^{3/2}e^{-0.03N})$ for $0<K-\alpha L\le A\sqrt L$ by the local binomial bound. The qualification is essential: $K=L$ has $U_K\equiv1$. The [all-slice correction](../contrib/evanoman/wave1/csr-metric.md) gives matching exponential order in $L-K$ for $J^*\ge K/2+2$, without a central-slice restriction. The [Wave 58 experiment](../../scripts/gauntlet_wave58_coprime_lll_q2.py) sampled $K=K^*$, not all $K$.
 3. **Theorem `5'` (3-Line Parseval Dominance for Generic `ξ`, `[P][C]`):**
    Because $1 \le y_0(w) \le 3^K - 1$ and $y_0(w) = y_0(w') \implies 3^K |x_0 - x_0'| = |Q - Q'| < K \cdot 3^{K-1}$, each fiber has at most $K/3 + 1$ words, giving
    $$3^{-K} \sum_{\xi \bmod 3^K} |\Phi_K(\xi)|^2 \;\le\; \left(\frac{K}{3} + 1\right)|E_K| \quad\implies\quad \mathbb{E}_\xi\!\left[\frac{|\Phi_K(\xi)|}{|E_K|}\right] \;\le\; \sqrt{\frac{K/3 + 1}{|E_K|}} \;\approx\; 2^{-0.47 L}.$$
