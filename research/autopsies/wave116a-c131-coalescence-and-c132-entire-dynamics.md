@@ -46,7 +46,7 @@
    - **`Theorem 132.3` (Forced Noninteger Companions):** For every sufficiently high positive integer cycle of `F_1` or `F_5`, each right interval `[n, n + h/n]` contains exactly three fixed points of `F^S`: the attracting integer, a separating repeller, and an **attracting noninteger companion cycle** of the same period `S` capturing every odd vertex's right critical point (while an even left critical point enters the integer cycle's immediate basin).
    - **Wandering-Domain Equivalence (`§10.3`):** If a positive integer orbit of `F_1` escapes, open right intervals `0 < n(x - n) < h` along its tail lie in **escaping wandering Fatou components**; conversely, existence of a divergent positive `3x+1` integer is **equivalent** to escape of some sufficiently high odd crest `c_{2m+1}`.
 5. **Certified MPFR Critical-Orbit Census & Interpolation Barrier (`§10.4, §11.2`, `[C][P]`):**
-   - Outward-rounded MPFR interval tracking of `4,002` positive critical points of `F_1` certifies `100%` capture (`3,964` to `{1, 2}`, `38` to the attracting noninteger `2`-cycle `id 2`); `F_5` distributes across its integer cycles and their noninteger companions (`c_{187}, c_{347}` enter the noninteger period-`27` companions while `c_{582}, c_{1436}` enter the integer `187, 347` cycles); `G` (`5x+1`) captures `321` and leaves `7,683` unclassified (reaching `> 2.46 \times 10^8`).
+   - Outward-rounded MPFR interval tracking of `4,002` positive critical points of `F_1` certifies `100%` capture (`3,964` to `{1, 2}`, `38` to the attracting noninteger `2`-cycle `id 2`); `F_5` distributes across its integer cycles and their noninteger companions (`c_{187}, c_{347}` enter the noninteger period-`27` companions while `c_{582}, c_{1436}` enter the integer `187, 347` cycles); `G` (`5x+1`) captures `327` and leaves `7,677` unclassified at Stage-2 256-bit precision (up from `321 / 7,683` at Stage 1 per erratum `E6`, reaching `> 2.46 \times 10^8`).
    - Explicit entire interpolants matching all integer jets through first order (`F_{d,\alpha}` and `\operatorname{sinc}^4` local-quadratic lifts) plant high attracting cycles with local captured critical points at arbitrary scale `5q`, sealing local critical-capture / jet-only exclusions.
 
 ---
@@ -62,4 +62,4 @@
 - **Remaining Open Gaps:**
   1. Selecting the specific attractor `{1, 2}` for every high odd crest `c_{2m+1}` (or ruling out the escaping wandering Fatou components of `§10.3`).
   2. Determining the exact numerical pair-LCA altitude abscissa `\liminf -\log T_L / \log L \le 1` (equivalent to a polynomial pair-LCA record bound).
-  3. Local leading constant for `c_n(h) \sim A(h) n^{-3/2}/\sqrt\pi` and ultimate fate of the `7,683` unclassified `5x+1` critical orbits.
+  3. Local leading constant for `c_n(h) \sim A(h) n^{-3/2}/\sqrt\pi` and ultimate fate of the `7,677` unclassified `5x+1` critical orbits.
