@@ -1,0 +1,22 @@
+# Wave 94 Synthesis & Autopsy — Continent 60 (`Theorem 88A`: Christoffel Sharpness Wall on Real-Only Bounds) & Continent 61 (Covering Systems & Quantum `U_T` `MPO`/`OSR` Entanglement) Kills (`Test 88`)
+
+> **Epistemic Status:** **Continent 60 (Sign-Breaking Nonlinear Positivity / Convexity / Rearrangement Ceilings on `Q(w_min)`) `KILLED` by `Theorem 88A (Christoffel Sharpness Wall)`** (flat Christoffel rational cycles saturate every real/order/convexity bound within a factor `2 ln 2 ≈ 1.386`, `x_min / X* → 1/(2 ln 2) = 0.7213475` identically for upper & lower convergents through `(31867, 50508)`, while second-order Jensen `sign(H - X*) = -sign(d)` is `< 10^{-22}` at `2^{71}`); **Continent 61A (Covering Systems / Hough–BBMST / 2D Prime Lattices `L_p`) `KILLED`** (`L_p` subgroups have positive-density complement, `D = ±1` uncovered by all primes, `1/p` filter, `F1`-identical; Hough–BBMST distinct-modulus bounds vacuous on repeated `2^k, 3^m`); and **Continent 61B (Quantum `U_T` Isometry & `MPO`/`OSR` Entanglement) `KILLED`** (exact conjugation `U_-^{(k)} = (I_k ⊗ Neg_{n-k}) · U_+^{(k)} · Neg_n` with `OSR(Neg) = 2` forces `OSR(U_-^k) ≤ 4 · OSR(U_+^k)` uniformly, observed difference `≤ 1`) (**0 lines of Lean** per [`docs/METHODOLOGY.md`](../../docs/METHODOLOGY.md)). Logged as **Test 88** in [`docs/STATUS.md`](../../docs/STATUS.md).
+
+---
+
+## 1. Mission 1 — Continent 60 (`Theorem 88A`: Christoffel Sharpness Wall): **`KILLED`**
+
+1. **Christoffel Limit & Extremality (`[C]`):** Across all upper (`D > 0`) and lower (`D < 0`) convergents from `(2, 3)` through `(15601, 24727)` and `(31867, 50508)`, the flat Christoffel rational cycle `x_1 = Q(w_{\mathrm{chr}}) / D` converges monotonically to **`x_min / X* → 1/(2 ln 2) = 0.7213475`**, **`x_max / X* → 1/ln 2 = 1.442695`**, and **`x_max / x_min → 2`** identically for both signs. Exhaustive checks over all compositions for `8` pairs (`(2, 3), (7, 11), (5, 8), (7, 12), (8, 13), (10, 16), (12, 19), (12, 20)`) plus `240` adjacent-transposition perturbations at `(306, 485)` and `(665, 1054)` confirm `w_{\mathrm{chr}}` maximizes `x_min(w)`.
+2. **`Theorem 88A` (Christoffel Sharpness Wall, `[P][C]`):** Any `m`-independent upper bound `B(K, S)` on `x_min` derived solely from real cycle relations (recurrence, positivity, ordering/rearrangement, convexity/Karamata, power means, product identity) without using `D ∣ Q` must hold on rational Christoffel cycles, forcing `B ≥ c_K X*` (`c_K ≥ 0.7213`). Total possible gain over classical `X* = 1/(2^{S/K} - 3)` is at most `2 ln 2 ≈ 1.386` (`0.47` bits).
+3. **Second-Order Convexity Audit (`[P][C]`):** `t ↦ ln(1 + t/3)` is concave (`H(x) ≤ X*` for `d > 0`), `t ↦ -ln(1 - t/3)` is convex (`H(y) ≥ Y*` for `3n - 1`), confirmed across `{5, 7}`, `{17, …}`, `3n + 5`'s `{19, 187}`, and rational Christoffel cycles; for `x_min > 2^{71}`, `|H/X* - 1| < 7 × 10^{-23}` and contains rational cycles (zero integrality information).
+
+---
+
+## 2. Mission 2 — Continent 61 (Covering Systems & Quantum `U_T` Entanglement): **`KILLED`**
+
+1. **61A — Covering Systems & 2D Prime Lattices (`[P][C][R]`):**
+   - `L_p = {(S, K) : 2^S ≡ 3^K (mod p)}` is a subgroup of index `|⟨2, 3⟩ mod p|` (`4, 6, 10, 11, 12` for `p = 5, 7, 11, 23, 13`), identical for `3n ± 1` (`F1`). No finite prime set covers `ℤ^2`: `D = ±1` points (`(1, 2), (1, 1), (2, 3)`) are uncovered by every prime, `13/30` convergents are uncovered by all `166` primes `≤ 1000`, and `p ∣ D` filters words only at `1/p` (`120/792`, `410/5005`, `1782/19448`).
+   - Stopping-time (`mod 2^k`: `3,870` at `k = 12`, `63,422` at `k = 16` identically on `3n ± 1`) and backward-tree (`mod 3^m`) coverings repeat moduli, rendering Hough (2015) / BBMST (2022) distinct-modulus bounds vacuous; the all-odd class survives every finite `k`.
+2. **61B — Quantum Isometry `U_T` & `MPO`/`OSR` Entanglement (`[P][C]`):**
+   - Zero-garbage permutation unitary `U_\pm^{(k)} |x⟩ = |v_0 … v_{k-1}, T_\pm^k(x) mod 2^{n - k}⟩` is NOT conjugated by `X^{\otimes n}` (which flips parity), but IS **exactly conjugated by `2`-adic negation `Neg`**: `U_-^{(k)} = (I_k ⊗ Neg_{n - k}) · U_+^{(k)} · Neg_n` (verified identically for `n ∈ {4, 6, 8, 10}`, `k ≤ 4`).
+   - Since `Neg` (`X^{\otimes n}` + one carry chain) has midpoint operator Schmidt rank **`OSR(Neg) = 2`**, submultiplicativity proves **`OSR(U_-^k) ≤ 4 · OSR(U_+^k)`** uniformly (exact midpoint ranks mod `2^{31} - 1` and `10^9 + 7` differ by `≤ 1` everywhere: `21 vs 21` at `n = 10, k = 4`), sealing quantum entanglement / `MPS` complexity under `F1`.
