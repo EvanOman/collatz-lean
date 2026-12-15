@@ -174,7 +174,7 @@ Group `k` letters into a superletter. From state `(b, x)`, draw the reference su
 - **Positivity.** Every target cell has at least two representations (covering recursively, with the choice at the last digit). So the policy entropy is bounded below and (4) holds in base `Q^k`.
 - **Invariant laws.** By Lemma 19.1, every invariant law is Haar given `b`.
 - **Average cost.** The one-step cost is `c_k(b,x) = k log Q − log f_{b,k}(x)`. It is locally constant, and its invariant expectations are `≤ k log Q + d_k`. Since the chain is Feller on a compact space, the limsup of average costs is at most this bound, uniformly in the start.
-- **Conclusion.** After `j` superletters the controlled law is supported on the prescribed cell mod `Q^{jk}`. So `jk log Q − log f_{b,jk}(x) ≤ D(P‖R) = Σ(expected costs) ≤ j(k log Q + d_k) + o(j)`. Extending to lengths that are not multiples of `k` costs `≤ k log Q`. Then let `k → ∞` using (7). ∎
+- **Conclusion.** After `j` superletters the controlled law is supported on the prescribed cell mod `Q^{jk}`. So `jk log Q − log f_{b,jk}(x) ≤ D(P‖R) = Σ(expected costs) ≤ j(k log Q + d_k) + o(j)`. Extending to lengths `jk + r` (`0 ≤ r < k`) that are not multiples of `k` costs at most the covering-type constant `r log(2Q/ξ_min)` (fixed for fixed `k`). Then let `k → ∞` using (7). ∎
 
 ### 3.3 Homogeneous blocks from every root, and the lower half of (1)
 
@@ -189,6 +189,8 @@ Fix `0 < p < p_c`, `M` large and `T_N = ⌈M/p⌉`.
 The resulting rate is `h(p) − o(1)` at odd frequency `→ p`. Supermultiplicativity and the supremum over `p` (endpoints by limits) prove `L* ≥` the formula in (1).
 
 **Haar slope.** Concatenating blocks with tolerances tending to 0 gives, from every unit, infinite rays with liminf odd frequency arbitrarily close to `p_c`. By (2) the supremum is exactly `p_c` Haar-a.e. This resolves the optimal-slope question of (W) §12 in the unit tree. The fixed point `x*` shows that "a.e." cannot be dropped.
+
+> **External-Review & Non-Looping Note (Wave 117 Re-Audit):** When deriving an explicit stopping-time lower bound `\max_{n \le N} \sigma_T(n) \ge (1/(1 - p_c \log_2 3) - o(1))\log_2 N = (41.6776\ldots - o(1))\ln N` from §3.3 (as in Dossier #21 §10 and Wave 116B C129), apply §3.3 at a non-periodic integer unit root such as `y = 5` (`\sigma_T(5) = 5`) so that no path loops through `1 \to 2 \to 1` (since `y = 1` counts words with loops included). Because this consequence matches the Lagarias–Weiss stochastic-model constant and supersedes the published `6.14316 \ln n` bound of Applegate–Lagarias (2003) via the asymptotic entropy-rigidity engine `Lemma 19.1` (untestable by finite computation; passed line-by-line hostile re-audit in Wave 117 with zero broken inferences), external expert review of `Lemma 19.1` is recommended before citing the stopping-time corollary as established literature.
 
 ---
 

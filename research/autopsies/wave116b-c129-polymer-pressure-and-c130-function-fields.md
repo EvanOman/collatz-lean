@@ -11,7 +11,7 @@
 ## 1. Continent 129 — Arithmetic Polymer Pressure, Cold-Edge Records, & Deterministic Participation
 
 ### Verified Theorems & Certified Computations
-1. **Exact-Count Lower Spectrum & Sharp `28.88874396` Record Lower Bound (`Theorem 129.1`, `Corollary 129.2`, `[P][C][R: Wave 110A §3.3]`):**
+1. **Exact-Count Lower Spectrum & Sharp `28.88874396` Record Lower Bound (`Theorem 129.1`, `Corollary 129.2`, `[P][C][R: Dossier #19 §3.3 / Lemma 19.1]` — conditional on Dossier #19 `Lemma 19.1`):**
    - For every `0 < p < p_*` (`p_* \approx 0.60908976792381`, `h(p_*) = 0`, `g = 1 - p_*\log_2 3 \approx 0.03461555826779`) and every integer sequence `s_k / k \to p`, `\liminf k^{-1}\log_2 \#\{v \in A_k : s(v) = s_k,\ q \nmid v\} \ge h(p)`.
    - Consequently, for `m_k = \min A_k` and `R(X) = \max\{\tau(x) : x \le X,\ \tau(x) < \infty\}`:
      $$0 \le \gamma = \liminf \frac{\log_2 m_k}{k} \le \limsup \frac{\log_2 m_k}{k} \le g, \qquad \limsup_X \frac{R(X)}{\log_2 X} = \frac{1}{\gamma}, \qquad \liminf_X \frac{R(X)}{\log_2 X} \ge \frac{1}{g} = 28.888743964887\ldots$$
