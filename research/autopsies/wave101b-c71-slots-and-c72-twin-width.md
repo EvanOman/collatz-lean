@@ -1,0 +1,27 @@
+# Wave 101B Synthesis & Autopsy — Continent 71 (Global `+1` Slot Surjectivity & Discrepancy Floor, `Test 97`) & Continent 72 (Ordered Twin-Width of Synchronized Inverse Fibers, `Test 98`)
+
+> **Epistemic Status:** **Continent 71 (Global `+1` slot surjectivity & exact finite-`X` counting functional equation) `KILLED` as a standalone connectedness engine (`Test 97`)** while banking exact edit detectors `J(V), H(Y)`, a slot-surjective swap countermodel matching preimage counts through arbitrary depth `R + 1`, and a new quantitative `2 mod 3` discrepancy inequality `(7)` for floor-avoiding invariant sets; and **Continent 72 (Ordered twin-width / mixed-minor complexity of synchronized inverse-fiber matrices — Bonnet–Kim–Thomassé–Watrigant 2020) `FAST-KILLED` (`Test 98`)** via `Theorem 72` proving exact maximum ordered twin-width `k + 1` and complete ordered-residue universality identically across `Basin(1)` and every active control (**0 lines of Lean** per [`docs/METHODOLOGY.md`](../../docs/METHODOLOGY.md)). Logged as **Tests 97–98** in [`docs/STATUS.md`](../../docs/STATUS.md).
+
+---
+
+## 1. Mission 1 — Continent 71: Global `+1` Slot Surjectivity & Exact Flux Accounting (`KILLED`, `Test 97`)
+
+1. **Exact Source/Target Balances & Two-Weight Edit Detectors (`[P][C]`):**
+   - For any set `A` (`b = 1_A`, `F(t) = ∑_{x ≤ t} b(x)`, `G_d(t) = #(A ∩ S_d ∩ [1, t])`, `U_d(t) = (3t + d)/2`), the source-cut residual is identically `R_A(t) := F(t) - F(t/2) - G_d(U_d(t)) = ∑_{x ≤ t} (b(x) - b(T_d x))` (all `3^ℓ`-residue refinements follow from `R_A ≡ 0`, whose Dirichlet series is exact `Test 79` `D_A(s)`), while target-cut flux satisfies `I - O = G_d(X)` and `I_w - O_w = ∑_C (L^k w - w)` (checked exhaustively through `X = 10^6` on `3n - 1` `{5, 17}` and `3n + 5` `{19}`).
+   - **Exact finite-edit detectors (`[P][C]`):** Without querying orbits, **`J(V) := ∑_y (y^2 Δ_1(y) - 2y Δ_{w_0}(y)) = ∑_x (Vx - Tx)^2 ≥ 1`** detects every nonempty finite edit (including target permutations), and for upward shifts `d(2i + 1) = 1 + 6 t_i`, `H(Y) := ∑_{y ≤ Y} -Δ_1(y) ≥ 0` satisfies `∑_{Y ≥ 1} H(Y) = 3 ∑_i t_i`.
+   - **Slot-surjective swap countermodel (`[P][C]`):** Choosing `h = (4^r - 1)/3`, `z = (4h - 1)/3` with `r = 1 + t 3^{R + 1}` and swapping `Th, Tz` plants the `2`-cycle `h ↔ 2h` above any verified prefix while keeping **every slot filled once** and preserving `#L^j 1(y)` at every target through depth `R + 1` (verified at `R = 7`: `13,123`-bit `h`, identical through depth `15`, diverging `209 vs 208` at depth `16`; leaves upward alphabet via negative offset `2 - h`).
+2. **New Quantitative `2 mod 3` Discrepancy Inequality (`(7)`, `[P]`):**
+   - For any saturated `T`-invariant `A` with `m := \min A ≥ 10` and one-sided discrepancy `D(Y) := \max_{y ≤ (3Y + 1)/2} (F_{3, 2}(y) - F(y)/3)`, contraction `2^{-3/2} + (31/20)^{3/2}/3 < 0.998 < 1` forces
+     $$F(X) \;\le\; \frac{6 D(Y)}{m - 1}(X - m/2) + \frac{X^{3/2}}{\sqrt{Y}} \qquad (\forall Y \ge X \ge m),$$
+     hence `D(Y) ≥ (m - 1) F(X)/(12 (X - m/2))` at `Y ≥ 4 X^3 / F(X)^2` (forcing huge absolute `2 mod 3` imbalance somewhere for a macroscopic high-floor basin).
+3. **Kill (`Test 97`, `[P]`):** First differences `\Delta R_A(n) = b(n) - b(T_d n)` recover only edge invariance (`F6`-circular for connectedness); `L/9 + O(1)` active starts pass every finite source equation through `L`; and the shifted control `A = d ℕ` (`d = 6 · 2^{71} + 1`) keeps `|R_A| ≤ 1` with all `3^ℓ` class discrepancies `< 1`, showing even `1` unit of uniform slack permits arbitrarily high floors.
+
+---
+
+## 2. Mission 2 — Continent 72: Ordered Twin-Width of Synchronized Inverse Fibers (`FAST-KILLED`, `Test 98`)
+
+1. **Zero-Overlap New Probe (`[P][R]`):** Using Bonnet–Kim–Thomassé–Watrigant (*Twin-width I*, `arXiv:2004.14789`, Thm 10), fix `k ≥ 1` and a sorted finite target list `Y = (y_i)` all reaching a common `q`-unit `u` at synchronized time `E`, and form the integer-ordered incidence matrix `M(x, i) := 1_{T^k x = y_i}` over all depth-`k` ancestors `x` in increasing order, measuring ordered twin-width `τ(M)` (peak red degree under adjacent row/column contractions).
+2. **`Theorem 72` (Exact Width `k + 1` & Ordered-Residue Universality, `[P][C]`):**
+   - Under separation `\max Y ≤ (3/2) \min Y`, gaps `> 4|d| q^k`, and `\min Y > 8|d| q^{k+1}` (above finite edits), row order separates cleanly into `k + 1` bands (`j = k, …, 0`) of unit rows determined solely by `y_i \bmod q^k`, yielding an exact upper bound **`τ(M) ≤ k + 1`** and an exact lower bound **`τ = k + 1`** for `m > k + 1` stacked `m × m` identities (independently giving a `(k + 1)`-mixed minor at `m = 2(k + 1)`).
+   - Because `2` has order `P = (q - 1) q^k` mod `q^{k+1}` (`q ∈ {3, 5}`), choosing `y_i = (2^E u - d · 2^{b_i})/q` realizes **every finite ordered list of residues mod `q^k`** for all sufficiently large `E` (including `r_* = -d/(q - 2) \bmod q^k`, attaining the full `k + 1` stack!).
+3. **Gate-0 Kill (`Test 98`, `[P][C]`):** Verified at `k = 5` (`72 × 12` matrices, `6` slabs, `36` mixed zones, exact contraction peak `τ = 6`) identically across `3n + 1` (`u = 1`, `E = 5992`), `3n - 1` (`5, 17`), `3n + 5` (`19, 187`), `5n + 1` (`13, 17`, `E = 150,160`), Wave 100A high finite-cycle edits (`109, 1009, 3001`, and `(4^{40} - 1)/3 > 2^{71}`), `T_crit`, `W8`, and `𝔽_2[t]` (`b = 13`). Neither ordered twin-width nor any forbidden ordered inverse-fiber profile in this separated class separates `Basin(1)` from any control.
