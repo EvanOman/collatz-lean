@@ -1,0 +1,21 @@
+# Wave 91 Synthesis & Autopsy — Continent 55 (Negative Moments `𝔼[W_∞^{-p}]` Barrier Theorem) & Continent 56 (`3`-Adic Besov Regularity `Conjecture B` / von Bahr–Esseen Kill & Ergodic Optimization Kill) (`Test 85`)
+
+> **Epistemic Status:** **Continent 55 (`𝔼[W_∞^{-p}] < ∞` via Hölder / bilinear decoupling / `L^q` / Fourier-TV) `KILLED` by an explicit Fefferman–Muckenhoupt-type `3`-adic Barrier Martingale (`§1.3`)** matching mean `1`, `L^∞`, No-Dive, `e^{-0.1505 n}` floor, and exponential Besov regularity in every `L^p` yet having `𝔼[f^{-p}] = ∞` for every `p > 0`; **Continent 56B (Ergodic Optimization / Mañé Subactions) `KILLED`** (`Lemma 0 + F1 + F5a`); and **Continent 56A (`3`-adic Vladimirov/Besov regularity of `W_∞`) kills von Bahr–Esseen** (single-trit dependence, no `L²` gap) while banking **`Conjecture B`** (`Δ_n(p) ≍ ρ_3(p)^{n/p}`, `ρ_q(p) = q^{p-1}/(2^p - 1)`, `s_* = 0.03586` at `q_* = 1.355` vs `s_* = 0` on `5n + 1`) for a one-pass truncated-`L²` gate in Wave 92 (**0 lines of Lean** per [`docs/METHODOLOGY.md`](../../docs/METHODOLOGY.md)). Logged as **Test 85** in [`docs/STATUS.md`](../../docs/STATUS.md).
+
+---
+
+## 1. Mission 1 — Continent 55 (Negative Moments `𝔼[W_∞^{-p}]`): **`KILLED`**
+
+1. **Exact Class-1 DP (`n ≤ 15`, `[C]`):** `N_n(p) := 𝔼_{\text{class } 1}[D_n^{-p}]` decelerates for `p ≤ 5` (at `n = 15`: `N_{15}(0.5) = 1.5396`, `N_{15}(1) = 2.9753`, `N_{15}(2) = 17.953`, `N_{15}(3) = 156.0`, `N_{15}(5) = 18,846`, increment ratios `0.853–0.891`; `p = 10` unresolved at `8.96 × 10^9`, ratio `0.982`). Shift-correlation `R_n(p)` for `(y, (4y + 1)/2)` stabilizes strictly below `1` (`R_{15}(1) = .7329`, `R_{15}(2) = .3460`, `R_{15}(4) = .0518`), yet finite odometer truncations `G_3, G_6` remain `> 1` (`1.008–1.378`).
+2. **Provable Bounds (`[P]`):** `(P1)` `𝔼[W_∞^{-p}] < ∞` gives `M_n ≥ (3C)^{-1/p} 3^{-n/p}` (beating `e^{-0.1505 n}` only for `p > 7.30`); `(P2)` sharp Jensen gives submultiplicativity **`N_{n+J}(p) ≤ N_{J+1}(p) N_n(p)`** (`τ(-p)` exists in `[0, 0.1505 p]`, never `≤ 1` since `N_{J+1}(p) > 1` strictly).
+3. **Explicit Barrier Martingale (`[P]`):** For `a ∈ (0, 0.1397]`, assign the `3` children of each active node on the `3`-adic tree ratios `(1 - a, 1, 1 + a)` and freeze when `#up - #down` first hits `+1`. The limit `f = (1 + a)(1 - a^2)^D` satisfies `f ∈ L^∞`, `𝔼 f = 1`, `f > 0` a.e., No-Dive `≥ 2/7`, `min f_n ≥ e^{-0.1505 n}`, and **exponential Besov regularity in every `L^p` (`p < ∞`)**, yet first-passage `P(D ≥ m) ≍ m^{-1/2}` forces **`𝔼[f^{-p}] = ∞` for EVERY `p > 0`**. Thus proving `𝔼[W_∞^{-p}] < ∞` requires the fixed-point odometer structure (equivalent to pointwise anti-concentration).
+
+---
+
+## 2. Mission 2 — Continent 56 (`3`-Adic Besov Regularity & Ergodic Optimization)
+
+1. **56A — `3`-Adic Besov Regularity & `Conjecture B` (`[P][C]`):**
+   - Exact accelerated annealed eigenvalue: **`ρ_q(p) = q^{p - 1} / (2^p - 1)`** (`ρ_3(1) = ρ_3(2) = 1`; verified to 4 digits on `5n + 1` control `n ≤ 10` at `p ≥ 1.5`, where `Δ_n(1) ≈ 0.615` confirms singular `s_* = 0`).
+   - Exact class-1 increment norms `Δ_n(p) := ‖D_{n+1} - D_n‖_{L^p}` (`n = 5, 10, 15`) give ratios `Δ_{15}/Δ_{14} = .9293, .9421, .9587, .9785, 1.0006` at `p = 1, 1.25, 1.5, 1.75, 2` against `ρ_3(p)^{1/p} = (≤ .9614), .9637, .9645, .9795, 1`, suggesting **`Conjecture B`**: `W_∞ ∈ B^s_{p, ∞}(ℤ_3)` with `s_*(p) = max_{q ∈ [p, 2]} [log_3(2^q - 1) - (q - 1)]/q` peaking at **`s_* = 0.03586`** (`q_* = 1.355`).
+   - **von Bahr–Esseen killed (`[P]`):** Summands depend on the single next trit (neither independent nor martingale differences); triangle bound `3^{1 - 1/p} > 1`; exact one-step odometer-frequency `L²` gain is `(5/3) · 9/(17 - 8 cos θ) ∈ [0.6, 5/3]` (no spectral gap on mean-zero functions; low-frequency gain `1.29`). Sign-symmetric (`3n - 1` verbatim) and `s_* ≪ 1/p` gives no `M_n` floor; queued for a single one-pass truncated-`L²` gate in Wave 92.
+2. **56B — Ergodic Optimization / Mañé Subactions — `KILLED` (`[P]`):** `(ℤ_2, T)` is the full `2`-shift (`Lemma 0`), `F5a` rational cycles and `F1` (`x ↦ -x` to `3n - 1`) defeat every continuous potential on `ℤ_2` or `ℤ_2 × ℤ_3`, and discrete subactions `u ∘ T - u ≤ -1` on `(ℕ, T)` are circular (`u` = stopping time).
