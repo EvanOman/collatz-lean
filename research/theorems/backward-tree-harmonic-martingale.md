@@ -1,7 +1,7 @@
-# Stage-2 Certified Permanent-Theory Dossier #5 — `Theorem Φ`, `Theorem P3`, & Open Benchmark `Conjecture W` (Critical Backward-Tree Harmonic Martingale & `3`-Adic Syracuse Density Floor)
+# Stage-2 Certified Permanent-Theory Dossier #5 — `Theorem Φ`, `Theorem P3`, & Resolved `Conjecture W` (`M_∞ > 0`) (Critical Backward-Tree Harmonic Martingale & `3`-Adic Syracuse Density Floor)
 
-> **Epistemic Status:** **`STAGE-2 CERTIFIED` (`Theorem Φ` Waves 85–86 + `Theorem P3` Wave 88, hostile-refereed in Wave 89 with sharpened upper constant `8/3`, sharpened Chernoff window `K/5`, and corrected unweighted/weighted `x = 1` corollaries; `Conjecture W` banked as an open permanent-theory benchmark through exact `M_{23} = .036486` and beam UB `M_{50} ≤ .031708`)** — 100% elementary, zero external Diophantine theorems.
-> **Scope Boundary:** Sign-symmetric (`W_k^{(-)}(ξ) = W_k^{(+)}(-ξ)` via `x ↦ -x`, `F1`), so its target is unconditional harmonic divergence $\sum_{x \in \mathrm{Basin}(1)} 1/x = \infty$ and positive lower logarithmic density $\delta_{\log}(\mathrm{Basin}(1)) > 0$ (which hold for all three basins of $3n - 1$ as well), not cycle uniqueness of Collatz.
+> **Epistemic Status:** **`STAGE-2 CERTIFIED` (`Theorem Φ` Waves 85–86 + `Theorem P3` Wave 88–89, 100% elementary with zero external theorems; `Conjecture W` `M_∞ > 0` RESOLVED in Wave 100A and cross-model Stage-2 CERTIFIED in Wave 102 using ONLY Tao 2019 Prop. 1.14, Baker-free per Tao Remark 7.5 — see [`weighted-protected-inverse-tree.md`](weighted-protected-inverse-tree.md) §4, activating `Theorem P3` unconditionally to yield `\underline{\delta}_{\log}(\mathrm{Basin}(1)) \ge M_\infty / (20 \ln 2) > 0`!)**
+> **Scope Boundary:** Sign-symmetric (`W_k^{(-)}(ξ) = W_k^{(+)}(-ξ)` via `x ↦ -x`, `F1`), so its target is unconditional harmonic divergence $\sum_{x \in \mathrm{Basin}(1)} 1/x = \infty$ and positive lower logarithmic density $\delta_{\log}(\mathrm{Basin}(1)) > 0$ (which hold for all three basins of $3n - 1$ as well), not cycle uniqueness of Collatz. The qualitative floor $M_\infty > 0$ is ineffective; an effective/sharp value (numerically $\approx 0.03$) remains open.
 
 ---
 
@@ -11,7 +11,7 @@ For compressed Collatz $T(n) = n/2$ ($n$ even), $(3n+1)/2$ ($n$ odd), let $L_k :
 
 Define on $\mathbb{Z}_3$ the backward harmonic transfer operator $L$ and its accelerated Syracuse version $L_{\mathrm{acc}}$:
 $$(Lh)(x) := \frac{1}{2} h(2x) + \mathbf{1}_{x \equiv 2 \pmod 3}\,\frac{3}{2}\,h\!\left(\frac{2x - 1}{3}\right), \qquad (L_{\mathrm{acc}} h)(x) := 3 \sum_{\substack{a \ge 1 \\ 2^a x \equiv 1 \pmod 3}} 2^{-a}\,h\!\left(\frac{2^a x - 1}{3}\right).$$
-Set $W_k := L^k w$ (minimum over $3$-adic units $m_k := \min_{\xi \in \mathbb{Z}_3^\times} W_k(\xi)$) and $D_n := L_{\mathrm{acc}}^n 1$ (monotone minimum $M_n := \min_{\xi \in \mathbb{Z}_3^\times} D_n(\xi) \downarrow M_\infty := \operatorname{ess\,inf}_{\mathbb{Z}_3^\times} W_\infty$).
+Set $W_k := L^k w$ (minimum over $3$-adic units $m_k := \min_{\xi \in \mathbb{Z}_3^\times} W_k(\xi)$) and $D_n := L_{\mathrm{acc}}^n 1$ (monotone minimum $M_n := \min_{\xi \in \mathbb{Z}_3^\times} D_n(\xi) \downarrow M_\infty := \lim_{n \to \infty} M_n = \inf_{n \ge 1} M_n$; by a.e. martingale convergence $D_n = \mathbb{E}[W_\infty \mid \mathcal{F}_n]$, $\operatorname{ess\,inf}_{\mathbb{Z}_3^\times} W_\infty \ge M_\infty$).
 
 > **Theorem Φ (Backward-Tree Harmonic Martingale & `3`-Adic Random-Walk Structure, `[P][C]`):**
 > 1. **Exact Martingale Identity:** With sums over $x \in L_k$,
@@ -43,12 +43,12 @@ Set $W_k := L^k w$ (minimum over $3$-adic units $m_k := \min_{\xi \in \mathbb{Z}
 
 ---
 
-## 3. Open Permanent-Theory Benchmark: `Conjecture W` (Banked & Paused)
+## 3. `Conjecture W` (`M_∞ > 0`) — **STAGE-2 RESOLVED** (Wave 100A / Wave 102)
 
-- **Conjecture W (Weak / Strong):** *(Weak)* $\sum_{n \ge 1} M_n = \infty$; *(Strong)* $M_\infty := \operatorname{ess\,inf}_{\mathbb{Z}_3^\times} W_\infty > 0$.
-- **Exact & Beam Computational Baseline (`[C]`, Waves 86–89):**
+- **Theorem (`Conjecture W` Resolved, `[P][C][R]`):** Both *(Weak)* $\sum_{n \ge 1} M_n = \infty$ and *(Strong)* $M_\infty := \lim_{n \to \infty} M_n = \inf_{n \ge 1} M_n > 0$ are **PROVED** in [`weighted-protected-inverse-tree.md`](weighted-protected-inverse-tree.md) §4 (using ONLY Tao 2019 Prop. 1.14, Baker-free, zero Petojević–Tamura input; independently confirmed by El Jaouhari Thm A(1)), activating `Theorem P3` unconditionally to give $\underline{\delta}_{\log}(\mathrm{Basin}(1)) \ge M_\infty / (20 \ln 2) > 0$ via the minimal Tao-only route.
+- **Exact & Beam Computational Baseline (`[C]`, Waves 86–89; sharp effective constant remains open):**
   - Exact `W_k` minimum: $m_{50}^{(3)} = 0.035383$ ($k \cdot m_k = 1.769$, rising monotonically), while $5n + 1$ decays exponentially to $m_{44}^{(5)} = 8.21 \times 10^{-6}$ ($4{,}700\times$ separation).
   - Exact monotone `D_n` minimum: $M_{15} = 0.044113$, …, **$M_{23} = 0.036486$** ($M_{24} = 0.036252$ verified on $30{,}590 / 30{,}594$ level-$15$ classes; rigorous $F$-table lower bounds $M_{24} \ge 0.02419$, $M_{25} \ge 0.02258$).
   - High-precision beam upper bounds (width $150$–$1000$, tolerance $\le 5 \times 10^{-6}$): $M_{30} \le 0.033940$, $M_{40} \le 0.032372$, **$M_{50} \le 0.031708$** — local exponent $\theta_{\mathrm{loc}} = -\Delta\ln M / \Delta\ln n$ drops monotonically $0.44 \to 0.27 \to 0.16 \to 0.14 \to 0.08$, refuting power-law $0.44$ and staying above $0.031$ through $n = 50$.
   - Single-point $D_n(1)$ dips to $0.3634$ ($n = 27$) and settles near $0.51 \pm 0.01$ ($n = 50..62$), matching the renewal prediction $0.497$ for $\delta = 1$.
-- **Exact Proof Obstruction (`[P][C]`):** Both pure $L^p$ bounds ($f(x) = c|x - 1|_3^s$ has $\min Y_n \asymp 3^{-sn}$) and the independent-subtree odometer model (exact $L^2$-criticality, Böttcher left tail $s_0 = 0.4366 \implies M_n \approx n^{-1.29}$, $\sum M_n < \infty$) fail to force $\sum M_n = \infty$, whereas real Collatz $D_n$ is far more rigid ($M_{50}/M_{23} \approx 0.87$ vs model $0.37$). Proving $M_\infty > 0$ or $\sum M_n = \infty$ requires non-circular pointwise $3$-adic anti-concentration of the phase field on near-minimizers.
+- **Historical Note (Wave 89 Obstruction Superseded):** Pure $L^p$ bounds and independent-subtree odometer models (`M_n \approx n^{-1.29}`) failed to establish $M_\infty > 0$; Dossier #8 §4 bypassed them via central-block integer-spacing histograms (`(3)`) + Tao Prop. 1.14 mixing on a single favorable unit class. An effective quantitative bound near the numerical value $M_\infty \approx 0.03$ remains open.
