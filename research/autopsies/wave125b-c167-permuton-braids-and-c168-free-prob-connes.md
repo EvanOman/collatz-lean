@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Target:** `Collatz.Conjecture` (`Collatz/Statement.lean`, frozen SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`)  
 **Scope:** Two completely untouched mathematical continents — **Continent 167** (quantitative Lebesgue permuton limits of `F_t` and `F_t^{-1}` across all five maps, universal `1/k!` pattern densities and `\mathrm{LIS}/\mathrm{LDS}` bounds, exact positive permutation-braid link invariants including split factors, total canonical genus `g/N^2 \to 1/8`, HOMFLY/Conway/Alexander skein degrees, exact cycle-tower linking mass limit `(1 - \theta)/8`, and sparse-perturbation invariance) and **Continent 168** (Benjamini–Schramm convergence of `S_p` to the Cayley graph of `G_{2, q}`, Voiculescu free cumulants and exact order-`10` / order-`12` failure of asymptotic freeness, exact stretched-exponential Lifshitz spectral edge exponent `1/2`, first-hit inverse-tree spectral moments/cumulants, and exact vertex-constrained electrical minimax formulas for the Connes incidence commutator metric `d_D`).  
-**Lean Formalization:** `0 LOC` (Stage-1 manuscript & exact-arithmetic verification; Stage-2 cross-model refereeing queued as Candidate Dossier #49).
+**Lean Formalization:** `0 LOC` (Stage-1 manuscript & exact-arithmetic verification; Stage-2 **CERTIFIED WITH ERRATA** in Wave 145 as [`research/theorems/permuton-braids-and-free-prob-connes.md`](../theorems/permuton-braids-and-free-prob-connes.md), `E1–E6` absorbed).
 
 ---
 
@@ -19,9 +19,9 @@
 ## 1. Continent 167 (`Test 192`): Permuton Limits & Positive-Braid Knot/Link Invariants of `F_t`
 
 ### 1.1 Universal Quantitative Lebesgue Permuton & Pattern Convergence (`Theorems 167.1–167.2`) `[P][C]`
-- **Quantitative Area Limit (`Theorem 167.1`):** Proves that for BOTH directions `F_t` and `F_t^{-1}` across ALL FIVE maps (`3+, 3-, 3d5, 5+, \mathrm{CF}`), the empirical permuton converges weakly to uniform Lebesgue area measure on `[0, 1]^2` with explicit rectangle discrepancy
+- **Quantitative Area Limit (`Theorem 167.1`):** Proves that for BOTH directions `F_t` and `F_t^{-1}` across ALL FIVE maps (`3+, 3-, 3d5, 5+, \mathrm{CF}`), the empirical permuton converges weakly to uniform Lebesgue area measure on `[0, 1]^2` with explicit asymptotic rectangle discrepancy
   $$D_t \ll \begin{cases} (1+\log t)\, t^{-1/4} & \text{all four integer maps}, \\ (1+\log t)^{1+\gamma}\, t^{-\gamma/2} & \text{carry-free } (\gamma = \log_2(4/3)), \end{cases}$$
-  holding even conditionally on any fixed low-bit cylinder! The integer proof exploits multiplicative order `M/4` of `q \in \{3, 5\}` mod `2^m` via binomial residue smoothing; the carry-free proof constructs disjoint parity pairs at `i = \ell - 2^j` producing a triangular system in the binary digits of `K` via `(1+z)^{2^l} = 1 + z^{2^l}`!
+  holding even conditionally on any fixed low-bit cylinder (the finite explicit-constant formulas first drop below `1` at `t \approx 5.15 \times 10^{11}` / `2^{58}`, so finite depths are certified directly by the exact `t \le 14` tables per Stage-2 `E4`)! The integer proof exploits multiplicative order `M/4` of `q \in \{3, 5\}` mod `2^m` via binomial residue smoothing; the carry-free proof constructs disjoint parity pairs at `i = \ell - 2^j` producing a triangular system in the binary digits of `K` via `(1+z)^{2^l} = 1 + z^{2^l}`!
 - **Patterns, Monotone Runs, & Sign Symmetry (`Theorem 167.2`):** Proves `|t_\sigma - 1/k!| \le k^2 D_t + \binom{k}{2}/N` for every fixed pattern `\sigma \in S_k` (giving inversion & excedance densities `\to 1/2`), `\max(\mathrm{LIS}, \mathrm{LDS}) \ll N\sqrt{D_t}`, and exact `3+` vs. `3-` identities (`\mathrm{inv}^+ + \mathrm{inv}^- = \binom{N-1}{2}`, `\mathrm{des}^+ + \mathrm{des}^- = N - 2`, `\mathrm{LIS}^- = 1 + \mathrm{LDS}^+`). Certified exhaustively through `t = 14` (`N = 16,384`) for all `5` maps (including exact `6` triple-pattern counts and maximal aligned dyadic-box discrepancies).
 
 ### 1.2 Positive Permutation-Braid Links, Skein Degrees, & Linking Limit (`Theorems 167.3–167.6`, `Prop 167.4`) `[P][C][R]`
@@ -35,7 +35,7 @@
 
 ### 2.1 Benjamini–Schramm Limit & Exact Order-10/12 Freeness Failure (`Theorems 168.1, 168.3`, `Prop 168.2`) `[P][C]`
 - Proves rooted `R`-balls of the `4`-regular Schreier multigraph `S_p` agree with `G_{2, q} = d\mathbb{Z}[1/(2q)] \rtimes \langle 2, q \rangle` off `O_{R,q,d}(1/p)` vertices, giving weak ESD convergence `\mu_{A_p} \Rightarrow \mu_{G_{2, q}}`.
-- Computes exact arcsine free cumulants `\kappa_{2l} = 2(-1)^{l-1} \frac{1}{l}\binom{2l-2}{l-1}` (with Kesten–McKay `4`-regular tree having twice these cumulants and zero mixed blocks) and proves via exhaustive `598`-class cyclically-reduced word enumeration through length `12` that **asymptotic freeness of `(U_a + U_a^*, U_b + U_b^*)` fails precisely at order `10` for `q = 3` and order `12` for every odd `q \ge 5`**:
+- Computes exact arcsine free cumulants `\kappa_{2l} = 2(-1)^{l-1} \frac{1}{l}\binom{2l-2}{l-1}` (with Kesten–McKay `4`-regular tree having twice these cumulants and zero mixed blocks) and computes via the `598`-class cyclically-reduced word census through length `12` (girth `10`/`12` previously certified in Dossier #48 §164.3 per Stage-2 `E2`) the exact first nonzero mixed free cumulants at order `10` for `q = 3` and order `12` for every odd `q \ge 5`:
   - `q = 3`: mixed free cumulant total **`+20`** at order `10` (from `AAbaBABaab`), flipping sign to **`-120`** at order `12` (`m_{12} - m_{12}^{\mathrm{KM}} = 840` minus `960` from order-10/2 noncrossing partitions!);
   - `q = 5, 7`: `0` at order `10`, **`+48`** at order `12`;
   - All odd `q \ge 9`: `0` at order `10`, **`+24`** at order `12` (from universal `ABAbaBabABab`).
