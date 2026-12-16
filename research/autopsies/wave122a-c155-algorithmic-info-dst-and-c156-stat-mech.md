@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Target:** `Collatz.Conjecture` (`Collatz/Statement.lean`, frozen SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`)  
 **Scope:** Two completely untouched mathematical continents — **Continent 155** (pointwise algorithmic information theory, Martin-Löf / Schnorr / Kurtz randomness under `\Phi` and the ternary Syracuse coordinate `A_\infty`, chronological rank codes covering late dips on escaping orbits, Borel equivalence `E_T \sim_B E_0` vs. non-isomorphism, exact Wadge degrees `\mathbf{\Sigma}^0_2` / `\mathbf{\Pi}^0_3` / `\mathbf{\Pi}^0_1`, real-floor orbit relations, and a one-exceptional-residue arithmetic completeness theorem) and **Continent 156** (exact Ising `\beta_c` and broadcast reconstruction `\beta_{\mathrm{rec}}` thresholds on `\mathcal{T}_1`, critical Haar-Kurtz-random uniqueness/nonreconstruction bridge, certified infinite-volume plus magnetization `m_1`, all-fugacity hard-core uniqueness `\lambda_c = +\infty` on all four integer trees vs. carry-free coexistence, sharp computable Scott–Sokal / Lee–Yang zero-free radii on `\mathcal{T}_1, G_N, G_N^+`, and exact certified complex-root isolations).  
-**Lean Formalization:** `0 LOC` (Stage-1 manuscript & exact-arithmetic verification; Stage-2 cross-model refereeing queued as Candidate Dossier #44).
+**Lean Formalization:** `0 LOC` (Stage-1 manuscript & exact-arithmetic verification; Stage-2 **CERTIFIED WITH ERRATA** in Wave 140 as [`research/theorems/algorithmic-info-and-stat-mech.md`](../theorems/algorithmic-info-and-stat-mech.md), `E1–E6` absorbed).
 
 ---
 
@@ -45,7 +45,7 @@
 ## 2. Continent 156 (`Test 183`): Statistical Mechanics on `\mathcal{T}_1`, `G_N`, & `G_N^+`
 
 ### 2.1 Ising Order, Broadcast Reconstruction, & Kurtz-Random Critical Bridge `[P][R: Dossier 19 Thm 19.A][C]`
-- **Exact Flow Criteria & Thresholds:** Proves self-contained flow characterizations `(A)` on arbitrary degree-`\le 3` trees for Ising non-uniqueness (`(r, p) = (\theta, 2)`) and free-state non-extremality / reconstruction (`(r, p) = (\theta^2, 1)` = finite wired resistance with edge resistances `\theta^{-2|v|}`). Using uniform unit-tree growth `c = 1 + 1/q` (`[R: Dossier 19 Thm 19.A]`), proves `\mathrm{br}(\mathcal{T}_1) = c` and exact thresholds:
+- **Exact Flow Criteria & Thresholds:** Proves self-contained flow characterizations `(A)` on arbitrary degree-`\le 3` trees for Ising non-uniqueness (`(r, p) = (\theta, 2)`) and free-state non-extremality / reconstruction (`(r, p) = (\theta^2, 1)` = finite wired resistance with edge resistances `\theta^{-2|v|}`). Using uniform unit-tree growth `c = 1 + 1/q` (`[R: Dossier 19 Thm 19.A]`, where the lower half `\mathrm{br} \ge c` carries Dossier #19 Lemma 19.1's external-review recommendation per Stage-2 `E1`), identifies `\mathrm{br}(\mathcal{T}_1) = c` and exact thresholds:
   $$\beta_c = \operatorname{artanh}(1/c) = \tfrac12\ln(2q+1), \qquad \beta_{\mathrm{rec}} = \operatorname{artanh}(1/\sqrt{c}) = \ln(\sqrt{q+1} + \sqrt{q}),$$
   giving `\beta_c = \frac12\ln 7`, `\beta_{\mathrm{rec}} = \ln(2+\sqrt 3)` for `q = 3` (`\theta_c = 3/4, \theta_{\mathrm{rec}} = \sqrt 3/2`) and `\frac12\ln 11`, `\ln(\sqrt 6+\sqrt 5)` for `q = 5`, plus carry-free `\mathrm{br}_{\mathrm{cf}} \in [1.499869224, 1.500164037]`.
 - **Cross-Continent Kurtz-Random Critical Bridge `[P]`:** Proves that at **EVERY Haar-Kurtz-random formal unit root `x \in \mathbb{Z}_q^\times`**, the critical Ising Gibbs state at `\beta_c` is unique AND the critical broadcast at `\beta_{\mathrm{rec}}` is non-reconstructible; any exceptional formal unit suffers a quantitative plain Kolmogorov complexity drop `C(x \upharpoonright m) \le m\log_2 q - \gamma\log_2 m + O_x(1)` (`\gamma = 1/2` for critical order, `\gamma = 1` for critical reconstruction).
@@ -75,7 +75,7 @@
 
 ## 3. Gate-0 & `Theorem M` Audit
 
-- **Gate-0 Kills:** Both global contradiction proposals stop cleanly at Gate 0 — computable sparse steering achieves exponential escape with a single parity letter (killing pure Kolmogorov-rate contradictions), and both `\beta_c, \beta_{\mathrm{rec}}, \lambda_c = +\infty`, and `R_3` survive sparse escape and added cycles verbatim (killing thermodynamic component-detection bridges).
+- **Gate-0 Kills:** Both global contradiction proposals stop cleanly at Gate 0 — computable sparse steering achieves exponential escape with a single parity letter (killing pure Kolmogorov-rate contradictions), and the spin thresholds `\beta_c, \beta_{\mathrm{rec}}` survive sparse escape (conditionally on Lemma 19.1 per Stage-2 `E1, E5`) while `R_q` survives hypothetical added cycles in `G_N` (killing thermodynamic component-detection bridges; hard-core uniqueness and `R_3` under the sparse ray are not claimed).
 - **Full `Theorem M` Sweep (`F0–F12`, `F-REC`, `F-LOC`):** Explicitly audited across all `16` classes with `5` controls (`3x-1, 3x+5, 5x+1`, carry-free `\mathbb{F}_2[z]`, sparse ray `7` + 2-edit cycle `5 \leftrightarrow 11`).
 
 ---
