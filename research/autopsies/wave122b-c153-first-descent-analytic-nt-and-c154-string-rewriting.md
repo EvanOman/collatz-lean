@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Target:** `Collatz.Conjecture` (`Collatz/Statement.lean`, frozen SHA-256 `9932b9045fe841a619121dd55fcf3717e41c9d61d5b51773f3a4bc09f031c74f`)  
 **Scope:** Two completely untouched mathematical continents — **Continent 153** (analytic number theory of first-descent and stopping times: exact exception counts, shifted/unshifted Hurwitz–Dirichlet continuation equivalence, stretched-exponential Möbius/Liouville orthogonality, `2`-dilation resonance identities for total stopping time `\tau`, and prime / squarefree / fixed-`P_r` stopping-time laws with explicit prime-square races) and **Continent 154** (string-rewriting systems `Z, R_2, R_6` for Collatz, exact all-string termination equivalence without malformed loops, and dimension-free automated termination-order impossibility barriers across KBO/LPO/RPO, polynomials, match-bounds, max-plus/min-plus, unary/base-`6` affine matrices, and binary nonnegative real matrix interpretations of arbitrary dimension).  
-**Lean Formalization:** `0 LOC` (Stage-1 manuscript & exact-arithmetic verification; Stage-2 cross-model refereeing queued as Candidate Dossier #43).
+**Lean Formalization:** `0 LOC` (Stage-1 manuscript & exact-arithmetic verification; Stage-2 **CERTIFIED WITH ERRATA** in Wave 139 as [`research/theorems/first-descent-analytic-nt-and-string-rewriting.md`](../theorems/first-descent-analytic-nt-and-string-rewriting.md), `E1–E4` absorbed).
 
 ---
 
@@ -19,10 +19,10 @@
 ## 1. Continent 153 (`Test 180`): Analytic Number Theory of First Descent & Stopping Times
 
 ### 1.1 Exact Exception Count, Shifted/Unshifted Hurwitz Split, & Continuation Equivalence `[P][C]`
-- Let `\sigma(n)` denote the Terras glide / first-descent stopping time (`T^{\sigma(n)}(n) < n`) and `E(X) = \#\{n \le X : \sigma(n) > L\}` at the Terras cutoff.
-- Proves the sharp Stirling-refined exception bound `E(X) \ll X^\eta (\log X)^{1-\eta-3/2}` where `\eta = H_2(\log_3 2) = 0.9499555271883\ldots` is the binary entropy at `\log_3 2`.
+- Let `\sigma(n)` denote the Terras glide / first-descent stopping time (`T^{\sigma(n)}(n) < n`), `K(n) = \inf\{j \ge 1 : 3^{a_j} < 2^j\}` the slope time, and `E(X) = \#\{2 \le n \le X : K(n) \ne \sigma(n)\}` (aligned with Dossier #43 per `E3`).
+- Proves the sharp Stirling-refined exception bound `E(X) \ll X^\eta (\log X)^{-\eta-1/2}` where `\eta = H_2(\log_3 2) = 0.9499555271883\ldots` is the binary entropy at `\log_3 2`.
 - Decomposes the unshifted weighted stopping-time Dirichlet series into the shifted Hurwitz piece `H_w(s)` — meromorphic for `\Re s > \nu` (`\nu = \eta` for `w_k = k`, `\nu = \eta + \log_2 |z|` for generating weights `z^k`, with simple pole at `s = 1` and nonzero residue `\sum w_k p_k` for `0 < |z| \le 1`) — minus the first-representative correction `L_w(s)` with exact abscissa of convergence `\omega(w) = \limsup_{l\to\infty} l^{-1}\log_2 W_l(w)`.
-- **Sharp Continuation Equivalence:** Simple-pole meromorphic continuation of `D_{\sigma,\mathrm{per}}(s)` past `s = 1` is **equivalent** to `\omega(k) < 1`; it is NOT forced by parity-tree counts alone. An explicit involutive `2`-adic isometry conjugate `U^{-1} T U` shares the exact same parity-tree cylinder counts `p_k` while forcing minimal representatives `K(2^j - 1) \ge 2^{j^2}`, destroying analytic continuation in every right half-plane!
+- **Sharp Continuation Equivalence:** Meromorphic continuation of `D_{\sigma,\mathrm{per}}(s)` to a half-plane `\Re s > \sigma_0` (`\sigma_0 < 1`) with only the prescribed simple pole at `s = 1` of residue `\sum k p_k` is **equivalent** to `\omega(k) < 1` (per `E2`); it is NOT forced by parity-tree counts alone. An explicit involutive `2`-adic isometry conjugate `U^{-1} T U` shares the exact same parity-tree cylinder counts `p_k` while forcing minimal representatives `K(2^j - 1) \ge 2^{j^2}`, defeating the moment weight `k` and every exponential weight `|z| > 1` (per `E1`).
 - Certifies 13-digit exact first-descent expectations:
   - All integers: `E = 3.4926518521864\ldots`
   - Primes & every fixed almost-prime class `P_r` (`\Omega(n) = r`): `2E - 1 = 5.9853037043728\ldots`
@@ -39,7 +39,7 @@
 - Under Siegel–Walfisz modulo `2^L`, the empirical distribution of `\sigma(n)` on primes `p \le X` — and on EVERY fixed almost-prime set `P_r = \{n : \Omega(n) = r\}` — converges in total variation at rate `O_B((\log X)^{-B})` to `(0, 2p_2, 2p_3, \ldots)`, while squarefree integers converge to `(1/3, 4p_2/3, 4p_3/3, \ldots)`.
 - **Explicit Prime-Square Race Identity:**
   $$\pi_k(X) - a_k \pi(X) = J_k(X) - a_k J(X) + \frac{1}{2}\bigl(a_k - \mathbf{1}_{k=2}\bigr)\pi(\sqrt{X}) + O_k\!\left(X^{1/3}\log X\right),$$
-  explaining the exact Chebyshev-style sign bias: negative bias at `k = 2` (since every odd prime square satisfies `p^2 \equiv 1 \pmod 8` and drops in `2` steps!) and positive bias for every `k > 2`.
+  determining the exact sign of the prime-square correction term: negative (`-\frac14`) at `k = 2` (since every odd prime square satisfies `p^2 \equiv 1 \pmod 8` and drops in `2` steps) and positive at every later supported level `k > 2` (sign density of the full race remains `[H]`, aligned with Dossier #43 per `E3`).
 
 ---
 
