@@ -1,7 +1,7 @@
 # Wave 191A Autopsy & Candidate Dossier #181 — 430 CONTINENTS MILESTONE — Continents C429 & C430 (Elimination Filter Tests 456 & 457)
 
 - **Status:** Both continents **KILLED (`[R]`, 0 LOC Lean)** under `docs/METHODOLOGY.md` Gate-0 fast-kill control falsification; independent strict-C11 (`-O2 -Wall -Wextra -Werror -std=c11 -lm`, `ulimit -v 240000`, `timeout 12s`) replay verified (`C429`: `5.50 s`, `0` discrepancies; `C430`: `5.41 s`, `0` discrepancies).
-- **Part I — Continent C429 (Test 456):** Lévy Processes, $lpha$-Stable Laws, Heavy-Tailed Extreme-Value Theory (Fréchet / Gumbel / Hill / Pickands) & Spitzer–Baxter Wiener–Hopf Fluctuation Theory.
+- **Part I — Continent C429 (Test 456):** Lévy Processes, $\alpha$-Stable Laws, Heavy-Tailed Extreme-Value Theory (Fréchet / Gumbel / Hill / Pickands) & Spitzer–Baxter Wiener–Hopf Fluctuation Theory.
 - **Part II — Continent C430 (Test 457 — 430 Continents Milestone):** Symmetric Functions Beyond Plactic & Combinatorial Hopf Algebras — Schur, Jack, Hall–Littlewood, Kostka–Foulkes & Malvenuto–Reutenauer ($\mathrm{FQSym}$ / $\mathrm{QSym}$).
 
 ---
