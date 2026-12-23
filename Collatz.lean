@@ -186,3 +186,5 @@ import Collatz.Wave241.LogDensityBridge
 import Collatz.Wave242.DualDoobStoppedDensity
 import Collatz.Wave242.NaturalDensityCliffCollapse
 import Collatz.Wave242.LowerNatDensityB1Pos
+import Collatz.Wave243.ElementaryL2MomentBound
+import Collatz.Wave243.SpitzerNonDippingFloor
