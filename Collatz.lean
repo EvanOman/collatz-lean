@@ -183,3 +183,6 @@ import Collatz.Wave45.ExponentialModulusCoveringAndCriticalCurrentTest31
 import Collatz.Wave241.SyracuseDensity3Adic
 import Collatz.Wave241.UniformUnitAtomFloor
 import Collatz.Wave241.LogDensityBridge
+import Collatz.Wave242.DualDoobStoppedDensity
+import Collatz.Wave242.NaturalDensityCliffCollapse
+import Collatz.Wave242.LowerNatDensityB1Pos
