@@ -194,3 +194,4 @@ import Collatz.Wave245.FredholmCollatzEquivalence
 import Collatz.Wave246.DoublePPDAndInfiniteHeightPrimeSupport
 import Collatz.Wave246.QAdicSyracuseESC
 import Collatz.Wave247.UltrametricSyracuseDimension
+import Collatz.Wave248.AllOddQSyracuseDimension
