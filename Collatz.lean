@@ -191,3 +191,5 @@ import Collatz.Wave243.SpitzerNonDippingFloor
 import Collatz.Wave244.StormerCarmichaelPrimeSupport
 import Collatz.Wave245.MixingMod32DivergentMap
 import Collatz.Wave245.FredholmCollatzEquivalence
+import Collatz.Wave246.DoublePPDAndInfiniteHeightPrimeSupport
+import Collatz.Wave246.QAdicSyracuseESC
