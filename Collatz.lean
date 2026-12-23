@@ -196,3 +196,4 @@ import Collatz.Wave246.QAdicSyracuseESC
 import Collatz.Wave247.UltrametricSyracuseDimension
 import Collatz.Wave248.AllOddQSyracuseDimension
 import Collatz.Wave249.AllOddQSyracuseLkDimension
+import Collatz.Wave250.UnconditionalLowerNatDensityB1Pos
