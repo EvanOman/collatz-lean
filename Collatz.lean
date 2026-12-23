@@ -180,3 +180,6 @@ import Collatz.Wave44.Wave44RedTeamThirtyTestSynthesisAndSeparation
 import Collatz.Wave44.NineEighthsMovingShiftAndCoprimeIrreducibility
 import Collatz.Wave45.SparseMixingTest28bHarmonicRigidityAndCrossingCut
 import Collatz.Wave45.ExponentialModulusCoveringAndCriticalCurrentTest31
+import Collatz.Wave241.SyracuseDensity3Adic
+import Collatz.Wave241.UniformUnitAtomFloor
+import Collatz.Wave241.LogDensityBridge
