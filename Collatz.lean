@@ -215,3 +215,4 @@ import Collatz.Wave265.ClimbMixingParsevalIPRAndPositivityMellin
 import Collatz.Wave266.BallotKillLacoinPolymerAndAdelicGap
 import Collatz.Wave267.ZeroBDGH1ClosureAndSturmianCycleBound
 import Collatz.Wave268.SturmianDualBezoutAndZeroLLTBallotRN
+import Collatz.Wave269.EndToEndShortIntervalE1LAndR1SturmianKill
