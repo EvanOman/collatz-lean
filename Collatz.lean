@@ -214,3 +214,4 @@ import Collatz.Wave264.SupermartingaleQVBridgeAndThinSliceMixing
 import Collatz.Wave265.ClimbMixingParsevalIPRAndPositivityMellin
 import Collatz.Wave266.BallotKillLacoinPolymerAndAdelicGap
 import Collatz.Wave267.ZeroBDGH1ClosureAndSturmianCycleBound
+import Collatz.Wave268.SturmianDualBezoutAndZeroLLTBallotRN
