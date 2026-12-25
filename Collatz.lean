@@ -200,3 +200,4 @@ import Collatz.Wave250.UnconditionalLowerNatDensityB1Pos
 import Collatz.Wave251.AllRealMultifractalAndUniversalRajchman
 import Collatz.Wave252.UniversalBiasedFourierAndReloadBarrier
 import Collatz.Wave253.NonL2BoundaryAndBoundedWraparoundDecay
+import Collatz.Wave254.TransferMatrixPolarAndGirth10Algebra
