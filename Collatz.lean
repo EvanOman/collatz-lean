@@ -209,3 +209,4 @@ import Collatz.Wave259.UnconditionalLinearL2AndSubPowerNatDensity
 import Collatz.Wave260.TaoFullNaturalDensityOne
 import Collatz.Wave261.QuasiPolyTaoRateAndSOLClippedTilt
 import Collatz.Wave262.SOL3AdicProjectionAndBitRunShadowRepulsion
+import Collatz.Wave263.UniformHolderScalarBridgeAndLightConeRigidity
