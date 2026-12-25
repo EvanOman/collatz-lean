@@ -204,3 +204,4 @@ import Collatz.Wave254.TransferMatrixPolarAndGirth10Algebra
 import Collatz.Wave255.ElementaryV2GapAndAllPNonLpBoundary
 import Collatz.Wave256.DivergentCantorConcentrationAndTSFCConcavity
 import Collatz.Wave257.GoldieRenewalWeakL2AndCarryMarkov
+import Collatz.Wave258.SubPowerNatDensityAndExactGoldieConstant
