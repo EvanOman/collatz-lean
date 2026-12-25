@@ -207,3 +207,4 @@ import Collatz.Wave257.GoldieRenewalWeakL2AndCarryMarkov
 import Collatz.Wave258.SubPowerNatDensityAndExactGoldieConstant
 import Collatz.Wave259.UnconditionalLinearL2AndSubPowerNatDensity
 import Collatz.Wave260.TaoFullNaturalDensityOne
+import Collatz.Wave261.QuasiPolyTaoRateAndSOLClippedTilt
