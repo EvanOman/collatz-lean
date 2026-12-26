@@ -220,3 +220,4 @@ import Collatz.Wave270.SimultaneousPeakGlideAllDeltaAndAllRCycles
 import Collatz.Wave271.PolyLogE1LCleanArcCyclesAndHeisenbergSpine
 import Collatz.Wave272.RepeatedFactorCyclesSuperlogSOLAndPeriodic3Adic
 import Collatz.Wave273.AllPassDrawUpSuperExpE1LAndAllArcCycles
+import Collatz.Wave274.UnconditionalO1LogStarE1LAndMCircuitAllArc
