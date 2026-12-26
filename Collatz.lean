@@ -218,3 +218,4 @@ import Collatz.Wave268.SturmianDualBezoutAndZeroLLTBallotRN
 import Collatz.Wave269.EndToEndShortIntervalE1LAndR1SturmianKill
 import Collatz.Wave270.SimultaneousPeakGlideAllDeltaAndAllRCycles
 import Collatz.Wave271.PolyLogE1LCleanArcCyclesAndHeisenbergSpine
+import Collatz.Wave272.RepeatedFactorCyclesSuperlogSOLAndPeriodic3Adic
