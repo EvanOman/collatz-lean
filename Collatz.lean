@@ -223,3 +223,4 @@ import Collatz.Wave273.AllPassDrawUpSuperExpE1LAndAllArcCycles
 import Collatz.Wave274.UnconditionalO1LogStarE1LAndMCircuitAllArc
 import Collatz.Wave275.ZeroAxiomAllHorizonE1LMixingAndFME
 import Collatz.Wave280.SuperPowerLawBasinOneSOL4of6AndComplementaryFME
+import Collatz.Wave285.CoalescenceGInfSlidingSplitHenselAndQ3Uniqueness
