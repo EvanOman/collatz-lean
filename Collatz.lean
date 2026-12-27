@@ -235,3 +235,4 @@ import Collatz.Wave293.WieferichArtinCollapse
 import Collatz.Wave293.HeavyAtomCutoffAndTreeDuality
 import Collatz.Wave293.KummerSylvesterAndMahlerReadout
 import Collatz.Wave294.DensityChainAndTrilinearLiftCore
+import Collatz.Wave295.ComplexityUniversalKummerAndCycleSeparation
