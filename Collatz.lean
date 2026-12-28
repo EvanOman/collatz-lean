@@ -236,3 +236,4 @@ import Collatz.Wave293.HeavyAtomCutoffAndTreeDuality
 import Collatz.Wave293.KummerSylvesterAndMahlerReadout
 import Collatz.Wave294.DensityChainAndTrilinearLiftCore
 import Collatz.Wave295.ComplexityUniversalKummerAndCycleSeparation
+import Collatz.Wave296.NegativeDriftF2tGlidersAndObstruction
