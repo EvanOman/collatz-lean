@@ -237,3 +237,6 @@ import Collatz.Wave293.KummerSylvesterAndMahlerReadout
 import Collatz.Wave294.DensityChainAndTrilinearLiftCore
 import Collatz.Wave295.ComplexityUniversalKummerAndCycleSeparation
 import Collatz.Wave296.NegativeDriftF2tGlidersAndObstruction
+import Collatz.Wave297.BasinTransferCore
+import Collatz.Wave297.UniversalSylvesterBasis
+import Collatz.Wave297.TheoremRInfinityComplexity
