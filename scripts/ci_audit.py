@@ -225,12 +225,16 @@ def check_lean_sources() -> tuple[list[str], int]:
 def list_tracked_files() -> list[Path]:
     try:
         out = subprocess.check_output(
-            ["git", "ls-files"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            ["git", "ls-files"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=30,
         )
         files = [ROOT / line for line in out.splitlines() if line.strip()]
         if files:
             return [p for p in files if p.is_file()]
-    except (subprocess.CalledProcessError, FileNotFoundError):
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, FileNotFoundError):
         pass
 
     result: list[Path] = []

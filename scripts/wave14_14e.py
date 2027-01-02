@@ -40,7 +40,7 @@ CHECKS = 0
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(SCRIPT_DIR)
-sys.path.insert(0, SCRIPT_DIR)
+sys.path.insert(0, SCRIPT_DIR)  # pyward: ignore[PW049] -- standalone script imports sibling scripts
 
 
 def ok(cond, msg=""):

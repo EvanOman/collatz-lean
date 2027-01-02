@@ -308,7 +308,7 @@ def verify_pillar3_cantor_and_dual_flow() -> None:
         px = P_trunc(x_hist[-1])
         x_hist.append({n: max(Fraction(0), charge(n) + px[n]) for n in range(2, M + 1)})
     H = 8
-    A = [set()] * (H + 1)
+    A = [set() for _ in range(H + 1)]
     A[1] = {n for n in range(2, M + 1) if x_hist[H][n] > 0}
     for j in range(1, H):
         A[j + 1] = {m for m in range(2, M + 1) if T_raw(m) in A[j] and x_hist[H - j][m] > 0}

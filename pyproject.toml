@@ -1,0 +1,10 @@
+[tool.pyward]
+profile = "strict"
+exclude = [".lake", ".git", ".pyward_cache", "Collatz", "docs", "research"]
+boundary-patterns = ["scripts/**"]
+ignore = [
+    # Legacy research-script debt across archived wave/gauntlet scripts (strictly tracked):
+    "PW038", # 137 wall-clock elapsed printout subtractions across 46 historical research scripts
+    "PW035", # 31 C-compiler / long-running solver subprocess calls across 11 historical wave scripts (ci_audit.py fixed)
+    "PW012", # 26 bare container annotations across 12 historical research scripts
+]

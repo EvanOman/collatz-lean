@@ -2,15 +2,18 @@ name: Static Audit & Lint
 
 on:
   push:
-    branches: [main]
+    branches: [main, chore/pyward-lint-ci]
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
-    name: Audit, Python Compile, Ruff & Doc Links
+    name: Audit, Python Compile, Ruff, PyWard & Doc Links
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -31,3 +34,14 @@ jobs:
         run: |
           python3 -m pip install --quiet ruff
           ruff check scripts/ci_audit.py
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Run PyWard (strict)
+        run: uvx --from "git+https://github.com/EvanOman/pyward.git@v0.3.0" pyward check scripts --no-cache --format agent

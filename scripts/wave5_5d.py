@@ -446,7 +446,7 @@ def _synchronized_ghost():
     centers = {a0+j for a0 in [0, 2, 2*ones, k0, k0+2*ones]
                for j in range(-3*r-2, b+3)}
     centers.update((ones, ones+1, (k0+2*ones)//2))
-    patterns = {bytes(gap(i+j) for j in range(-b, 3*r))
+    patterns = {bytes(gap(i+j) for j in range(-b, 3*r))  # pyward: ignore[PW042] -- generator eagerly consumed by bytes
                 for i in centers if gap(i-1) == 2}
     checked = set()
     smallest, largest = None, 0

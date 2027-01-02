@@ -3,6 +3,7 @@
 build.log
 
 # Python caches & compiled scratch artifacts
+.pyward_cache/
 scripts/__pycache__/
 **/__pycache__/
 *.pyc

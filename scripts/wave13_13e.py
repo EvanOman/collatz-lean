@@ -495,13 +495,17 @@ def transposition_distance(a, b):
     return sum(abs(x - y) for x, y in zip(pa, pb))
 
 
-def site_variant(W, mask, cache={}):
+_SITE_VARIANT_CACHE = {}
+
+
+def site_variant(W, mask, cache=None):
     """The W_5 occurrence with switch set `mask` (bit 0: type D = (W_1, W_3) inside the first
     W_4; bit 1: type B = (W_2, W_4); bit 2: type A = (W_4, W_3), Wave 12E's switch).
     W_5 = [W_3 W_3] [W_2 W_4] [W_4 W_3]  with  W_3 W_3 = W_2 W_2 [W_1 W_3]."""
+    target_cache = _SITE_VARIANT_CACHE if cache is None else cache
     key = (id(W[5]), mask)
-    if key in cache:
-        return cache[key]
+    if key in target_cache:
+        return target_cache[key]
     P, Q, R, W1 = W[4], W[3], W[2], W[1]
     if mask == 0:
         nd = W[5]
@@ -510,7 +514,7 @@ def site_variant(W, mask, cache={}):
         x2 = cat(P, R) if mask & 2 else cat(R, P)
         x3 = cat(Q, P) if mask & 4 else cat(P, Q)
         nd = cat(x1, x2, x3)
-    cache[key] = nd
+    target_cache[key] = nd
     return nd
 
 

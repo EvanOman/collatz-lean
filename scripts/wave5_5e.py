@@ -546,7 +546,7 @@ def controls():
     print("control synthetic CRT subgroup oracle", len(truth), flush=True)
 
     modulus = 5 * 7 * 11
-    groups = [(6, 3, [7, 13, 19, 22, 26, 35, 38])] * 8
+    groups = [(6, 3, [7, 13, 19, 22, 26, 35, 38]) for _ in range(8)]
     rows = weighted_rows(groups, modulus)
     truth = set()
     # Direct independent eight-choice enumeration with both pruning predicates.

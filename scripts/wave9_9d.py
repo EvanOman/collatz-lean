@@ -668,7 +668,7 @@ def main():
     sub.add_parser("overlap")
     sub.add_parser("banks")
     args = p.parse_args()
-    sys.path.insert(0, HERE)
+    sys.path.insert(0, HERE)  # pyward: ignore[PW049] -- standalone script imports sibling scripts
     if args.command == "moments":
         moments(args.bits, args.outputs)
     elif args.command == "escape":

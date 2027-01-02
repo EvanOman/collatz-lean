@@ -370,7 +370,7 @@ def rewriting():
     plus, minus = digit_rules(3, 1), digit_rules(3, -1)
     loop = signed_control(17)["words"]
     assert len(loop) == 46 and loop[0] == loop[-1]
-    signed = [(next(r for r, w in local_rewrites(a, minus) if w == b), a, b)
+    signed = [(next(r for r, w in local_rewrites(a, minus) if w == b), a, b)  # pyward: ignore[PW042] -- generator eagerly consumed by next
               for a, b in zip(loop, loop[1:])]
     # For each signed redex also evaluate the corresponding positive-boundary output.
     positive = [(r, a, a[:-1]+"2" if r == minus[1] else b) for r, a, b in signed]

@@ -429,7 +429,7 @@ def section5():
         fams.append([f] * L)                                  # all equal
         fams.append([f] + [{} for _ in range(L - 1)])         # only one nonzero
         fams.append([{} for _ in range(L - 1)] + [f])
-        fams.append([{(A0, B0): Fr(1)}] * L)                  # a pure monomial
+        fams.append([{(A0, B0): Fr(1)} for _ in range(L)])   # a pure monomial
         for F in fams:
             if not any(F):
                 continue

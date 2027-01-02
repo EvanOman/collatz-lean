@@ -276,7 +276,7 @@ def grouped_pair_replay(rows=LARGE_PAIRS):
     from ctypes.util import find_library
 
     class Integer(ct.Structure):
-        _fields_ = [("alloc", ct.c_int), ("size", ct.c_int),
+        _fields_ = [("alloc", ct.c_int), ("size", ct.c_int),  # pyward: ignore[PW008] -- ctypes.Structure requires class-level _fields_
                     ("limbs", ct.POINTER(ct.c_ulong))]
 
     lib = ct.CDLL(find_library("gmp"))

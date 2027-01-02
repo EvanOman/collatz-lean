@@ -424,7 +424,7 @@ def verify_pillar_3() -> None:
         K, S = len(a), sum(a)
         assert math.gcd(K, S) == 1
         Pi = math.prod(cycD(B) for B in blocks)
-        F = [cycQ(blocks[k]) * math.prod(cycD(blocks[j]) for j in range(J) if j != k) for k in range(J)]
+        F = [cycQ(blocks[k]) * math.prod(cycD(blocks[j]) for j in range(J) if j != k) for k in range(J)]  # pyward: ignore[PW042] -- generator eagerly consumed by math.prod
         X = []
         for k in range(J + 1):
             ksuf = sum(exps[j] * len(blocks[j]) for j in range(k, J))
